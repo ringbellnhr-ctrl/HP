@@ -653,6 +653,7 @@ body_c_lower = f"""
           <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
             <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
             <a class="link-arrow" href="https://www.instagram.com/hagiwara_hiroyuki22/" target="_blank" rel="noopener">Instagram{icon("arrow")}</a>
+            <a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">note{icon("arrow")}</a>
           </div>
         </div>
       </article>
@@ -780,11 +781,11 @@ jsonld = """<script type="application/ld+json">
   "@graph": [
     {"@type": "Organization", "@id": "#org", "name": "合同会社Ringbell", "brand": {"@type": "Brand", "name": "Ringbellの宿命鑑定"}},
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 甲府", "parentOrganization": {"@id": "#org"},
-     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}, "telephone": "+81-80-4373-5657"},
+     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}},
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
      "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
     {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
-    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}, "sameAs": ["https://www.instagram.com/hagiwara_hiroyuki22/"]}
+    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}, "sameAs": ["https://www.instagram.com/hagiwara_hiroyuki22/", "https://note.com/hagi0210"]}
   ]
 }
 </script>"""
@@ -840,13 +841,13 @@ rows = [
  ("販売業者", "合同会社Ringbell"),
  ("担当者", "萩原寛之"),
  ("店舗", "〒400-0027 山梨県甲府市富士見１－３－２２D"),
- ("電話番号", "+81 80-4373-5657"),
+ ("電話番号", "請求があった場合には遅滞なく開示いたします。"),
  ("問い合わせ先メールアドレス", '<a href="mailto:ringbellnhr@gmail.com">ringbellnhr@gmail.com</a>'),
  ("販売価格", "各メニューページに記載の金額（税込）"),
  ("商品価格以外で必要な料金の説明", "ZOOM鑑定、電話鑑定の場合の通信料"),
  ("支払方法", "現金・銀行振込"),
  ("支払期限", "銀行振込による事前決済を日程確定後2日以内にお願いします"),
- ("振込先", "三井住友銀行　甲府支店　普通　4647783　合同会社リングベル"),
+ ("振込先", "日程確定時にお知らせします。"),
  ("役務の提供時期", "日程確定後、ご予約いただいた日時に鑑定を行います。"),
  ("キャンセルについて", "決済後のキャンセル（返金）不可となります。<br>やむを得ず予定を変更する場合、3日前までは調整可能ですが、それ以降はキャンセル料10,000円をいただき別日にリスケ可能です。"),
 ]
@@ -900,12 +901,12 @@ body_hiro = f"""
     <li><a href="/naming/baby/">お子さまの名付け</a></li>
   </ul>
   <h2>リンク</h2>
-  <p><a class="link-arrow" href="{IG_HIRO}" target="_blank" rel="noopener">Instagram{icon("arrow")}</a></p>
+  <p style="display:flex;gap:var(--space-3);flex-wrap:wrap"><a class="link-arrow" href="{IG_HIRO}" target="_blank" rel="noopener">Instagram{icon("arrow")}</a><a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">note{icon("arrow")}</a></p>
 </div></div>
 """
 jsonld_hiro = """<script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー",
- "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}, "sameAs": ["%s"]}
+ "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}, "sameAs": ["%s", "https://note.com/hagi0210"]}
 </script>""" % IG_HIRO
 page("profile-hiroyuki.html", "", "萩原寛之｜鑑定士・関係性デザイナー｜Ringbellの宿命鑑定",
      "算命学を約10年、姓名判断を約6年学んだ鑑定士。企業の営業・人事・組織開発、保育・介護施設の運営を経て、人と組織の関係を算命学で読み解く。法人研修、経営・人事のご相談、命名を担当。",
