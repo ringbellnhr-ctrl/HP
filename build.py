@@ -76,13 +76,13 @@ def page(file, title, desc, body):
     <div class="footer-grid">
       <div>
         <div class="footer-brand"><img src="/img/logo.webp" alt="" width="48" height="48"><span>{SITE}</span></div>
-        <p>東洋哲学をもとにした占い鑑定コンサルティング<br>合同会社Ring bell</p>
+        <p>東洋哲学をもとにした占い鑑定コンサルティング<br>合同会社Ringbell</p>
       </div>
       <nav class="footer-nav" aria-label="フッターメニュー">
 {footer_nav}
       </nav>
     </div>
-    <p class="copyright">&copy; 合同会社Ring bell</p>
+    <p class="copyright">&copy; 合同会社Ringbell</p>
   </div>
 </footer>
 {line_btn("LINEで予約", "float-line")}
@@ -222,7 +222,7 @@ home = f"""
       <div class="profile-photo"><img src="/img/profile.webp" alt="鑑定士 萩原江里" loading="lazy"></div>
       <div>
         <p class="profile-name">鑑定士：萩原江里</p>
-        <p class="profile-role">合同会社Ring bell代表社員　1981年生まれ2児の母</p>
+        <p class="profile-role">合同会社Ringbell代表社員　1981年生まれ2児の母</p>
         <h3>沿革</h3>
         <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内蔵の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
         <h3>鑑定について</h3>

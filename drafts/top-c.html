@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringbellの宿命鑑定｜案C</title>
+<meta name="description" content="算命学と姓名判断で、その人が生まれ持った性質と巡ってくる時期を読み解きます。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== design.md tokens ===== */
+:root {
+  --color-bg: #F6F3EC;
+  --color-surface: #FFFFFF;
+  --color-text: #1F1E1C;
+  --color-text-muted: #6B6862;
+  --color-border: #DDD8CC;
+  --color-accent: #9E3A2F;
+  --color-accent-hover: #842F26;
+  --color-business: #2E4A62;
+  --color-business-tint: #E7ECF0;
+  --color-personal-tint: #EFE2DF;
+
+  --space-0: 4px; --space-1: 8px; --space-2: 16px; --space-3: 24px;
+  --space-4: 40px; --space-5: 64px; --space-6: 96px; --space-7: 128px;
+
+  --width-text: 680px;
+  --width-wide: 1080px;
+  --gutter: 20px;
+
+  --font-heading: "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+
+  --header-h: 60px;
+  --section-gap: var(--space-6);
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --section-gap: var(--space-7); }
+}
+
+/* ===== base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+p { margin: 0 0 1em; max-width: 38em; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.4; letter-spacing: 0.06em; }
+h2 { font-size: 1.375rem; line-height: 1.5; letter-spacing: 0.05em; }
+h3 { font-size: 1.125rem; line-height: 1.6; letter-spacing: 0.04em; }
+@media (min-width: 640px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.25rem; }
+}
+small, .small { font-size: 0.875rem; line-height: 1.7; }
+.label { font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+
+.wrap { width: 100%; max-width: calc(var(--width-wide) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap-text { max-width: calc(var(--width-text) + var(--gutter) * 2); }
+.section { padding: var(--section-gap) 0; }
+.rule { border: 0; border-top: 1px solid var(--color-border); margin: 0; }
+
+/* ===== buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: 48px; padding: 14px 28px; border-radius: 2px;
+  font-family: var(--font-body); font-size: 0.9375rem; letter-spacing: 0.08em; line-height: 1.4;
+  text-decoration: none; border: 1px solid transparent; box-shadow: none;
+  transition: background-color .2s;
+}
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-hover); }
+.btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+.btn-secondary:hover { background: rgba(31, 30, 28, .05); }
+
+/* ===== icon ===== */
+.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon-24 { width: 24px; height: 24px; }
+
+/* ===== header ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--color-border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: var(--header-h); transition: height .2s; }
+@media (min-width: 1024px) { .site-header.is-scrolled .header-inner { height: 56px; } }
+.logo { font-family: var(--font-heading); font-weight: 500; font-size: 1.0625rem; letter-spacing: 0.08em; text-decoration: none; white-space: nowrap; }
+.logo small { display: block; font-family: var(--font-body); font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--color-text-muted); line-height: 1.2; }
+.gnav { display: none; }
+.gnav ul { display: flex; align-items: center; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+.gnav a:not(.btn) { text-decoration: none; font-size: 0.9375rem; padding: 10px 0; }
+.gnav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
+.gnav .btn { min-height: 44px; padding: 10px 22px; }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--color-text); cursor: pointer; }
+@media (min-width: 1024px) {
+  .gnav { display: block; }
+  .menu-btn { display: none; }
+}
+/* SP full-screen menu */
+@media (max-width: 1023px) {
+  .gnav.open {
+    display: flex; position: fixed; inset: var(--header-h) 0 0 0; background: var(--color-bg);
+    padding: var(--space-4) var(--gutter); flex-direction: column;
+  }
+  .gnav.open ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .gnav.open li { border-bottom: 1px solid var(--color-border); }
+  .gnav.open a:not(.btn) { display: block; padding: 18px 0; font-family: var(--font-heading); font-size: 1.125rem; }
+  .gnav.open li:last-child { border: 0; padding-top: var(--space-4); }
+  .gnav.open .btn { width: 100%; min-height: 56px; }
+}
+
+/* ===== SP fixed CTA ===== */
+.sp-cta { display: none; }
+@media (max-width: 639px) {
+  .sp-cta {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    height: 56px; border-radius: 0; transform: translateY(100%); transition: transform .2s, background-color .2s;
+  }
+  .sp-cta.show { transform: none; }
+  body { padding-bottom: 56px; }
+}
+
+/* ===== placeholders (仮置き) ===== */
+.ph {
+  display: grid; place-items: center; text-align: center;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(31,30,28,.035) 10px 11px), #ECE7DC;
+  color: var(--color-text-muted); font-size: 0.8125rem; letter-spacing: 0.08em; line-height: 1.6;
+  border: 1px solid var(--color-border);
+}
+.dummy { color: var(--color-text-muted); background: rgba(158, 58, 47, .06); padding: 0 .2em; }
+
+/* ===== motion ===== */
+.fade { opacity: 0; transform: translateY(12px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.fade.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .fade { opacity: 1; transform: none; }
+}
+
+/* ===== draft badge (比較用・本番では削除) ===== */
+.draft-badge { position: fixed; left: 12px; bottom: 12px; z-index: 100; background: var(--color-text); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 2px; letter-spacing: .08em; opacity: .85; }
+@media (max-width: 639px) { .draft-badge { bottom: 68px; } }
+
+/* ===== 縦書き（tategaki.github.io の注意点に準拠） ===== */
+.fv-catch {
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;          /* 和文は正立、英数字は横倒し */
+  font-feature-settings: "vpal";    /* 縦書き用プロポーショナル字詰め（見出しのみ） */
+  line-break: strict;
+}
+.fv-catch .tcy { text-combine-upright: all; -webkit-text-combine: horizontal; } /* 2桁数字の縦中横用 */
+
+/* ===== 案C：中間 ===== */
+
+.fv { padding: var(--space-4) 0 var(--space-5); }
+.fv-grid { display: grid; gap: var(--space-4); }
+.fv-copy { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+.fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
+.fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
+.sho { width: 120px; aspect-ratio: 3 / 4; }
+.fv-photo { aspect-ratio: 4 / 3; }
+@media (min-width: 1024px) {
+  .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
+  .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
+  .fv-catch { font-size: 2.5rem; }
+  .sho { width: 150px; }
+  .fv-photo { aspect-ratio: 4 / 5; }
+}
+
+.promise h2 { font-size: 1.5rem; line-height: 1.7; margin-bottom: var(--space-3); }
+@media (min-width: 640px) { .promise h2 { font-size: 2rem; } }
+
+.aud { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .aud { grid-template-columns: 1fr 1fr; } }
+.aud-card { border-radius: 4px; padding: var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; border: 1px solid transparent; transition: border-color .2s; }
+@media (min-width: 640px) { .aud-card { padding: var(--space-4); } }
+.aud-card:hover { border-color: var(--color-text); }
+.aud-card:hover .more .icon { transform: translateX(4px); }
+.aud-card.biz { background: var(--color-business-tint); }
+.aud-card.biz .tag { color: var(--color-business); }
+.aud-card.per { background: var(--color-personal-tint); }
+.aud-card .tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 0.8125rem; letter-spacing: 0.08em; }
+.aud-card ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; border-top: 1px solid rgba(31,30,28,.12); }
+.aud-card li { padding: 10px 0; border-bottom: 1px solid rgba(31,30,28,.12); font-size: 0.9375rem; display: flex; justify-content: space-between; gap: var(--space-2); }
+.aud-card li span:last-child { color: var(--color-text-muted); white-space: nowrap; }
+.more { display: inline-flex; align-items: center; gap: var(--space-0); font-size: 0.9375rem; margin-top: auto; padding-top: var(--space-2); }
+.more .icon { transition: transform .2s; }
+
+.subs { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+@media (min-width: 640px) { .subs { grid-template-columns: repeat(3, 1fr); } }
+.sub { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); text-decoration: none; display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-2); align-items: center; min-height: 44px; transition: border-color .2s; }
+.sub:hover { border-color: var(--color-text); }
+.sub:hover .icon:last-child { transform: translateX(4px); }
+.sub .icon:last-child { transition: transform .2s; }
+.sub b { font-weight: normal; font-family: var(--font-heading); font-size: 1.0625rem; display: block; }
+.sub small { color: var(--color-text-muted); }
+
+.about-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+@media (min-width: 1024px) { .about-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+.three { display: grid; gap: 0; border-top: 1px solid var(--color-text); }
+@media (min-width: 1024px) { .three { grid-template-columns: repeat(3, 1fr); } }
+.three > div { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+@media (min-width: 1024px) { .three > div { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 0; } .three > div + div { border-left: 1px solid var(--color-border); padding-left: var(--space-3); } }
+.three .n { font-family: var(--font-heading); font-size: 2rem; color: var(--color-text-muted); line-height: 1; display: block; margin-bottom: var(--space-2); }
+.three h3 { margin-bottom: var(--space-1); }
+.three p { font-size: 0.9375rem; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
+    <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><svg class="icon icon-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="/business/">法人のご相談</a></li>
+        <li><a href="/personal/">個人鑑定</a></li>
+        <li><a href="/naming/company/">命名</a></li>
+        <li><a href="/school/">スクール</a></li>
+        <li><a class="btn btn-primary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">相談・予約</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="fv">
+  <div class="wrap fv-grid">
+    <div class="fv-copy">
+      <h1 class="fv-catch">未来は、<br>理解から始まる。</h1>
+      <div class="fv-text">
+        <div class="ph sho" role="img" aria-label="自筆の書（仮置き）">【自筆の書<br>SVG】</div>
+        <p>算命学と姓名判断で、その人が生まれ持った性質と巡ってくる時期を読み解きます。</p>
+        <div><a class="btn btn-primary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener" data-fv-cta>相談・予約</a></div>
+        <p class="label">山梨・甲府／東京・恵比寿　対面・電話・Zoom</p>
+      </div>
+    </div>
+    <div class="ph fv-photo">【写真：鑑定ルーム（甲府）<br>または鑑定士2名】</div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section promise fade">
+  <div class="wrap wrap-text">
+    <p class="label">Ringbellの考え方</p>
+    <h2 style="margin-top:8px">違いを生むのは、<br>「誰が」「どの役割で」「いつ」動くか。</h2>
+    <p>占いを「当てもの」として扱わず、生年月日と名前から、その人が生まれ持った性質と巡ってくる時期を読み解きます。個人の鑑定に加えて、経営者の判断や人事、会社名・お子さまの名付けのご相談も受けています。</p>
+  </div>
+</section>
+
+<section class="section fade" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">For you</p>
+    <h2 style="margin:8px 0 var(--space-4)">ご相談の入口</h2>
+    <div class="aud">
+      <a class="aud-card biz" href="/business/">
+        <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>経営者・人事担当の方</span>
+        <h3>法人のご相談</h3>
+        <p>経営者の判断、配置・育成、チームづくりに、「人とタイミング」の物差しを。</p>
+        <ul>
+          <li><span>経営者の経営相談</span><span>企業鑑定 99,000円〜</span></li>
+          <li><span>人事×算命学</span><span>顧問 月額110,000円〜</span></li>
+          <li><span>企業研修 YOUR CARDS for TEAM</span><span>10名 198,000円〜</span></li>
+        </ul>
+        <span class="more">法人のご相談を見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="aud-card per" href="/personal/">
+        <span class="tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>個人の方</span>
+        <h3>個人鑑定</h3>
+        <p>人間関係やお仕事・結婚やお引越しなど、ご自身の人生のご相談を。</p>
+        <ul>
+          <li><span>宿命鑑定（3時間・鑑定書付）</span><span>38,500円</span></li>
+          <li><span>お試し鑑定（60分）</span><span>19,800円</span></li>
+          <li><span>リピート鑑定</span><span>30分 8,800円〜</span></li>
+        </ul>
+        <span class="more">個人鑑定を見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </div>
+    <div class="subs">
+      <a class="sub" href="/naming/company/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><span><b>命名</b><small>会社名・屋号／お子さま</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="sub" href="/timing/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><b>タイミングの相談</b><small>90分 25,300円〜</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="sub" href="/school/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span><b>スクール</b><small>算命学を学ぶ</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <p class="small muted" style="margin-top:var(--space-2)">料金はすべて税込</p>
+  </div>
+</section>
+
+<section class="section fade" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-head">
+      <div><p class="label">About</p><h2 style="margin-top:8px">算命学でわかること</h2></div>
+      <p>生年月日から、その人がもともと持っている性質と、時期による変化を読みます。</p>
+    </div>
+    <div class="three">
+      <div><span class="n">1</span><h3>資質</h3><p>前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か</p></div>
+      <div><span class="n">2</span><h3>攻めどき・守りどき</h3><p>大運（10年ごとの流れ）と天中殺から、動くのに向く時期と、土台を固めるのに向く時期</p></div>
+      <div><span class="n">3</span><h3>人との組み合わせ</h3><p>家族・右腕・部下との相性と、役割分担</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="btn btn-primary sp-cta" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">相談・予約</a>
+<span class="draft-badge">案C：中間</span>
+<script>
+(() => {
+  const h = document.querySelector('.site-header');
+  const onScroll = () => h.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('gnav');
+  const OPEN = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', CLOSED = '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>';
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    btn.querySelector('svg').innerHTML = open ? OPEN : CLOSED;
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  const cta = document.querySelector('.sp-cta'), fvBtn = document.querySelector('[data-fv-cta]');
+  if (cta && fvBtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting)).observe(fvBtn);
+  } else if (cta) { cta.classList.add('show'); }
+
+  const fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    fades.forEach(el => io.observe(el));
+  } else { fades.forEach(el => el.classList.add('in')); }
+})();
+</script>
+</body>
+</html>
