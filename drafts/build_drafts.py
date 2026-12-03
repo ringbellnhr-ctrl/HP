@@ -181,7 +181,7 @@ body_a = f"""
         <p class="fv-lead">算命学と姓名判断で、<br>生まれ持った性質と、巡ってくる時期を読み解く。</p>
         <a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener" data-fv-cta>相談・予約 {icon("arrow")}</a>
       </div>
-      <p class="label">山梨・甲府／東京・恵比寿</p>
+      <p class="label">山梨・甲府／東京・代官山</p>
     </div>
   </div>
 </section>
@@ -305,7 +305,7 @@ body_b = f"""
       <p class="fv-desc">東洋哲学をもとにした占い鑑定コンサルティング<br>自然の法則を紐解いていくことで<br>「ピンとくる」答えがみつかります</p>
       <a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener" data-fv-cta>LINEで予約・問合せ</a>
       <dl class="fv-facts">
-        <div><dt>拠点</dt><dd>山梨県甲府市／東京都渋谷区恵比寿</dd></div>
+        <div><dt>拠点</dt><dd>山梨県甲府市／東京都渋谷区</dd></div>
         <div><dt>鑑定士</dt><dd>萩原江里・萩原寛之</dd></div>
         <div><dt>鑑定方法</dt><dd>対面・電話・Zoom</dd></div>
       </dl>
@@ -474,7 +474,7 @@ body_c = f"""
         {CALLIGRAPHY}
         <p>算命学と姓名判断で、その人が生まれ持った性質と巡ってくる時期を読み解きます。</p>
         <div><a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener" data-fv-cta>相談・予約</a></div>
-        <p class="label">山梨・甲府／東京・恵比寿　対面・電話・Zoom</p>
+        <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
       </div>
     </div>
     {pic("kofu-fv", [640, 1000], 1000, 1250, "甲府のサロンの外観", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
@@ -661,7 +661,7 @@ body_c_lower = f"""
   <div class="wrap">
     <div class="about-head">
       <div><p class="label">Access</p><h2 style="margin-top:8px">拠点</h2></div>
-      <p>山梨・甲府と東京・恵比寿のサロンで、対面の鑑定を行っています。</p>
+      <p>山梨・甲府と東京・代官山のサロンで、対面の鑑定を行っています。</p>
     </div>
     <div class="bases">
       <article class="base">
@@ -670,7 +670,7 @@ body_c_lower = f"""
           <h3>山梨・甲府<span>Kofu</span></h3>
           <dl>
             <div><dt>住所</dt><dd>〒400-0027<br>山梨県甲府市富士見1-3-22D</dd></div>
-            <div><dt>アクセス</dt><dd><span class="dummy">【甲府駅から○分／駐車場の有無】</span></dd></div>
+            <div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど<br><span class="dummy">【駐車場の有無】</span></dd></div>
             <div><dt>営業日・時間</dt><dd><span class="dummy">【】</span></dd></div>
           </dl>
           <div class="map-slot" data-map="山梨県甲府市富士見1-3-22">
@@ -680,15 +680,15 @@ body_c_lower = f"""
         </div>
       </article>
       <article class="base">
-        <div class="ph photo">【写真：恵比寿のサロン】</div>
+        {pic("daikanyama-base", [640, 1200], 1200, 675, "代官山のサロンでの鑑定の様子", "photo", "(min-width: 1024px) 520px, 100vw")}
         <div class="base-body">
-          <h3>東京・恵比寿<span>Ebisu</span></h3>
+          <h3>東京・代官山<span>Daikanyama</span></h3>
           <dl>
-            <div><dt>住所</dt><dd>東京都渋谷区恵比寿<br><span class="small muted">詳しい場所はご予約時にお知らせします</span></dd></div>
-            <div><dt>アクセス</dt><dd><span class="dummy">【恵比寿駅○口から徒歩○分】</span></dd></div>
+            <div><dt>住所</dt><dd>東京都渋谷区<br><span class="small muted">詳しい場所はご予約時にお知らせします</span></dd></div>
+            <div><dt>アクセス</dt><dd>代官山駅から徒歩6分<br>恵比寿駅から徒歩7分</dd></div>
             <div><dt>営業日・時間</dt><dd><span class="dummy">【甲府との行き来の日程。例:「毎月○週目」など、どう表記するか】</span></dd></div>
           </dl>
-          <div class="foot"><a class="link-arrow" href="/area/ebisu/">恵比寿のサロンについて{icon("arrow")}</a></div>
+          <div class="foot"><a class="link-arrow" href="/area/daikanyama/">代官山のサロンについて{icon("arrow")}</a></div>
         </div>
       </article>
     </div>
@@ -730,7 +730,7 @@ footer_c = f"""<footer class="site-footer">
     <div class="foot-grid">
       <div>
         <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
-        <p class="muted">山梨県甲府市富士見1-3-22D<br>東京都渋谷区恵比寿</p>
+        <p class="muted">山梨県甲府市富士見1-3-22D<br>東京都渋谷区</p>
       </div>
       <nav aria-label="ご相談メニュー">
         <h3>ご相談</h3>
@@ -748,7 +748,7 @@ footer_c = f"""<footer class="site-footer">
           <li><a href="/school/">スクール</a></li>
           <li><a href="/profile/">鑑定士</a></li>
           <li><a href="/area/yamanashi/">甲府のサロン</a></li>
-          <li><a href="/area/ebisu/">恵比寿のサロン</a></li>
+          <li><a href="/area/daikanyama/">代官山のサロン</a></li>
           <li><a href="/column/">コラム</a></li>
         </ul>
       </nav>
@@ -777,8 +777,8 @@ jsonld = """<script type="application/ld+json">
     {"@type": "Organization", "@id": "#org", "name": "合同会社Ringbell", "brand": {"@type": "Brand", "name": "Ringbellの宿命鑑定"}},
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 甲府", "parentOrganization": {"@id": "#org"},
      "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}},
-    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 恵比寿", "parentOrganization": {"@id": "#org"},
-     "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区恵比寿", "addressCountry": "JP"}},
+    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
+     "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
     {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
     {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}}
   ]
@@ -786,6 +786,6 @@ jsonld = """<script type="application/ld+json">
 </script>"""
 
 page("top.html", "", "Ringbellの宿命鑑定｜算命学と姓名判断の鑑定・命名・法人相談",
-     "山梨・甲府と東京・恵比寿のサロンで、算命学と姓名判断にもとづく宿命鑑定を行っています。経営者の判断や人事、会社名・お子さまの名付けのご相談も。ご予約はLINEで。",
+     "山梨・甲府と東京・代官山のサロンで、算命学と姓名判断にもとづく宿命鑑定を行っています。経営者の判断や人事、会社名・お子さまの名付けのご相談も。ご予約はLINEで。",
      css_c + css_c_lower, body_c + body_c_lower, after=footer_c, head_extra=jsonld)
 print("top.html ok")
