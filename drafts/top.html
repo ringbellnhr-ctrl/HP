@@ -284,6 +284,8 @@ picture.photo { display: block; overflow: hidden; }
 .cols { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-text); }
 .cols a { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
 @media (min-width: 1024px) { .cols a { grid-template-columns: 9rem 8rem 1fr auto; align-items: center; gap: var(--space-3); } }
+@media (max-width: 1023px) { .cols a { grid-template-columns: auto 1fr; column-gap: var(--space-2); } .cols .t { grid-column: 1 / -1; } }
+.cols-empty a { grid-template-columns: 8rem 1fr auto !important; }
 .cols time, .cols .cat { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); }
 .cols .t { font-family: var(--font-heading); font-size: 1.0625rem; line-height: 1.7; }
 .cols .icon { display: none; transition: transform .2s; }
@@ -493,15 +495,27 @@ picture.photo { display: block; overflow: hidden; }
   <div class="wrap">
     <div class="col-head">
       <div><p class="label">Column</p><h2 style="margin-top:8px">新着コラム</h2></div>
-      <a class="link-arrow" href="/column/">一覧を見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">noteで一覧を見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
-    <ul class="cols">
-      <li><a href="/column/"><time><span class="dummy">【YYYY.MM.DD】</span></time><span class="cat">【カテゴリ】</span><span class="t"><span class="dummy">【コラムのタイトル（1記事＝1つの問い）】</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-      <li><a href="/column/"><time><span class="dummy">【YYYY.MM.DD】</span></time><span class="cat">【カテゴリ】</span><span class="t"><span class="dummy">【コラムのタイトル】</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-      <li><a href="/column/"><time><span class="dummy">【YYYY.MM.DD】</span></time><span class="cat">【カテゴリ】</span><span class="t"><span class="dummy">【コラムのタイトル】</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+    <ul class="cols" id="note-list" aria-live="polite">
+      <li class="cols-empty"><a href="https://note.com/hagi0210" target="_blank" rel="noopener"><span class="cat">note</span><span class="t">コラムはnoteで公開しています</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
     </ul>
   </div>
 </section>
+<script>
+fetch('/api/note').then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.items || !d.items.length) return;
+  const ul = document.getElementById('note-list'), arrow = ul.querySelector('svg').outerHTML;
+  ul.replaceChildren(...d.items.map(it => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = it.link; a.target = '_blank'; a.rel = 'noopener';
+    const t = document.createElement('time'); t.textContent = it.date;
+    const c = document.createElement('span'); c.className = 'cat'; c.textContent = 'note';
+    const h = document.createElement('span'); h.className = 't'; h.textContent = it.title;
+    a.append(t, c, h); a.insertAdjacentHTML('beforeend', arrow); li.append(a); return li;
+  }));
+}).catch(() => {});
+</script>
 
 <section class="section cta">
   <div class="wrap cta-grid">
