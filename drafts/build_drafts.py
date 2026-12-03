@@ -823,7 +823,7 @@ body_eri = f"""
     <p>合同会社Ringbell代表社員　1981年生まれ2児の母</p></div>
   </div>
   <h2>沿革</h2>
-  <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内蔵の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
+  <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内臓の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
   <h2>鑑定について</h2>
   <p>算命学・姓名判断・数秘を元に理論的に鑑定をしていきます。<br>
   私の鑑定の中では超能力のようなものは登場しません。<br>
@@ -842,12 +842,12 @@ rows = [
  ("店舗", "〒400-0027 山梨県甲府市富士見１－３－２２D"),
  ("電話番号", "+81 80-4373-5657"),
  ("問い合わせ先メールアドレス", '<a href="mailto:ringbellnhr@gmail.com">ringbellnhr@gmail.com</a>'),
- ("販売価格", '<span class="dummy">【要確認】各メニューページに記載（表記をどうするか）</span>'),
+ ("販売価格", "各メニューページに記載の金額（税込）"),
  ("商品価格以外で必要な料金の説明", "ZOOM鑑定、電話鑑定の場合の通信料"),
  ("支払方法", "現金・銀行振込"),
  ("支払期限", "銀行振込による事前決済を日程確定後2日以内にお願いします"),
  ("振込先", "三井住友銀行　甲府支店　普通　4647783　合同会社リングベル"),
- ("役務の提供時期", '<span class="dummy">【要確認】鑑定の実施日（例：ご予約で確定した日時）</span>'),
+ ("役務の提供時期", "日程確定後、ご予約いただいた日時に鑑定を行います。"),
  ("キャンセルについて", "決済後のキャンセル（返金）不可となります。<br>やむを得ず予定を変更する場合、3日前までは調整可能ですが、それ以降はキャンセル料10,000円をいただき別日にリスケ可能です。"),
 ]
 trs = "\n".join(f"    <tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a,b in rows)
@@ -863,3 +863,51 @@ page("legal.html", "", "特定商取引法に基づく表記｜Ringbellの宿命
      "Ringbellの宿命鑑定（合同会社Ringbell）の特定商取引法に基づく表記です。",
      css_all, body_legal, after=footer_c)
 print("profile-eri.html, legal.html ok")
+
+
+IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
+body_hiro = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>萩原寛之</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <div class="pf-top">
+    {pic("hiroyuki", [400], 400, 500, "鑑定士 萩原寛之", "photo", "(min-width: 640px) 200px, 100vw")}
+    <div><p class="label">鑑定士｜関係性デザイナー</p>
+    <p style="font-family:var(--font-heading);font-size:1.25rem;margin-top:var(--space-2)">未来は、理解から始まる。</p></div>
+  </div>
+  <h2>プロフィール</h2>
+  <p>企業で営業・人事・組織開発に携わり、人事システムのコンサルティングを経験。その後、保育・介護施設の運営に関わる。採用、配置、育成、チームづくり。どの現場でも向き合ってきたのは、「人と人がどうすればうまくいくか」という問いだった。</p>
+  <p>算命学を学んで約10年、姓名判断を学んで約6年。生まれ持った性質の違いがわかると、人を責める理由が減り、活かす方法が見えてくる。その確信から、鑑定士として活動している。</p>
+  <p>現在は、Ringbellで法人向けの研修・鑑定と、経営・人事のご相談、命名を担当。個人の宿命鑑定は萩原江里が担当し、法人のご相談には2人で入る。</p>
+  <p>書を嗜む。</p>
+  <h2>経歴</h2>
+  <ul>
+    <li>企業での営業・人事・組織開発</li>
+    <li>人事システムのコンサルティング</li>
+    <li>保育・介護施設の運営</li>
+    <li>算命学 約10年／姓名判断 約6年</li>
+  </ul>
+  <h2>専門</h2>
+  <ul>
+    <li>人と組織の関係の読み解き（採用・配置・育成・チームづくり）</li>
+    <li>会社名・屋号・お子さまの命名</li>
+    <li>法人研修「YOUR CARDS for TEAM」</li>
+  </ul>
+  <h2>担当メニュー</h2>
+  <ul>
+    <li>法人研修・企業鑑定</li>
+    <li>経営・人事のご相談</li>
+    <li><a href="/naming/company/">会社名・屋号の命名</a></li>
+    <li><a href="/naming/baby/">お子さまの名付け</a></li>
+  </ul>
+  <h2>リンク</h2>
+  <p><a class="link-arrow" href="{IG_HIRO}" target="_blank" rel="noopener">Instagram{icon("arrow")}</a></p>
+</div></div>
+"""
+jsonld_hiro = """<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー",
+ "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}, "sameAs": ["%s"]}
+</script>""" % IG_HIRO
+page("profile-hiroyuki.html", "", "萩原寛之｜鑑定士・関係性デザイナー｜Ringbellの宿命鑑定",
+     "算命学を約10年、姓名判断を約6年学んだ鑑定士。企業の営業・人事・組織開発、保育・介護施設の運営を経て、人と組織の関係を算命学で読み解く。法人研修、経営・人事のご相談、命名を担当。",
+     css_all + "\n.prose ul { padding-left: 1.2em; margin: 0; } .prose li { margin: 4px 0; }", body_hiro, after=footer_c, head_extra=jsonld_hiro)
+print("profile-hiroyuki.html ok")
