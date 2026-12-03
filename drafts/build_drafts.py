@@ -650,7 +650,10 @@ body_c_lower = f"""
             <li>算命学 約10年／姓名判断 約6年</li>
           </ul>
           <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名</p>
-          <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
+            <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
+            <a class="link-arrow" href="https://www.instagram.com/hagiwara_hiroyuki22/" target="_blank" rel="noopener">Instagram{icon("arrow")}</a>
+          </div>
         </div>
       </article>
     </div>
@@ -781,7 +784,7 @@ jsonld = """<script type="application/ld+json">
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
      "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
     {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
-    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}}
+    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}, "sameAs": ["https://www.instagram.com/hagiwara_hiroyuki22/"]}
   ]
 }
 </script>"""
