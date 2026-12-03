@@ -633,7 +633,7 @@ body_c_lower = f"""
           <ul>
             <li>算命学・姓名判断・数秘を元に理論的に鑑定</li>
             <li>1000人以上の鑑定を経て鑑定体系を創り上げました</li>
-            <li>合同会社Ringbell代表社員</li>
+            <li>合同会社Ringbell代表社員　1981年生まれ2児の母</li>
           </ul>
           <p class="charge">担当：個人の宿命鑑定・法人のご相談</p>
           <a class="link-arrow" href="/profile/eri/">プロフィールを見る{icon("arrow")}</a>
@@ -670,8 +670,9 @@ body_c_lower = f"""
           <h3>山梨・甲府<span>Kofu</span></h3>
           <dl>
             <div><dt>住所</dt><dd>〒400-0027<br>山梨県甲府市富士見1-3-22D</dd></div>
-            <div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど<br><span class="dummy">【駐車場の有無】</span></dd></div>
-            <div><dt>営業日・時間</dt><dd><span class="dummy">【】</span></dd></div>
+            <div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど</dd></div>
+            <div><dt>駐車場</dt><dd>あり</dd></div>
+            <div><dt>営業日</dt><dd>定休日なし</dd></div>
           </dl>
           <div class="map-slot" data-map="山梨県甲府市富士見1-3-22">
             <button class="map-btn" type="button">{icon("arrow")}地図を表示する（Googleマップ）</button>
@@ -686,7 +687,7 @@ body_c_lower = f"""
           <dl>
             <div><dt>住所</dt><dd>東京都渋谷区<br><span class="small muted">詳しい場所はご予約時にお知らせします</span></dd></div>
             <div><dt>アクセス</dt><dd>代官山駅から徒歩6分<br>恵比寿駅から徒歩7分</dd></div>
-            <div><dt>営業日・時間</dt><dd><span class="dummy">【甲府との行き来の日程。例:「毎月○週目」など、どう表記するか】</span></dd></div>
+            <div><dt>営業日</dt><dd>不定期（月に5日前後）</dd></div>
           </dl>
           <div class="foot"><a class="link-arrow" href="/area/daikanyama/">代官山のサロンについて{icon("arrow")}</a></div>
         </div>
@@ -776,7 +777,7 @@ jsonld = """<script type="application/ld+json">
   "@graph": [
     {"@type": "Organization", "@id": "#org", "name": "合同会社Ringbell", "brand": {"@type": "Brand", "name": "Ringbellの宿命鑑定"}},
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 甲府", "parentOrganization": {"@id": "#org"},
-     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}},
+     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}, "telephone": "+81-80-4373-5657"},
     {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
      "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
     {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
@@ -789,3 +790,73 @@ page("top.html", "", "Ringbellの宿命鑑定｜算命学と姓名判断の鑑�
      "山梨・甲府と東京・代官山のサロンで、算命学と姓名判断にもとづく宿命鑑定を行っています。経営者の判断や人事、会社名・お子さまの名付けのご相談も。ご予約はLINEで。",
      css_c + css_c_lower, body_c + body_c_lower, after=footer_c, head_extra=jsonld)
 print("top.html ok")
+
+
+# ===== 下層ページ（下書き）共通 =====
+css_sub = """
+.sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
+.sub-head h1 { margin-top: 8px; }
+.prose { padding: var(--space-5) 0 var(--space-6); }
+.prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.prose h2:first-child { margin-top: 0; }
+.pf-top { display: grid; gap: var(--space-3); align-items: start; }
+@media (min-width: 640px) { .pf-top { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.pf-top .photo { border: 1px solid var(--color-border); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); line-height: 1.8; }
+.legal-table tr:first-child th, .legal-table tr:first-child td { border-top: 1px solid var(--color-text); }
+.legal-table th { font-weight: 500; color: var(--color-text-muted); font-size: 0.875rem; }
+@media (min-width: 640px) { .legal-table th { width: 15em; padding-right: var(--space-3); } }
+@media (max-width: 639px) { .legal-table tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); } .legal-table th, .legal-table td { display: block; padding: 0; border: 0 !important; } .legal-table th { margin-bottom: 4px; } }
+"""
+css_all = css_c + css_c_lower + css_sub
+
+body_eri = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>鑑定士：萩原江里</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <div class="pf-top">
+    {pic("eri", [400, 800], 800, 1000, "鑑定士 萩原江里", "photo", "(min-width: 640px) 200px, 100vw")}
+    <div><p class="label">鑑定士</p><h2 style="border:0;padding:0;margin:4px 0 var(--space-2)">萩原江里</h2>
+    <p>合同会社Ringbell代表社員　1981年生まれ2児の母</p></div>
+  </div>
+  <h2>沿革</h2>
+  <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内蔵の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
+  <h2>鑑定について</h2>
+  <p>算命学・姓名判断・数秘を元に理論的に鑑定をしていきます。<br>
+  私の鑑定の中では超能力のようなものは登場しません。<br>
+  むしろ私自身の意見や感情などに流されないように注意して、自然法則に則って読み解いたことを、そのままストレートにお伝えすることを心がけています。<br>
+  自分を知る、相手を知る、仕事や家庭内など全ての人間関係、経営やお仕事、結婚やお引越しなどのライフイベント等、お悩み解決にお役に立てればと思います。<br>
+  全てにおいて「自然の法則上どうなのか」「どうすれば自分らしく生きられるのか」という視点から極力直球勝負でお答えさせていただきますので、よろしくお願いいたします！</p>
+</div></div>
+"""
+page("profile-eri.html", "", "鑑定士 萩原江里｜Ringbellの宿命鑑定",
+     "Ringbellの宿命鑑定の鑑定士、萩原江里のプロフィール。算命学・姓名判断・数秘を元に理論的に鑑定を行います。",
+     css_all, body_eri, after=footer_c)
+
+rows = [
+ ("販売業者", "合同会社Ringbell"),
+ ("担当者", "萩原寛之"),
+ ("店舗", "〒400-0027 山梨県甲府市富士見１－３－２２D"),
+ ("電話番号", "+81 80-4373-5657"),
+ ("問い合わせ先メールアドレス", '<a href="mailto:ringbellnhr@gmail.com">ringbellnhr@gmail.com</a>'),
+ ("販売価格", '<span class="dummy">【要確認】各メニューページに記載（表記をどうするか）</span>'),
+ ("商品価格以外で必要な料金の説明", "ZOOM鑑定、電話鑑定の場合の通信料"),
+ ("支払方法", "現金・銀行振込"),
+ ("支払期限", "銀行振込による事前決済を日程確定後2日以内にお願いします"),
+ ("振込先", "三井住友銀行　甲府支店　普通　4647783　合同会社リングベル"),
+ ("役務の提供時期", '<span class="dummy">【要確認】鑑定の実施日（例：ご予約で確定した日時）</span>'),
+ ("キャンセルについて", "決済後のキャンセル（返金）不可となります。<br>やむを得ず予定を変更する場合、3日前までは調整可能ですが、それ以降はキャンセル料10,000円をいただき別日にリスケ可能です。"),
+]
+trs = "\n".join(f"    <tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a,b in rows)
+body_legal = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Legal</p><h1>特定商取引法に基づく表記</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <table class="legal-table"><tbody>
+{trs}
+  </tbody></table>
+</div></div>
+"""
+page("legal.html", "", "特定商取引法に基づく表記｜Ringbellの宿命鑑定",
+     "Ringbellの宿命鑑定（合同会社Ringbell）の特定商取引法に基づく表記です。",
+     css_all, body_legal, after=footer_c)
+print("profile-eri.html, legal.html ok")
