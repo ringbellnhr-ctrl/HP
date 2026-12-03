@@ -182,7 +182,9 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
 .fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
 .fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
 .sho { width: 120px; aspect-ratio: 3 / 4; }
-.fv-photo { aspect-ratio: 4 / 3; }
+.fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
+.fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
+picture.photo { display: block; overflow: hidden; }
 @media (min-width: 1024px) {
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
   .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
@@ -260,7 +262,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
         <p class="label">山梨・甲府／東京・恵比寿　対面・電話・Zoom</p>
       </div>
     </div>
-    <div class="ph fv-photo">【写真：鑑定ルーム（甲府）<br>または鑑定士2名】</div>
+    <picture class="fv-photo"><source type="image/avif" srcset="img/kofu-fv-640.avif 640w, img/kofu-fv-1000.avif 1000w" sizes="(min-width: 1024px) 560px, 100vw"><img src="img/kofu-fv-640.webp" srcset="img/kofu-fv-640.webp 640w, img/kofu-fv-1000.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" width="1000" height="1250" alt="甲府のサロンの外観" fetchpriority="high"></picture>
   </div>
 </section>
 

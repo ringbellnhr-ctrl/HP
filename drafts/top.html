@@ -195,7 +195,9 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
 .fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
 .fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
 .sho { width: 120px; aspect-ratio: 3 / 4; }
-.fv-photo { aspect-ratio: 4 / 3; }
+.fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
+.fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
+picture.photo { display: block; overflow: hidden; }
 @media (min-width: 1024px) {
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
   .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
@@ -339,7 +341,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
         <p class="label">山梨・甲府／東京・恵比寿　対面・電話・Zoom</p>
       </div>
     </div>
-    <div class="ph fv-photo">【写真：鑑定ルーム（甲府）<br>または鑑定士2名】</div>
+    <picture class="fv-photo"><source type="image/avif" srcset="img/kofu-fv-640.avif 640w, img/kofu-fv-1000.avif 1000w" sizes="(min-width: 1024px) 560px, 100vw"><img src="img/kofu-fv-640.webp" srcset="img/kofu-fv-640.webp 640w, img/kofu-fv-1000.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" width="1000" height="1250" alt="甲府のサロンの外観" fetchpriority="high"></picture>
   </div>
 </section>
 
@@ -412,7 +414,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
     </div>
     <div class="people">
       <article class="person">
-        <div class="ph photo">【写真：萩原江里（4:5）】</div>
+        <picture class="photo"><source type="image/avif" srcset="img/eri-400.avif 400w, img/eri-800.avif 800w" sizes="(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw"><img src="img/eri-400.webp" srcset="img/eri-400.webp 400w, img/eri-800.webp 800w" sizes="(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw" width="800" height="1000" alt="鑑定士 萩原江里" loading="lazy" decoding="async"></picture>
         <div>
           <p class="role">鑑定士</p>
           <h3>萩原江里</h3>
@@ -426,7 +428,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
         </div>
       </article>
       <article class="person">
-        <div class="ph photo">【写真：萩原寛之（4:5）】</div>
+        <picture class="photo"><source type="image/avif" srcset="img/hiroyuki-400.avif 400w" sizes="(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw"><img src="img/hiroyuki-400.webp" srcset="img/hiroyuki-400.webp 400w" sizes="(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw" width="400" height="500" alt="鑑定士 萩原寛之" loading="lazy" decoding="async"></picture>
         <div>
           <p class="role">鑑定士｜関係性デザイナー</p>
           <h3>萩原寛之</h3>
@@ -451,7 +453,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
     </div>
     <div class="bases">
       <article class="base">
-        <div class="ph photo">【写真：甲府のサロン 外観・鑑定ルーム】</div>
+        <picture class="photo"><source type="image/avif" srcset="img/kofu-base-640.avif 640w, img/kofu-base-1200.avif 1200w" sizes="(min-width: 1024px) 520px, 100vw"><img src="img/kofu-base-640.webp" srcset="img/kofu-base-640.webp 640w, img/kofu-base-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 100vw" width="1200" height="675" alt="甲府のサロンの外観" loading="lazy" decoding="async"></picture>
         <div class="base-body">
           <h3>山梨・甲府<span>Kofu</span></h3>
           <dl>

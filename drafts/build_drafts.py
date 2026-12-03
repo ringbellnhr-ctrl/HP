@@ -27,6 +27,15 @@ def icon(name, cls="icon"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{I[name]}</svg>'
 
 
+def pic(name, widths, w, h, alt, cls="", sizes="100vw", fv=False):
+    """<picture> AVIF + WebP（design.md 6章）"""
+    av = ", ".join(f"img/{name}-{x}.avif {x}w" for x in widths)
+    wb = ", ".join(f"img/{name}-{x}.webp {x}w" for x in widths)
+    load = 'fetchpriority="high"' if fv else 'loading="lazy" decoding="async"'
+    return (f'<picture class="{cls}"><source type="image/avif" srcset="{av}" sizes="{sizes}">'
+            f'<img src="img/{name}-{widths[0]}.webp" srcset="{wb}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}></picture>')
+
+
 def header():
     return f"""<header class="site-header">
   <div class="wrap header-inner">
@@ -406,7 +415,9 @@ css_c = """
 .fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
 .fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
 .sho { width: 120px; aspect-ratio: 3 / 4; }
-.fv-photo { aspect-ratio: 4 / 3; }
+.fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
+.fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
+picture.photo { display: block; overflow: hidden; }
 @media (min-width: 1024px) {
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
   .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
@@ -466,7 +477,7 @@ body_c = f"""
         <p class="label">山梨・甲府／東京・恵比寿　対面・電話・Zoom</p>
       </div>
     </div>
-    <div class="ph fv-photo">【写真：鑑定ルーム（甲府）<br>または鑑定士2名】</div>
+    {pic("kofu-fv", [640, 1000], 1000, 1250, "甲府のサロンの外観", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
   </div>
 </section>
 
@@ -615,7 +626,7 @@ body_c_lower = f"""
     </div>
     <div class="people">
       <article class="person">
-        <div class="ph photo">【写真：萩原江里（4:5）】</div>
+        {pic("eri", [400, 800], 800, 1000, "鑑定士 萩原江里", "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}
         <div>
           <p class="role">鑑定士</p>
           <h3>萩原江里</h3>
@@ -629,7 +640,7 @@ body_c_lower = f"""
         </div>
       </article>
       <article class="person">
-        <div class="ph photo">【写真：萩原寛之（4:5）】</div>
+        {pic("hiroyuki", [400], 400, 500, "鑑定士 萩原寛之", "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}
         <div>
           <p class="role">鑑定士｜関係性デザイナー</p>
           <h3>萩原寛之</h3>
@@ -654,7 +665,7 @@ body_c_lower = f"""
     </div>
     <div class="bases">
       <article class="base">
-        <div class="ph photo">【写真：甲府のサロン 外観・鑑定ルーム】</div>
+        {pic("kofu-base", [640, 1200], 1200, 675, "甲府のサロンの外観", "photo", "(min-width: 1024px) 520px, 100vw")}
         <div class="base-body">
           <h3>山梨・甲府<span>Kofu</span></h3>
           <dl>
