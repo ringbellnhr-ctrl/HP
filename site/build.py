@@ -1,0 +1,1321 @@
+#!/usr/bin/env python3
+"""Ringbellの宿命鑑定 サイト生成スクリプト。
+
+使い方: python3 site/build.py  → public/ 以下に各ページの index.html を書き出す
+（_base.css は各ページにインライン化。画像は public/img/）
+"""
+import pathlib
+
+HERE = pathlib.Path(__file__).parent
+BASE_CSS = (HERE / "_base.css").read_text(encoding="utf-8")
+OUT = HERE.parent / "public"
+LINE_URL = "https://lin.ee/f2gzRdeJ"
+
+# Lucide icons (stroke 1.5)
+I = {
+    "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "menu": '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+    "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    "briefcase": '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    "user": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    "pen": '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+    "book": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "baby": '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
+}
+
+
+def icon(name, cls="icon"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{I[name]}</svg>'
+
+
+def pic(name, widths, w, h, alt, cls="", sizes="100vw", fv=False):
+    """<picture> AVIF + WebP（design.md 6章）"""
+    av = ", ".join(f"/img/{name}-{x}.avif {x}w" for x in widths)
+    wb = ", ".join(f"/img/{name}-{x}.webp {x}w" for x in widths)
+    load = 'fetchpriority="high"' if fv else 'loading="lazy" decoding="async"'
+    return (f'<picture class="{cls}"><source type="image/avif" srcset="{av}" sizes="{sizes}">'
+            f'<img src="/img/{name}-{widths[0]}.webp" srcset="{wb}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}></picture>')
+
+
+def header():
+    return f"""<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
+    <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav">{icon("menu", "icon icon-24")}</button>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="/business/">法人のご相談</a></li>
+        <li><a href="/personal/">個人鑑定</a></li>
+        <li><a href="/naming/">命名</a></li>
+        <li><a href="/school/">スクール</a></li>
+        <li><a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">相談・予約</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>"""
+
+
+SCRIPT = """<script>
+(() => {
+  const h = document.querySelector('.site-header');
+  const onScroll = () => h.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('gnav');
+  const OPEN = '%(x)s', CLOSED = '%(menu)s';
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    btn.querySelector('svg').innerHTML = open ? OPEN : CLOSED;
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  const cta = document.querySelector('.sp-cta'), fvBtn = document.querySelector('[data-fv-cta]');
+  if (cta && fvBtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting)).observe(fvBtn);
+  } else if (cta) { cta.classList.add('show'); }
+
+  const fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10%% 0px' });
+    fades.forEach(el => io.observe(el));
+  } else { fades.forEach(el => el.classList.add('in')); }
+})();
+</script>""" % {"x": I["x"], "menu": I["menu"]}
+
+
+def page(file, badge, title, desc, css, body, after="", head_extra=""):
+    html = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+{head_extra}
+<style>
+{BASE_CSS}
+/* ===== {badge} ===== */
+{css}
+</style>
+</head>
+<body>
+{header()}
+<main>
+{body}
+</main>
+{after}
+<a class="btn btn-primary sp-cta" href="{LINE_URL}" target="_blank" rel="noopener">相談・予約</a>
+{f'<span class="draft-badge">{badge}</span>' if badge else ""}
+{SCRIPT}
+</body>
+</html>
+"""
+    out = OUT / file
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print("wrote", file)
+
+
+CALLIGRAPHY = '<div class="ph sho" role="img" aria-label="自筆の書（仮置き）">【自筆の書<br>SVG】</div>'
+
+
+# =====================================================================
+# 案C：中間
+# =====================================================================
+css_c = """
+.fv { padding: var(--space-4) 0 var(--space-5); }
+.fv-grid { display: grid; gap: var(--space-4); }
+.fv-copy { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+.fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
+.fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
+.sho { width: 120px; aspect-ratio: 3 / 4; }
+.fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
+.fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
+picture.photo { display: block; overflow: hidden; }
+@media (min-width: 1024px) {
+  .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
+  .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
+  .fv-catch { font-size: 2.5rem; }
+  .sho { width: 150px; }
+  .fv-photo { aspect-ratio: 4 / 5; }
+}
+
+.promise h2 { font-size: 1.5rem; line-height: 1.7; margin-bottom: var(--space-3); }
+@media (min-width: 640px) { .promise h2 { font-size: 2rem; } }
+
+.aud { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .aud { grid-template-columns: 1fr 1fr; } }
+.aud-card { border-radius: 4px; padding: var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; border: 1px solid transparent; transition: border-color .2s; }
+@media (min-width: 640px) { .aud-card { padding: var(--space-4); } }
+.aud-card:hover { border-color: var(--color-text); }
+.aud-card:hover .more .icon { transform: translateX(4px); }
+.aud-card.biz { background: var(--color-business-tint); }
+.aud-card.biz .tag { color: var(--color-business); }
+.aud-card.per { background: var(--color-personal-tint); }
+.aud-card .tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 0.8125rem; letter-spacing: 0.08em; }
+.aud-card ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; border-top: 1px solid rgba(31,30,28,.12); }
+.aud-card li { padding: 10px 0; border-bottom: 1px solid rgba(31,30,28,.12); font-size: 0.9375rem; display: flex; justify-content: space-between; gap: var(--space-2); }
+.aud-card li span:last-child { color: var(--color-text-muted); white-space: nowrap; }
+.more { display: inline-flex; align-items: center; gap: var(--space-0); font-size: 0.9375rem; margin-top: auto; padding-top: var(--space-2); }
+.more .icon { transition: transform .2s; }
+
+.subs { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+@media (min-width: 640px) { .subs { grid-template-columns: repeat(3, 1fr); } }
+.sub { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); text-decoration: none; display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-2); align-items: center; min-height: 44px; transition: border-color .2s; }
+.sub:hover { border-color: var(--color-text); }
+.sub:hover .icon:last-child { transform: translateX(4px); }
+.sub .icon:last-child { transition: transform .2s; }
+.sub b { font-weight: normal; font-family: var(--font-heading); font-size: 1.0625rem; display: block; }
+.sub small { color: var(--color-text-muted); }
+
+.about-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+@media (min-width: 1024px) { .about-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+.three { display: grid; gap: 0; border-top: 1px solid var(--color-text); }
+@media (min-width: 1024px) { .three { grid-template-columns: repeat(3, 1fr); } }
+.three > div { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+@media (min-width: 1024px) { .three > div { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 0; } .three > div + div { border-left: 1px solid var(--color-border); padding-left: var(--space-3); } }
+.three .n { font-family: var(--font-heading); font-size: 2rem; color: var(--color-text-muted); line-height: 1; display: block; margin-bottom: var(--space-2); }
+.three h3 { margin-bottom: var(--space-1); }
+.three p { font-size: 0.9375rem; }
+"""
+
+body_c = f"""
+<section class="fv">
+  <div class="wrap fv-grid">
+    <div class="fv-copy">
+      <h1 class="fv-catch">未来は、<br>理解から始まる。</h1>
+      <div class="fv-text">
+        {CALLIGRAPHY}
+        <p>算命学と姓名判断で、その人が生まれ持った性質と巡ってくる時期を読み解きます。</p>
+        <div><a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener" data-fv-cta>相談・予約</a></div>
+        <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
+      </div>
+    </div>
+    {pic("kofu-fv", [640, 1000], 1000, 1250, "甲府のサロンの外観", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section promise fade">
+  <div class="wrap wrap-text">
+    <p class="label">Ringbellの考え方</p>
+    <h2 style="margin-top:8px">違いを生むのは、<br>「誰が」「どの役割で」「いつ」動くか。</h2>
+    <p>占いを「当てもの」として扱わず、生年月日と名前から、その人が生まれ持った性質と巡ってくる時期を読み解きます。個人の鑑定に加えて、経営者の判断や人事、会社名・お子さまの名付けのご相談も受けています。</p>
+  </div>
+</section>
+
+<section class="section fade" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">For you</p>
+    <h2 style="margin:8px 0 var(--space-4)">ご相談の入口</h2>
+    <div class="aud">
+      <a class="aud-card biz" href="/business/">
+        <span class="tag">{icon("briefcase")}経営者・人事担当の方</span>
+        <h3>法人のご相談</h3>
+        <p>経営者の判断、配置・育成、チームづくりに、「人とタイミング」の物差しを。</p>
+        <ul>
+          <li><span>経営者の経営相談</span><span>企業鑑定 99,000円〜</span></li>
+          <li><span>人事×算命学</span><span>顧問 月額110,000円〜</span></li>
+          <li><span>企業研修 YOUR CARDS for TEAM</span><span>10名 198,000円〜</span></li>
+        </ul>
+        <span class="more">法人のご相談を見る{icon("arrow")}</span>
+      </a>
+      <a class="aud-card per" href="/personal/">
+        <span class="tag">{icon("user")}個人の方</span>
+        <h3>個人鑑定</h3>
+        <p>人間関係やお仕事・結婚やお引越しなど、ご自身の人生のご相談を。</p>
+        <ul>
+          <li><span>宿命鑑定（3時間・鑑定書付）</span><span>38,500円</span></li>
+          <li><span>お試し鑑定（60分）</span><span>19,800円</span></li>
+          <li><span>リピート鑑定</span><span>30分 8,800円〜</span></li>
+        </ul>
+        <span class="more">個人鑑定を見る{icon("arrow")}</span>
+      </a>
+    </div>
+    <div class="subs">
+      <a class="sub" href="/naming/">{icon("pen")}<span><b>命名</b><small>会社名・屋号／お子さま</small></span>{icon("arrow")}</a>
+      <a class="sub" href="/timing/">{icon("clock")}<span><b>タイミングの相談</b><small>90分 25,300円〜</small></span>{icon("arrow")}</a>
+      <a class="sub" href="/school/">{icon("book")}<span><b>スクール</b><small>算命学を学ぶ</small></span>{icon("arrow")}</a>
+    </div>
+    <p class="small muted" style="margin-top:var(--space-2)">料金はすべて税込</p>
+  </div>
+</section>
+
+<section class="section fade" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-head">
+      <div><p class="label">About</p><h2 style="margin-top:8px">算命学でわかること</h2></div>
+      <p>生年月日から、その人がもともと持っている性質と、時期による変化を読みます。</p>
+    </div>
+    <div class="three">
+      <div><span class="n">1</span><h3>資質</h3><p>前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か</p></div>
+      <div><span class="n">2</span><h3>攻めどき・守りどき</h3><p>大運（10年ごとの流れ）と天中殺から、動くのに向く時期と、土台を固めるのに向く時期</p></div>
+      <div><span class="n">3</span><h3>人との組み合わせ</h3><p>家族・右腕・部下との相性と、役割分担</p></div>
+    </div>
+  </div>
+</section>
+"""
+
+
+# =====================================================================
+# 案C 完成版（上部＋下部）→ top.html
+# =====================================================================
+css_c_lower = """
+/* --- 鑑定士 --- */
+.people { display: grid; gap: var(--space-5); }
+@media (min-width: 640px) { .people { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.person { display: grid; gap: var(--space-3); align-content: start; }
+.person .photo { aspect-ratio: 4 / 5; border-radius: 0; }
+@media (min-width: 1024px) { .person { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.person .role { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.person h3 { font-size: 1.5rem; margin-bottom: var(--space-2); }
+.person ul { list-style: none; margin: 0 0 var(--space-3); padding: 0; border-top: 1px solid var(--color-border); }
+.person li { padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.9375rem; line-height: 1.7; }
+.person .charge { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.link-arrow { display: inline-flex; align-items: center; gap: var(--space-0); min-height: 44px; text-decoration: none; font-size: 0.9375rem; border-bottom: 1px solid var(--color-text); }
+.link-arrow .icon { transition: transform .2s; }
+.link-arrow:hover .icon { transform: translateX(4px); }
+.together { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+
+/* --- 拠点 --- */
+.bases { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .bases { grid-template-columns: 1fr 1fr; } }
+.base { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+.base .photo { aspect-ratio: 16 / 9; border: 0; border-bottom: 1px solid var(--color-border); }
+.base-body { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+@media (min-width: 640px) { .base-body { padding: var(--space-4); } }
+.base h3 { display: flex; align-items: baseline; gap: var(--space-2); }
+.base h3 span { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.base dl { margin: 0; display: grid; gap: var(--space-1); font-size: 0.9375rem; }
+.base dl div { display: grid; grid-template-columns: 7em 1fr; gap: var(--space-2); padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+.base dt { color: var(--color-text-muted); font-size: 0.875rem; }
+.base dd { margin: 0; line-height: 1.7; }
+.map-slot { margin-top: var(--space-1); }
+.map-btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--color-text); font: inherit; font-size: 0.9375rem; color: var(--color-text); cursor: pointer; }
+.map-slot iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--color-border); display: block; }
+.base .foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; }
+.online { margin-top: var(--space-3); display: flex; gap: var(--space-2); align-items: flex-start; font-size: 0.9375rem; }
+
+/* --- コラム --- */
+.col-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.cols { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-text); }
+.cols a { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+@media (min-width: 1024px) { .cols a { grid-template-columns: 9rem 8rem 1fr auto; align-items: center; gap: var(--space-3); } }
+@media (max-width: 1023px) { .cols a { grid-template-columns: auto 1fr; column-gap: var(--space-2); } .cols .t { grid-column: 1 / -1; } }
+.cols-empty a { grid-template-columns: 8rem 1fr auto !important; }
+.cols time, .cols .cat { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.cols .t { font-family: var(--font-heading); font-size: 1.0625rem; line-height: 1.7; }
+.cols .icon { display: none; transition: transform .2s; }
+@media (min-width: 1024px) { .cols .icon { display: block; } }
+.cols a:hover .t { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.cols a:hover .icon { transform: translateX(4px); }
+
+/* --- CTA --- */
+.cta { background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.cta-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr auto; align-items: center; gap: var(--space-6); } }
+.cta h2 { margin: 8px 0 var(--space-2); }
+.cta .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* --- フッター --- */
+.site-footer { padding: var(--space-5) 0 var(--space-4); font-size: 0.875rem; }
+.foot-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 1024px) { .foot-grid { grid-template-columns: 1.2fr 1fr 1fr; } }
+.site-footer .logo { font-size: 1.125rem; display: inline-block; margin-bottom: var(--space-2); }
+.site-footer h3 { font-size: 0.9375rem; margin-bottom: var(--space-1); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.site-footer ul a { display: inline-block; padding: 8px 0; text-decoration: none; }
+.site-footer ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.copy { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; color: var(--color-text-muted); font-size: 0.8125rem; }
+.copy a { color: inherit; }
+"""
+
+body_c_lower = f"""
+<section class="section fade" id="profile" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-head">
+      <div><p class="label">Profile</p><h2 style="margin-top:8px">鑑定士</h2></div>
+      <p>個人の宿命鑑定は萩原江里が担当し、法人のご相談には2人で入ります。</p>
+    </div>
+    <div class="people">
+      <article class="person">
+        {pic("eri", [400, 800], 800, 1000, "鑑定士 萩原江里", "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}
+        <div>
+          <p class="role">鑑定士</p>
+          <h3>萩原江里</h3>
+          <ul>
+            <li>算命学・姓名判断・数秘を元に理論的に鑑定</li>
+            <li>1000人以上の鑑定を経て鑑定体系を創り上げました</li>
+            <li>合同会社Ringbell代表社員　1981年生まれ2児の母</li>
+          </ul>
+          <p class="charge">担当：個人の宿命鑑定・法人のご相談</p>
+          <a class="link-arrow" href="/profile/eri/">プロフィールを見る{icon("arrow")}</a>
+        </div>
+      </article>
+      <article class="person">
+        {pic("hiroyuki", [400], 400, 500, "鑑定士 萩原寛之", "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}
+        <div>
+          <p class="role">鑑定士｜関係性デザイナー</p>
+          <h3>萩原寛之</h3>
+          <ul>
+            <li>企業での営業・人事・組織開発</li>
+            <li>人事システムのコンサルティング、保育・介護施設の運営</li>
+            <li>算命学 約10年／姓名判断 約6年</li>
+          </ul>
+          <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名</p>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
+            <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
+            <a class="link-arrow" href="https://www.instagram.com/hagiwara_hiroyuki22/" target="_blank" rel="noopener">Instagram{icon("arrow")}</a>
+            <a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">note{icon("arrow")}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section fade" id="access" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-head">
+      <div><p class="label">Access</p><h2 style="margin-top:8px">拠点</h2></div>
+      <p>山梨・甲府と東京・代官山のサロンで、対面の鑑定を行っています。</p>
+    </div>
+    <div class="bases">
+      <article class="base">
+        {pic("kofu-base", [640, 1200], 1200, 675, "甲府のサロンの外観", "photo", "(min-width: 1024px) 520px, 100vw")}
+        <div class="base-body">
+          <h3>山梨・甲府<span>Kofu</span></h3>
+          <dl>
+            <div><dt>住所</dt><dd>〒400-0027<br>山梨県甲府市富士見1-3-22D</dd></div>
+            <div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど</dd></div>
+            <div><dt>駐車場</dt><dd>あり</dd></div>
+            <div><dt>営業日</dt><dd>定休日なし</dd></div>
+          </dl>
+          <div class="map-slot" data-map="山梨県甲府市富士見1-3-22">
+            <button class="map-btn" type="button">{icon("arrow")}地図を表示する（Googleマップ）</button>
+          </div>
+          <div class="foot"><a class="link-arrow" href="/area/yamanashi/">甲府のサロンについて{icon("arrow")}</a></div>
+        </div>
+      </article>
+      <article class="base">
+        {pic("daikanyama-base", [640, 1200], 1200, 675, "代官山のサロンでの鑑定の様子", "photo", "(min-width: 1024px) 520px, 100vw")}
+        <div class="base-body">
+          <h3>東京・代官山<span>Daikanyama</span></h3>
+          <dl>
+            <div><dt>住所</dt><dd>東京都渋谷区<br><span class="small muted">詳しい場所はご予約時にお知らせします</span></dd></div>
+            <div><dt>アクセス</dt><dd>代官山駅から徒歩6分<br>恵比寿駅から徒歩7分</dd></div>
+            <div><dt>営業日</dt><dd>不定期（月に5日前後）</dd></div>
+          </dl>
+          <div class="foot"><a class="link-arrow" href="/area/daikanyama/">代官山のサロンについて{icon("arrow")}</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="online">{icon("clock")}<span>遠方の方は、電話やZoomでの鑑定にも対応しています。</span></p>
+  </div>
+</section>
+
+<section class="section fade" id="column" style="padding-top:0">
+  <div class="wrap">
+    <div class="col-head">
+      <div><p class="label">Column</p><h2 style="margin-top:8px">新着コラム</h2></div>
+      <a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">noteで一覧を見る{icon("arrow")}</a>
+    </div>
+    <ul class="cols" id="note-list" aria-live="polite">
+      <li class="cols-empty"><a href="https://note.com/hagi0210" target="_blank" rel="noopener"><span class="cat">note</span><span class="t">コラムはnoteで公開しています</span>{icon("arrow")}</a></li>
+    </ul>
+  </div>
+</section>
+<script>
+fetch('/api/note').then(r => r.ok ? r.json() : null).then(d => {{
+  if (!d || !d.items || !d.items.length) return;
+  const ul = document.getElementById('note-list'), arrow = ul.querySelector('svg').outerHTML;
+  ul.replaceChildren(...d.items.map(it => {{
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = it.link; a.target = '_blank'; a.rel = 'noopener';
+    const t = document.createElement('time'); t.textContent = it.date;
+    const c = document.createElement('span'); c.className = 'cat'; c.textContent = 'note';
+    const h = document.createElement('span'); h.className = 't'; h.textContent = it.title;
+    a.append(t, c, h); a.insertAdjacentHTML('beforeend', arrow); li.append(a); return li;
+  }}));
+}}).catch(() => {{}});
+</script>
+
+<section class="section cta">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="label">Contact</p>
+      <h2>ご予約・お問い合わせ</h2>
+      <p>希望の鑑定種類や日程についてLINEでご連絡ください。<br>個人鑑定と企業鑑定のどちらか迷う場合も、ご相談内容をお送りいただければご案内します。</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">LINEで相談・予約</a>
+      <a class="btn btn-secondary" href="/business/personal-or-business/">個人鑑定と企業鑑定のちがい</a>
+    </div>
+  </div>
+</section>
+"""
+
+footer_c = f"""<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
+        <p class="muted">山梨県甲府市富士見1-3-22D<br>東京都渋谷区</p>
+      </div>
+      <nav aria-label="ご相談メニュー">
+        <h3>ご相談</h3>
+        <ul>
+          <li><a href="/business/">法人のご相談</a></li>
+          <li><a href="/personal/">個人鑑定</a></li>
+          <li><a href="/naming/company/">会社名・屋号の命名</a></li>
+          <li><a href="/naming/baby/">お子さまの名付け</a></li>
+          <li><a href="/timing/">タイミングの相談</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ringbellについて">
+        <h3>Ringbellについて</h3>
+        <ul>
+          <li><a href="/school/">スクール</a></li>
+          <li><a href="/profile/">鑑定士</a></li>
+          <li><a href="/area/yamanashi/">甲府のサロン</a></li>
+          <li><a href="/area/daikanyama/">代官山のサロン</a></li>
+          <li><a href="https://note.com/hagi0210" target="_blank" rel="noopener">コラム（note）</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>&copy; 合同会社Ringbell</span>
+      <a href="/legal/">特定商取引法に基づく表記</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.map-slot').forEach(slot => {{
+  slot.querySelector('.map-btn').addEventListener('click', () => {{
+    const f = document.createElement('iframe');
+    f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(slot.dataset.map) + '&output=embed';
+    f.title = slot.dataset.map + 'の地図'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    slot.replaceChildren(f);
+  }});
+}});
+</script>"""
+
+jsonld = """<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "#org", "name": "合同会社Ringbell", "brand": {"@type": "Brand", "name": "Ringbellの宿命鑑定"}},
+    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 甲府", "parentOrganization": {"@id": "#org"},
+     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}},
+    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
+     "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
+    {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
+    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}, "sameAs": ["https://www.instagram.com/hagiwara_hiroyuki22/", "https://note.com/hagi0210"]}
+  ]
+}
+</script>"""
+
+page("index.html", "", "Ringbellの宿命鑑定｜算命学と姓名判断の鑑定・命名・法人相談",
+     "山梨・甲府と東京・代官山のサロンで、算命学と姓名判断にもとづく宿命鑑定を行っています。経営者の判断や人事、会社名・お子さまの名付けのご相談も。ご予約はLINEで。",
+     css_c + css_c_lower, body_c + body_c_lower, after=footer_c, head_extra=jsonld)
+
+
+# ===== 下層ページ（下書き）共通 =====
+css_sub = """
+.sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
+.sub-head h1 { margin-top: 8px; }
+.prose { padding: var(--space-5) 0 var(--space-6); }
+.prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.prose h2:first-child { margin-top: 0; }
+.pf-top { display: grid; gap: var(--space-3); align-items: start; }
+@media (min-width: 640px) { .pf-top { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.pf-top .photo { border: 1px solid var(--color-border); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); line-height: 1.8; }
+.legal-table tr:first-child th, .legal-table tr:first-child td { border-top: 1px solid var(--color-text); }
+.legal-table th { font-weight: 500; color: var(--color-text-muted); font-size: 0.875rem; }
+@media (min-width: 640px) { .legal-table th { width: 15em; padding-right: var(--space-3); } }
+@media (max-width: 639px) { .legal-table tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); } .legal-table th, .legal-table td { display: block; padding: 0; border: 0 !important; } .legal-table th { margin-bottom: 4px; } }
+"""
+css_all = css_c + css_c_lower + css_sub
+
+body_eri = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>鑑定士：萩原江里</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <div class="pf-top">
+    {pic("eri", [400, 800], 800, 1000, "鑑定士 萩原江里", "photo", "(min-width: 640px) 200px, 100vw")}
+    <div><p class="label">鑑定士</p><h2 style="border:0;padding:0;margin:4px 0 var(--space-2)">萩原江里</h2>
+    <p>合同会社Ringbell代表社員　1981年生まれ2児の母</p></div>
+  </div>
+  <h2>沿革</h2>
+  <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内臓の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
+  <h2>鑑定について</h2>
+  <p>算命学・姓名判断・数秘を元に理論的に鑑定をしていきます。<br>
+  私の鑑定の中では超能力のようなものは登場しません。<br>
+  むしろ私自身の意見や感情などに流されないように注意して、自然法則に則って読み解いたことを、そのままストレートにお伝えすることを心がけています。<br>
+  自分を知る、相手を知る、仕事や家庭内など全ての人間関係、経営やお仕事、結婚やお引越しなどのライフイベント等、お悩み解決にお役に立てればと思います。<br>
+  全てにおいて「自然の法則上どうなのか」「どうすれば自分らしく生きられるのか」という視点から極力直球勝負でお答えさせていただきますので、よろしくお願いいたします！</p>
+</div></div>
+"""
+page("profile/eri/index.html", "", "鑑定士 萩原江里｜Ringbellの宿命鑑定",
+     "Ringbellの宿命鑑定の鑑定士、萩原江里のプロフィール。算命学・姓名判断・数秘を元に理論的に鑑定を行います。",
+     css_all, body_eri, after=footer_c)
+
+rows = [
+ ("販売業者", "合同会社Ringbell"),
+ ("担当者", "萩原寛之"),
+ ("店舗", "〒400-0027 山梨県甲府市富士見１－３－２２D"),
+ ("電話番号", "請求があった場合には遅滞なく開示いたします。"),
+ ("問い合わせ先メールアドレス", '<a href="mailto:ringbellnhr@gmail.com">ringbellnhr@gmail.com</a>'),
+ ("販売価格", "各メニューページに記載の金額（税込）"),
+ ("商品価格以外で必要な料金の説明", "ZOOM鑑定、電話鑑定の場合の通信料"),
+ ("支払方法", "現金・銀行振込"),
+ ("支払期限", "銀行振込による事前決済を日程確定後2日以内にお願いします"),
+ ("振込先", "日程確定時にLINEでお知らせします。当方から別の口座をご案内することはありません。"),
+ ("役務の提供時期", "日程確定後、ご予約いただいた日時に鑑定を行います。"),
+ ("キャンセルについて", "決済後のキャンセル（返金）不可となります。<br>やむを得ず予定を変更する場合、3日前までは調整可能ですが、それ以降はキャンセル料10,000円をいただき別日にリスケ可能です。"),
+]
+trs = "\n".join(f"    <tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a,b in rows)
+body_legal = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Legal</p><h1>特定商取引法に基づく表記</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <table class="legal-table"><tbody>
+{trs}
+  </tbody></table>
+</div></div>
+"""
+page("legal/index.html", "", "特定商取引法に基づく表記｜Ringbellの宿命鑑定",
+     "Ringbellの宿命鑑定（合同会社Ringbell）の特定商取引法に基づく表記です。",
+     css_all, body_legal, after=footer_c)
+
+
+IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
+body_hiro = f"""
+<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>萩原寛之</h1></div></div>
+<div class="prose"><div class="wrap wrap-text">
+  <div class="pf-top">
+    {pic("hiroyuki", [400], 400, 500, "鑑定士 萩原寛之", "photo", "(min-width: 640px) 200px, 100vw")}
+    <div><p class="label">鑑定士｜関係性デザイナー</p>
+    <p style="font-family:var(--font-heading);font-size:1.25rem;margin-top:var(--space-2)">未来は、理解から始まる。</p></div>
+  </div>
+  <h2>プロフィール</h2>
+  <p>企業で営業・人事・組織開発に携わり、人事システムのコンサルティングを経験。その後、保育・介護施設の運営に関わる。採用、配置、育成、チームづくり。どの現場でも向き合ってきたのは、「人と人がどうすればうまくいくか」という問いだった。</p>
+  <p>算命学を学んで約10年、姓名判断を学んで約6年。生まれ持った性質の違いがわかると、人を責める理由が減り、活かす方法が見えてくる。その確信から、鑑定士として活動している。</p>
+  <p>現在は、Ringbellで法人向けの研修・鑑定と、経営・人事のご相談、命名を担当。個人の宿命鑑定は萩原江里が担当し、法人のご相談には2人で入る。</p>
+  <p>書を嗜む。</p>
+  <h2>経歴</h2>
+  <ul>
+    <li>企業での営業・人事・組織開発</li>
+    <li>人事システムのコンサルティング</li>
+    <li>保育・介護施設の運営</li>
+    <li>算命学 約10年／姓名判断 約6年</li>
+  </ul>
+  <h2>専門</h2>
+  <ul>
+    <li>人と組織の関係の読み解き（採用・配置・育成・チームづくり）</li>
+    <li>会社名・屋号・お子さまの命名</li>
+    <li>法人研修「YOUR CARDS for TEAM」</li>
+  </ul>
+  <h2>担当メニュー</h2>
+  <ul>
+    <li>法人研修・企業鑑定</li>
+    <li>経営・人事のご相談</li>
+    <li><a href="/naming/company/">会社名・屋号の命名</a></li>
+    <li><a href="/naming/baby/">お子さまの名付け</a></li>
+  </ul>
+  <h2>リンク</h2>
+  <p style="display:flex;gap:var(--space-3);flex-wrap:wrap"><a class="link-arrow" href="{IG_HIRO}" target="_blank" rel="noopener">Instagram{icon("arrow")}</a><a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">note{icon("arrow")}</a></p>
+</div></div>
+"""
+jsonld_hiro = """<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー",
+ "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}, "sameAs": ["%s", "https://note.com/hagi0210"]}
+</script>""" % IG_HIRO
+page("profile/hiroyuki/index.html", "", "萩原寛之｜鑑定士・関係性デザイナー｜Ringbellの宿命鑑定",
+     "算命学を約10年、姓名判断を約6年学んだ鑑定士。企業の営業・人事・組織開発、保育・介護施設の運営を経て、人と組織の関係を算命学で読み解く。法人研修、経営・人事のご相談、命名を担当。",
+     css_all + "\n.prose ul { padding-left: 1.2em; margin: 0; } .prose li { margin: 4px 0; }", body_hiro, after=footer_c, head_extra=jsonld_hiro)
+
+
+# =====================================================================
+# 下層ページ共通の部品
+# =====================================================================
+css_parts = """
+.lead { font-size: 1.0625rem; line-height: 2; margin-top: var(--space-3); }
+.crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+.blk { padding: var(--space-5) 0 0; }
+.blk:last-of-type { padding-bottom: var(--space-6); }
+.blk > .wrap > h2 { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-text); }
+.biz-page .blk > .wrap > h2 { border-top-color: var(--color-business); }
+.blk h3 { margin: var(--space-3) 0 var(--space-1); }
+.blk p + p { margin-top: 0; }
+.list { margin: 0; padding-left: 1.2em; } .list li { margin: 4px 0; }
+.list li::marker { color: var(--color-text-muted); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; border-top: 1px solid var(--color-border); }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2.5em 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.steps li::before { content: counter(st); font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-muted); line-height: 1.5; }
+.steps b { font-weight: 500; display: block; }
+.steps span { color: var(--color-text-muted); font-size: 0.9375rem; }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--space-2) 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.9375rem; min-width: 32em; }
+.tbl.narrow { min-width: 0; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px var(--space-2) 12px 0; border-bottom: 1px solid var(--color-border); line-height: 1.7; }
+.tbl thead th { font-weight: 500; font-size: 0.8125rem; color: var(--color-text-muted); border-bottom: 1px solid var(--color-text); }
+.tbl tbody th { font-weight: 500; }
+.biz-page .tbl thead th { border-bottom-color: var(--color-business); }
+@media (max-width: 639px) {
+  .tbl { min-width: 0; }
+  .tbl thead { display: none; }
+  .tbl tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+  .tbl tbody tr:first-child { border-top: 1px solid var(--color-text); }
+  .biz-page .tbl tbody tr:first-child { border-top-color: var(--color-business); }
+  .tbl th, .tbl td { display: block; padding: 0; border: 0; }
+  .tbl tbody th { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 4px; }
+  .tbl td + td, .tbl th + td { margin-top: 4px; }
+  .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: .06em; }
+}
+.faq { border-top: 1px solid var(--color-border); }
+.faq details { border-bottom: 1px solid var(--color-border); }
+.faq summary { cursor: pointer; list-style: none; padding: var(--space-2) 2em var(--space-2) 0; position: relative; font-weight: 500; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q."; font-family: var(--font-heading); margin-right: .5em; color: var(--color-text-muted); }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: var(--space-2); font-size: 1.25rem; line-height: 1.4; color: var(--color-text-muted); }
+.faq details[open] summary::after { content: "−"; }
+.faq .a { padding: 0 0 var(--space-3) 1.6em; }
+.menu-cards { display: grid; gap: var(--space-2); }
+@media (min-width: 640px) { .menu-cards { grid-template-columns: 1fr 1fr; } }
+.mc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
+a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-text); }
+.mc h3 { margin: 0; font-size: 1.125rem; }
+.mc .price { font-size: 0.9375rem; }
+.mc p { font-size: 0.9375rem; color: var(--color-text-muted); }
+.per-page .mc { background: var(--color-surface); }
+.per-page .tint { background: var(--color-personal-tint); }
+.biz-page .tint { background: var(--color-business-tint); }
+.tint { border-radius: 4px; padding: var(--space-3); }
+@media (min-width: 640px) { .tint { padding: var(--space-4); } }
+.voices { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .voices { grid-template-columns: 1fr 1fr; } }
+.voice { margin: 0; padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; }
+.voice p { font-size: 0.9375rem; }
+.voice cite { display: block; margin-top: var(--space-2); font-style: normal; font-size: 0.8125rem; color: var(--color-text-muted); }
+.fig { margin: var(--space-3) 0; } .fig img { border: 1px solid var(--color-border); }
+.fig figcaption { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: var(--space-1); }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+@media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+.gallery img { border: 1px solid var(--color-border); width: 100%; }
+.hero-photo { margin-top: var(--space-4); }
+.hero-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero-photo .tall img { aspect-ratio: auto; }
+.cols2 { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .cols2 { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.cols3 { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .cols3 { grid-template-columns: repeat(3, 1fr); } }
+.next-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.note { font-size: 0.875rem; color: var(--color-text-muted); }
+.catch { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.8; margin-top: var(--space-2); }
+.flow4 { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
+@media (min-width: 1024px) { .flow4 { grid-template-columns: repeat(4, 1fr); } }
+.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; }
+"""
+css_page = css_c + css_c_lower + css_sub + css_parts
+
+
+def D(t):
+    return f'<span class="dummy">【{t}】</span>'
+
+
+def head(label, h1, lead="", crumbs=()):
+    cr = ""
+    if crumbs:
+        cr = '<nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a>' + "".join(
+            f' / <a href="{h}">{t}</a>' for t, h in crumbs) + "</nav>"
+    ld = f'<p class="lead">{lead}</p>' if lead else ""
+    return f'<div class="sub-head"><div class="wrap wrap-text">{cr}<p class="label">{label}</p><h1>{h1}</h1>{ld}</div></div>'
+
+
+def blk(title, inner, wide=False):
+    w = "wrap" if wide else "wrap wrap-text"
+    t = f"<h2>{title}</h2>" if title else ""
+    return f'<section class="blk fade"><div class="{w}">{t}{inner}</div></section>'
+
+
+def ul(items):
+    return '<ul class="list">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+def steps(items):
+    out = []
+    for it in items:
+        if isinstance(it, tuple):
+            out.append(f"<li><div><b>{it[0]}</b><span>{it[1]}</span></div></li>")
+        else:
+            out.append(f"<li><div><b>{it}</b></div></li>")
+    return '<ol class="steps">' + "".join(out) + "</ol>"
+
+
+def table(headers, rows, narrow=False):
+    th = "".join(f'<th scope="col">{h}</th>' for h in headers) if headers else ""
+    hs = list(headers) if headers else []
+    lab = lambda i: f' data-label="{hs[i]}"' if i < len(hs) and hs[i] else ""
+    body = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td{lab(i + 1)}>{c}</td>" for i, c in enumerate(r[1:]) if c != "") + "</tr>" for r in rows)
+    cls = "tbl narrow" if narrow else "tbl"
+    return f'<div class="tbl-wrap"><table class="{cls}">' + (f"<thead><tr>{th}</tr></thead>" if th else "") + f"<tbody>{body}</tbody></table></div>"
+
+
+def faq(items):
+    return '<div class="faq">' + "".join(f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for q, a in items) + "</div>"
+
+
+def mcards(items):
+    out = []
+    for it in items:
+        title, price, desc = it[0], it[1], it[2]
+        href = it[3] if len(it) > 3 else None
+        inner = f'<h3>{title}</h3><p class="price">{price}</p>' + (f"<p>{desc}</p>" if desc else "")
+        if href:
+            inner += f'<span class="more">詳しく見る{icon("arrow")}</span>'
+            out.append(f'<a class="mc" href="{href}">{inner}</a>')
+        else:
+            out.append(f'<div class="mc">{inner}</div>')
+    return '<div class="menu-cards">' + "".join(out) + "</div>"
+
+
+def links(items):
+    return '<p class="next-links">' + "".join(f'<a class="link-arrow" href="{h}">{t}{icon("arrow")}</a>' for t, h in items) + "</p>"
+
+
+def img(src, alt, w, h, cls=""):
+    return f'<img src="/img/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"{f" class={cls!r}" if cls else ""}>'
+
+
+VOICE = {
+    "M": ("2023年のオーダーメイド手帳鑑定をしました。<br>ビックリするほどその月々に対して言われたことが起こり、来年もお願いしたいと思いました。<br>何より江里さんと話していると、なんでも話せてしまいます。ときには厳しく伝えてくれるのもありがたくて、普段あまり人に相談しないのですが、自分が迷ったときには頼りにしています。", "40代：M様"),
+    "S": ("自分を知る宿命鑑定をしていただきました。<br>普通の占いとは全然違うと感じました。3時間は長いと思っていましたが、当日はあっという間で、もっと江里さんと話したいと思うほど。<br>伸ばしていくべきところと、向き合っていかなければいけないところが明確になり、これからの生き方の指針になりました。<br>また、すごいボリュームのパワポの資料もいただけたことにビックリ。占いって、聞いたあと忘れてしまうことも多かったですが、これまでで一番活用できていると思います。", "30代：S様"),
+    "R": ("以前鑑定をしてもらってからは、定期的にセッションをお願いしています。<br>起業から事業の勝負時、スタッフの採用など、節目節目に利用することで自分のなかの選択肢を限定することが出来て助かっています。<br>事業もうまく軌道に乗ることができました。<br>妄信的に信じるわけではないのですが、いつも採用のときはビックリさせられます。これまでうまくいかなかった理由もだんだんわかってきました。<br>これからもサポートよろしくお願いします。", "30代：R様"),
+    "A": ("次男の名付けをお願いしました。<br>希望している響きに対して、自分達では思いつかない漢字を提案してもらえました。長女や私たち両親との相性も考えてくれていたので安心しました。<br>姓名判断って色々な本やWEBサイトがあって、何が本当かよくわからなかったのですが、こちらにお願いして本当に良かったです。", "30代：A様"),
+}
+
+
+def voices(keys):
+    return '<div class="voices">' + "".join(f'<blockquote class="voice"><p>{VOICE[k][0]}</p><cite>（{VOICE[k][1]}）</cite></blockquote>' for k in keys) + "</div>"
+
+
+CTA = f"""
+<section class="section cta" style="margin-top:var(--space-6)">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="label">Contact</p>
+      <h2>ご予約・お問い合わせ</h2>
+      <p>希望の鑑定種類や日程についてLINEでご連絡ください。</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">LINEで相談・予約</a>
+    </div>
+  </div>
+</section>"""
+
+
+def sub(path, title, desc, body, kind="", extra_css=""):
+    cls = {"biz": "biz-page", "per": "per-page"}.get(kind, "")
+    page(path, "", title, desc, css_page + extra_css, f'<div class="{cls}">{body}</div>{CTA}', after=footer_c)
+
+
+# 共通の原文（旧サイト seimei.html）
+SEIMEI_KIKKYO = """<p>←運命を断定し吉数・凶数と解釈する無料鑑定や書籍などがあります。<br>凶数だから「印鑑をつくりなさい」「改名しましょう」などお金儲けの手段として考え出されたものが今も続いているのです。</p>
+<p>本来は<br>吉数とか凶数とかいうものはありません。<br>姓名判断や易学というのは良い人生を送る為に考えられた学問でした。<br>「命を運ぶ」<br>与えられたエネルギーをいかに良い方向に自ら運んでいくのかということの指針を示すものであると私たちは考えています。</p>"""
+SEIMEI_JIKAKU = """<p>字画を正しく算定するには、次の3条件をすべて満たす必要があります。<br>①旧字体で数える<br>②江戸時代までの筆字体を基準にする<br>③偏・旁・冠が部首の場合は本来の独立した字の画数で数える。</p>
+<p>今の学校で習う新字体で鑑定することはできません。<br>※「明治時代に筆字→ペン字」「戦後簡略字＝当用漢字」に変更され<br>20％近い字が変化してしまっています。</p>
+<p>①旧字体だけを満たしていても、<br>②③が伴わなければ正しい字画にはならないことがポイントです。</p>"""
+SEIMEI_AISHO = """<p>お子様の名付けを行うに当たって重要視しているのが、ご両親やご兄弟との相性診断です。<br>五行陰陽論を元に相性を算出しています。<br>特に自分の価値観を表す内画での相性をみることでまずは家庭で穏やかに過ごせるようなお名前を一緒に考えていきます。<br>※この相性は地画でみることで恋愛の相性をみることもできます</p>"""
+SEIMEI_KAKUSU = """<p><b>地画：自分が思ってきた自分</b><br>子供の頃は下の名前で呼ばれることが多く、自分の性格に影響します。親や友達も地画のイメージを受け取り「君の性格はこうだね」と言われます。自分も性格や将来の希望、恋愛観に影響します。</p>
+<p><b>外画：周囲の人が感じている自分</b><br>大人になり、フルネームで呼ばれるようになると周囲の人は外画のエネルギーを感じ、あなたに対する印象を決めていくときに作用します。同時にあなた自身もそういう自分を感じていきます。</p>
+<p><b>内画：本来の自分</b><br>自分自身の内面を見つめると内画が本当の自分の性格・価値観だと気づきます。本当の価値観を活かした仕事の環境・結婚生活を求めていくことが幸せに近づきます。</p>"""
+FIG_KIKKYO = f'<figure class="fig">{img("seimei-kikkyo.webp", "姓名判断の吉凶の例", 456, 325)}</figure>'
+FIG_AISHO = f'<figure class="fig" style="max-width:360px">{img("seimei-aisho.webp", "五行陰陽論による相性の図", 614, 626)}</figure>'
+FIG_KAKUSU = f'<figure class="fig">{img("seimei-kakusu.webp", "地画・外画・内画の図", 1074, 571)}</figure>'
+NAMING_FLOW = steps([
+    ("LINEで名付け希望の旨を連絡", "日程を調整後に事前決済していただきます（銀行振込）"),
+    ("名前に関するヒアリング（30分程度）", "ご希望のイメージや使いたい漢字や響き・候補などをお伺いします"),
+    ("初回提案と方向性のすり合わせ（30分程度）", "複数の候補をお出しし意見交換をしていきます"),
+    ("最終提案で複数の候補を提示（60分程度）", "いくつかのパターンで最終候補をお出しします"),
+])
+
+
+# =====================================================================
+# 個人鑑定 /personal/ （旧 menu.html・shiryo.html・index.html の原文）
+# =====================================================================
+shiryo_imgs = "".join(img(f"shiryo-{i:02d}.webp", f"鑑定資料の例 {i}", 960, 720) for i in range(1, 13))
+body = head("Personal", "個人鑑定",
+            "東洋哲学をもとにした占い鑑定コンサルティング<br>自然の法則を紐解いていくことで<br>「ピンとくる」答えがみつかります",
+            [("個人鑑定", "/personal/")])
+body += blk("こんなお悩みにお答えします", '<div class="cols3">' + "".join(
+    f'<div class="tint"><h3 style="margin-top:0">{t}</h3>{ul(x)}</div>' for t, x in [
+        ("家庭", ["親との関係改善", "親との同居や介護、相続", "夫婦関係改善", "妊活をうまくいかせる方法", "円満離婚の方法", "子供との関係改善", "子供の才能の伸ばし方", "引越しの時期", "家族と相性の良いお子様名付け"]),
+        ("仕事", ["何に向いているの？", "自分が活躍できる環境とは", "職場での人間関係改善", "転職に良いタイミング", "起業や上場の時期", "採用や人事のこと", "事業継承や跡継ぎ問題", "投資や出店等のタイミング", "会社名や屋号名付け", "ビジネスネーム名付け"]),
+        ("恋愛", ["相手とうまくいくには？", "相手の性格や考え方", "向いている恋愛スタイル", "結婚に良い時期", "同棲のタイミング", "どんな人と相性が良いのか", "自分に向いている婚活とは", "モテ期はくるのか？", "綺麗に縁切りするには？"]),
+    ]) + "</div>", wide=True)
+body += blk("鑑定メニュー", mcards([
+    ("宿命鑑定", "38,500円", "生年月日＆姓名判断で総合的に鑑定します。<br>人間関係やお仕事・結婚やお引越しなどなんでも聞いて頂けます。<br>本鑑定135分、アフターセッション45分の合計3時間となります。<br>アフターセッションは2週間以内に行います。"),
+    ("お試し鑑定", "19,800円 / 60分", "生年月日に基づいて鑑定します。<br>時間内に人間関係やお仕事・結婚やお引越しなどなんでも聞いて頂けます。"),
+    ("リピート鑑定", "30分 8,800円　60分 16,500円", "宿命鑑定または、お試し鑑定をされたあとに、気になることがあった場合リピート鑑定が可能です。ビジネスオーナーの方などで定期的に採用や事業の拡大縮小についてご相談いただく場合も多いです。その他人間関係の変化に応じていつでもご連絡ください。電話やZOOMでも鑑定可能です。"),
+    ("LINEでリピート鑑定", "質問1つにつき 5,500円〜", "LINEでひとつのご質問に対して返答させていただきます。1つの質問につき5,500円。"),
+]) + '<p class="note" style="margin-top:var(--space-2)">料金はすべて税込。日付やタイミングのご相談は、90分以上の鑑定でお受けしています（<a href="/timing/">タイミングの相談</a>）。</p>', wide=True)
+body += blk("鑑定資料", '<p>「宿命鑑定」ではあなたオリジナルの鑑定資料付<br>70ページ以上の鑑定資料</p><p>東洋占星術/五行陰陽論をベースに<br>そもそも自然哲学とは？人間とは？<br>というところから個別の姓名判断に至るまで<br>お一人お一人に資料を作成しております。</p>'
+            + f'<div class="gallery" style="margin-top:var(--space-3)">{shiryo_imgs}</div>', wide=True)
+body += blk("オーダーメイド手帳", '<div class="tint"><p class="catch" style="margin-top:0">来年を<br>なんとなくはじめない</p><p>2027年は、あなたにとってどんな一年になるのでしょうか？<br>新しいことに挑戦する年？<br>じっくり力を蓄える年？<br>それとも、大きな転機を迎える年？<br>算命学では、一人ひとりに異なる運勢の流れがあると考えます。<br>その流れを知り、上手に活かしていくために、2027年の運勢をじっくり読み解きながら、<br>世界にひとつだけの「あなた専用の年間計画」を一緒につくっていきましょう🗓️</p>'
+            + links([("オリジナル手帳作り2027詳細", "/techo/")]) + "</div>")
+body += blk("鑑定の流れ", '<p>鑑定の種類によって多少流れが変わります。<br>詳細はLINEにてお問い合わせください。</p><h3>宿命鑑定（鑑定書付）の場合</h3>' + steps([
+    "LINEで希望の鑑定種類を送る",
+    "「対面鑑定」か「オンライン鑑定」を選択し日時を調整する（普段は山梨県甲府市または東京での鑑定が可能です）",
+    "事前決済（カードor銀行振込）", "生年月日など必要情報を送信", "メインセッション135分鑑定書を受け取る", "アフターフォローセッション45分"]))
+body += blk("お客様の声", voices(["S", "M"]), wide=True)
+body += blk("担当する鑑定士", '<p>個人の宿命鑑定は萩原江里が担当します。</p>' + links([("萩原江里のプロフィール", "/profile/eri/"), ("姓名判断・命名", "/naming/"), ("個人鑑定と企業鑑定のちがい", "/business/personal-or-business/")]))
+sub("personal/index.html", "個人鑑定｜宿命鑑定・お試し鑑定・リピート鑑定｜Ringbellの宿命鑑定",
+    "算命学と姓名判断で総合的に鑑定する宿命鑑定（3時間・70ページ以上の鑑定資料付）、お試し鑑定、リピート鑑定。人間関係・お仕事・結婚・お引越しのご相談に。",
+    body, "per")
+
+
+# =====================================================================
+# 姓名判断・命名 /naming/ （旧 seimei.html の原文）
+# =====================================================================
+body = head("Name Reading", "姓名判断・命名コンサルティング", "", [("命名", "/naming/")])
+body += blk("Ringbellの姓名判断", steps([
+    "正しい字画の算出により鑑定を行っています",
+    "お子様の命名に関してはご家族との相性を算出し、家庭内での安定を重要視しています",
+    "ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます",
+    "命名は単に名前をご提案するだけでなく２人３脚で、納得のいく形のお名前になるよう伴走しながら決定していくことが特徴です"]))
+body += blk("姓名判断に吉凶はない", FIG_KIKKYO + SEIMEI_KIKKYO)
+body += blk("姓名判断の重要なポイント①　姓名判断の自画の数え方", SEIMEI_JIKAKU)
+body += blk("姓名判断の重要なポイント②　生まれたときの名前をベースに鑑定します",
+            "<p>例えば女性は旧姓が一生影響してくるので、旧姓での鑑定を一番重要視しています。結婚などで新しい姓に変わると、その名前で呼ばれる機会が増え、徐々に新しい姓のエネルギーの影響が高まっていくと考えます。</p><p>ご自身の名前は生まれてくる前に自分で決めてきているとも言われており、大切にしていくことをおすすめしています。</p>")
+body += blk("姓名判断による相性", FIG_AISHO + SEIMEI_AISHO)
+body += blk("画数の解説", FIG_KAKUSU + SEIMEI_KAKUSU)
+body += blk("命名コンサルティング", mcards([
+    ("会社名・屋号の命名", "55,000円", "会社・屋号・ビジネスネームの命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご自身のお名前との相性が良い複数パターンのご提案をいたします。", "/naming/company/"),
+    ("お子さまの名付け", "55,000円", "生まれてくるお子様の命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご両親や兄弟間で相性の良いお名前をいくつかご提案いたします。", "/naming/baby/"),
+]) + '<p style="margin-top:var(--space-2)">既存のお名前の鑑定もお受けしております。<br>1件16,500円<br>（追加1名分ごとに11,000円）</p>', wide=True)
+body += blk("命名コンサルティングの流れ", "<p>大切なお名前を伴走して決定していきます</p>" + NAMING_FLOW)
+sub("naming/index.html", "姓名判断・命名コンサルティング｜Ringbellの宿命鑑定",
+    "正しい字画の算出による姓名判断と、会社名・屋号・お子さまの命名コンサルティング。吉凶で決めず、本名やご家族との相性から、納得のいく名前まで伴走します。",
+    body, "per")
+
+
+# =====================================================================
+# 会社名・屋号の命名 /naming/company/ （contents.md 3）
+# =====================================================================
+body = head("Naming", "会社名・屋号の命名",
+            "会社名は、代表者の本名と組み合わさって働きます。Ringbellの社名命名は、画数の吉凶だけで決めるのではなく、代表者の名前の強みを伸ばすか、弱いところを補うかを見極めたうえで、複数の候補をご提案します。候補を出して終わりにせず、納得できる名前に決まるまで伴走します。",
+            [("命名", "/naming/"), ("会社名・屋号の命名", "/naming/company/")])
+body += blk("こんな方に", ul(["これから会社を設立する、法人成りする", "屋号やビジネスネームを決めたい", "今の社名が事業に合っているか確かめたい", "社名変更やブランドの立ち上げを考えている"]))
+body += blk("Ringbellの社名命名の考え方",
+            "<h3>1. 本名が土台</h3><p>ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます</p>"
+            "<h3>2. 吉凶で決めない</h3>" + SEIMEI_KIKKYO.replace("<p>←", "<p>") +
+            "<h3>3. 正しい字画で数える</h3>" + SEIMEI_JIKAKU +
+            "<h3>4. 経営の視点で考える</h3><p>人事・組織づくりの現場にいた鑑定士として、社名が「社員や取引先にどう呼ばれ、どう覚えられるか」まで含めて考えます。</p>"
+            "<h3>5. 時期も合わせて見る</h3><p>算命学で、設立日や名前を変える時期も一緒に見られます（<a href=\"/timing/\">タイミングの相談</a>）。</p>")
+body += blk("進め方", steps([
+    ("LINEで希望を連絡", "日程調整後に銀行振込で事前決済"),
+    ("ヒアリング（約30分）", "事業内容、大切にしたい想い、響きの希望、代表者の本名・生年月日"),
+    ("初回提案と方向性のすり合わせ（約30分）", ""),
+    ("最終提案（約60分）", "複数の候補と、それぞれの意味・相性の説明")]))
+body += blk("実務面でのご注意", "<p>名前の候補が決まったら、商標やドメインが使えるかを、ご自身または専門家（弁理士など）でご確認ください。Ringbellは姓名判断の観点からのご提案を行います。</p>")
+body += blk("料金", table(["メニュー", "料金（税込）"], [
+    ("会社名・屋号・ビジネスネーム命名コンサル", "55,000円"),
+    ("既存のお名前（社名・屋号）の鑑定", "1件 16,500円（追加1名につき 11,000円）")], narrow=True))
+body += blk("よくあるご質問", faq([
+    ("社名に英語やカタカナを使いたいのですが、鑑定できますか？", D("対応可否と数え方")),
+    ("今の社名がよくないと言われたら、変えないといけませんか？", "いいえ。Ringbellの姓名判断に吉凶はありません。今の名前が持つ力をどう活かすかをお伝えします。"),
+    ("代表者が複数いる場合は？", D("")),
+    ("法人としての顧問契約や、社員の方の鑑定もできますか？", 'できます。<a href="/business/">法人のご相談</a>をご覧ください。')]))
+body += blk("あわせて読む", links([("お子さまの名付け", "/naming/baby/"), ("法人のご相談", "/business/"), ("タイミングの相談", "/timing/"), ("鑑定士", "/profile/")]))
+sub("naming/company/index.html", "会社名・屋号の命名と姓名判断｜代表者の名前との相性から考える｜Ringbell",
+    "会社名・屋号・ビジネスネームを、代表者の本名との相性と正しい字画から考える命名コンサルティング。複数の候補を提案し、納得できる名前になるまで伴走します。55,000円。既存の社名の鑑定は16,500円から。",
+    body, "per")
+
+
+# =====================================================================
+# お子さまの名付け /naming/baby/ （contents.md 4）
+# =====================================================================
+body = head("Naming", "お子さまの名付け",
+            "Ringbellの名付けは、家族のなかでお子さまが穏やかに過ごせることを大切にしています。ご両親やごきょうだいの名前との相性を五行陰陽論で読み解き、ご希望の響きに合う漢字で、複数の候補をご提案します。",
+            [("命名", "/naming/"), ("お子さまの名付け", "/naming/baby/")])
+body += blk("こんな方に", ul(["生まれてくる子の名前を、家族みんなが納得できる形で決めたい", "呼びたい響きは決まっているが、漢字で迷っている", "名付けの本や無料サイトで、結果がバラバラで決められない", "上の子との相性も大切にしたい"]))
+body += blk("Ringbellの名付けの考え方",
+            "<h3>1. 家族との相性を見る</h3>" + FIG_AISHO + SEIMEI_AISHO +
+            "<h3>2. 吉凶で決めない</h3>" + SEIMEI_KIKKYO.replace("<p>←", "<p>") +
+            "<h3>3. 正しい字画で数える</h3>" + SEIMEI_JIKAKU +
+            "<h3>4. 名前の3つの側面</h3>" + FIG_KAKUSU + SEIMEI_KAKUSU +
+            "<h3>5. ご希望の響きを大切にする</h3><p>響きから漢字を一緒に考えます。</p>"
+            "<h3>6. 生年月日もあわせて見る（ご希望の方）</h3><p>出産予定日では鑑定になりません。生年月日をあわせて見る場合は、お生まれになってから、その日をもとに鑑定します。</p>")
+body += blk("進め方", steps([
+    ("LINEで希望を連絡", "日程調整後に銀行振込で事前決済"),
+    ("ヒアリング（約30分）", "響きの希望、込めたい想い、ご家族のお名前"),
+    ("初回提案と方向性のすり合わせ（約30分）", ""),
+    ("最終提案（約60分）", "複数の候補と、それぞれの意味・家族との相性の説明")])
+    + '<p class="note" style="margin-top:var(--space-2)">※生年月日もあわせて見る場合は、1〜3を出産前に行い、4をお生まれになってから数日以内に行います。</p>')
+body += blk("いつ相談するのがよいか", "<p>出生届は、生まれた日を含めて14日以内に提出が必要です。</p>" + ul([
+    "<b>名前だけで考える場合:</b> 出産前からご相談いただけます",
+    "<b>生年月日もあわせて見る場合:</b> 出産予定日の1か月前くらいまでにご相談ください。事前にヒアリングと方向性のすり合わせを済ませておき、お生まれになってから数日以内に、生年月日をふまえた最終提案のセッションを行います"]))
+body += blk("料金", table(["メニュー", "料金（税込）"], [
+    ("お子さま命名コンサル", "55,000円"), ("すでにある名前の鑑定", "1件 16,500円（追加1名につき 11,000円）")], narrow=True))
+body += blk("お客様の声", voices(["A"]))
+body += blk("よくあるご質問", faq([
+    ("候補はいくつもらえますか？", D("○案程度")),
+    ("生まれる前でも相談できますか？", "はい。生まれる前からのご相談をおすすめしています。生年月日もあわせて見る場合は、出産予定日の1か月前くらいまでにご相談ください。出産予定日では鑑定ができないため、お生まれになってから数日以内に最終提案のセッションを行います。"),
+    ("夫婦で意見が分かれています。", D("ヒアリングに夫婦そろって参加できるか、など")),
+    ("遠方ですが相談できますか？", D("LINE・Zoomでの対応可否")),
+    ("戸籍に使えない漢字を提案されることはありますか？", D("人名に使える漢字の範囲で提案しているか確認"))]))
+body += blk("あわせて読む", links([("会社名・屋号の命名", "/naming/company/"), ("個人鑑定", "/personal/"), ("スクール", "/school/")]))
+sub("naming/baby/index.html", "赤ちゃんの名付け・命名相談｜家族との相性から考える姓名判断｜Ringbell",
+    "生まれてくるお子さまの名前を、ご両親・ごきょうだいとの相性と正しい字画から考える命名コンサルティング。響きや漢字のご希望を伺い、複数の候補をご提案します。55,000円。",
+    body, "per")
+
+
+# =====================================================================
+# タイミングの相談 /timing/ （contents.md 10）
+# =====================================================================
+body = head("Timing", "タイミングの相談",
+            "努力しても結果が出ないとき、足りないのは実力ではなく、時期かもしれません。算命学では、人それぞれに攻めに向く時期と、守りに向く時期が巡ってくると考えます。Ringbellは、いま自分がどちらの時期にいるのか、次の節目はいつかを読み解き、動き方を一緒に決めます。",
+            [("タイミングの相談", "/timing/")])
+body += blk("こんなときに", ul(["起業・開業・法人化の日を決めたい", "転職・独立・異動を考えている", "引越し・結婚・家を建てるなど、大きな決断を控えている", "新規事業や大きな投資の時期を見極めたい", "頑張っているのに、空回りしている気がする"]))
+body += blk("算命学で見る3つの時間", '<div class="three">'
+            '<div><span class="n">1</span><h3>大運</h3><p>10年ごとに切り替わる人生の流れ。攻めに向く10年か、守りに向く10年か</p></div>'
+            '<div><span class="n">2</span><h3>年運</h3><p>1年ごとの流れ。今年は何に力を注ぐ年か</p></div>'
+            '<div><span class="n">3</span><h3>天中殺</h3><p>12年に2年巡ってくる時期。外へ大きく動くより、学び・準備・整理に向く</p></div></div>', wide=True)
+body += blk("天中殺についての考え方", "<p>天中殺は、悪いことが起きる時期ではありません。外に向かって大きく動くより、内側を整え、次に備えることに向く時期です。</p><p>とはいえ、仕事や人生には、天中殺でも動かなければならない場面があります。その場合も、どう動けばよいかの処方箋をお出しできることが多くあります。「動いてはいけない」で終わらせず、動くならどう動くかを一緒に考えます。</p>")
+body += blk("相談の方法と料金", "<p><b>日付やタイミングのご相談は、90分以上の鑑定でお受けしています。</b></p><p>日付は、鑑定のなかでいちばん難しいご相談です。そもそも「良い日付」の定義が、人によって違います。その人の宿命や、これまでの生き方を総合的に見て、やっとわかるものです。</p><p>それでも、ただ一つのベストな日付が出るとは限りません。「この日なら、こういう目的のために」「この日なら、こういう可能性もある」と、日付ごとに意味が変わります。その中身をご説明し、ご自身で選んでいただくために、90分以上の時間をいただいています。</p>"
+            + table(["メニュー", "料金（税込）", "こんな方に"], [
+                ("タイミング鑑定", "90分 25,300円／120分 33,000円", "開業日・入籍日など、決めたい日や時期がある"),
+                ('<a href="/techo/">オーダーメイド手帳</a>', "22,000円〜", "1年間の流れを、月ごとに知って計画したい"),
+                ('<a href="/personal/">宿命鑑定</a>', "38,500円（3時間）", "初めての方。人生全体の流れから知りたい"),
+                ('<a href="/business/consulting/">企業鑑定</a>', "99,000円", "会社の上場・投資・組織変更の時期を見たい")])
+            + '<div class="tint" style="margin-top:var(--space-3)"><p><b>初めての方へ:</b> タイミング鑑定は、宿命鑑定またはお試し鑑定を受けた方が対象です。初めての方は、まず宿命鑑定かお試し鑑定からお申し込みください。日付を見るには、その方の宿命を知っていることが前提になるためです。</p></div>'
+            + '<p class="note" style="margin-top:var(--space-2)">※30分・60分のリピート鑑定、LINEでのリピート鑑定では、日付やタイミングのご相談はお受けしていません。</p>')
+body += blk("お客様の声", voices(["M", "R"]), wide=True)
+body += blk("よくあるご質問", faq([
+    ("天中殺の時期に、どうしても動かないといけない場合は？", "天中殺の時期に動く場合でも、処方箋をお出しできることが多くあります。何のために、どう動くかを、その方の宿命とあわせて一緒に考えます。"),
+    ("日付だけを短く見てもらえますか？", "日付やタイミングのご相談は、90分以上の鑑定でお受けしています。良い日付は、その人の宿命やこれまでの生き方を総合的に見て、やっとわかるものです。また、日付ごとに「この目的に向く」「こういう可能性がある」と意味が変わるため、それをご説明する時間が必要です。"),
+    ("一番良い日を1日だけ教えてもらえますか？", "ただ一つのベストな日付が出るとは限りません。いくつかの候補日と、それぞれの日が持つ意味をお伝えし、目的に合わせて選んでいただきます。"),
+    ("会社の設立日も見られますか？", 'はい。代表者の方の宿命とあわせて見ます。会社名もあわせて決める場合は<a href="/naming/company/">会社名・屋号の命名</a>をご覧ください。')]))
+body += blk("あわせて読む", links([("経営者の経営相談", "/business/consulting/"), ("個人鑑定", "/personal/"), ("会社名・屋号の命名", "/naming/company/"), ("お子さまの名付け", "/naming/baby/"), ("スクール（天中殺は中級講座で学べます）", "/school/")]))
+sub("timing/index.html", "算命学で読む「攻めどき」と「守りどき」｜タイミングの相談｜Ringbell",
+    "起業、開業日、転職、引越し、結婚、投資。算命学の大運と天中殺で、動くのに向く時期と、土台を固めるのに向く時期を読み解きます。日付・タイミングのご相談は90分からの鑑定でお受けします。",
+    body, "per")
+
+
+# =====================================================================
+# 法人のご相談 /business/ （contents.md 6）
+# =====================================================================
+BIZ = ("法人のご相談", "/business/")
+body = head("Business", "法人のご相談",
+            "同じ戦略、同じ努力でも、結果が分かれることがあります。違いを生むのは、「誰が」「どの役割で」「いつ」動くか。Ringbellは算命学で、経営者と社員それぞれの生まれ持った資質と、巡ってくる時期を読み解き、経営と人事の判断材料としてお渡しします。",
+            [BIZ])
+body += blk("3つの入口", mcards([
+    ("経営者の経営相談", "企業鑑定 99,000円〜", "起業・事業拡大・上場・後継者など、経営の節目を迎えている経営者", "/business/consulting/"),
+    ("人事×算命学", "顧問 月額110,000円〜", "配置・育成・面談・チームづくりに悩む経営者・人事担当者", "/business/hr/"),
+    ("企業研修 YOUR CARDS for TEAM", "10名 198,000円〜", "お互いの違いを理解し、チームとして動ける組織にしたい会社", "/business/training/"),
+]), wide=True)
+body += blk("Ringbellが法人のご相談を受ける理由", ul([
+    "鑑定士の萩原寛之は、企業の営業・人事・組織開発、保育・介護施設の運営を経験。現場の言葉で話せます",
+    "個人鑑定のお客さまから、採用や事業の節目、上場の時期のご相談を多くいただいてきました",
+    "法人のご相談には、萩原寛之と萩原江里の2人で入ります"]))
+body += blk("算命学の使い方について", ul([
+    "お預かりした社員の方・候補者の方の情報は、鑑定の目的以外には使わず、外部に出しません（秘密保持契約にも対応）",
+    "採用・配置・育成・面談・チームづくりの判断材料としてお使いいただけます。最終的な判断は貴社が行い、算命学はそのための材料のひとつです"]))
+body += blk("個人鑑定との違い", '<p>「ご自身の人生」のご相談は個人鑑定、「会社の判断」のご相談は企業鑑定です。迷ったときの見分け方は、<a href="/business/personal-or-business/">個人鑑定と企業鑑定のちがい</a>にまとめています。</p>')
+body += blk("法人向けの料金（概要）", table(None, [("企業鑑定（初回）", "99,000円"), ("企業顧問（月額）", "55,000円／110,000円／個別見積もり")], narrow=True)
+            + links([("料金表の詳細", "/business/consulting/")]))
+body += blk("よくあるご質問", faq([
+    ("占いを会社の判断に使って大丈夫ですか？", "判断を占いに委ねるのではありません。数字や現場の情報に、「人の資質」と「時期」という見落としやすい視点を足すために使います。"),
+    ("秘密は守られますか？", "はい。ご相談の内容は外部に出しません。ご希望があれば秘密保持契約（NDA）を結びます。"),
+    ("請求書払いはできますか？", "はい、対応しています。"),
+    ("東京・山梨以外の会社でも依頼できますか？", D("出張・オンラインの対応範囲"))]))
+body += blk("あわせて読む", links([("タイミングの相談", "/timing/"), ("会社名・屋号の命名", "/naming/company/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/")]))
+sub("business/index.html", "法人のご相談｜経営・人事・研修に算命学を｜Ringbellの宿命鑑定",
+    "経営者の判断、採用後の配置・育成、チームづくりに、算命学という「人とタイミング」の物差しを。人事・組織開発の現場経験をもつ鑑定士が、経営相談・人事相談・企業研修を行います。",
+    body, "biz")
+
+
+# =====================================================================
+# 経営者の経営相談 /business/consulting/ （contents.md 7）
+# =====================================================================
+body = head("Business", "経営者の経営相談",
+            "成果は、努力だけでは決まりません。経営者自身の資質に合った戦い方をしているか、力を注ぐ時期が合っているか。Ringbellの経営相談は、算命学で経営者の宿命と時期を読み解き、「何に集中し、いつ動くか」を一緒に整理します。",
+            [BIZ, ("経営者の経営相談", "/business/consulting/")])
+body += blk("こんな経営者に", ul(["起業・法人化・新規事業・上場の時期を見極めたい", "前任者や他社のやり方をまねても、うまくいかない", "自分が前に出るべきか、参謀を立てるべきか迷っている", "組織が大きくなり、任せ方・育て方に悩んでいる", "後継者や幹部候補を誰にするか考えている", "相談できる相手がいない"]))
+body += blk("経営相談でわかること", '<div class="cols2">' + "".join(f'<div class="tint"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
+    ("1. 経営者としての資質", "前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か"),
+    ("2. 勝ちパターン", "規模を広げるのが合うか、地域や顧客との関係を深めるのが合うか。自分がやるべき仕事と、人に任せるべき仕事"),
+    ("3. 攻めどき・守りどき", '大運（10年ごとの流れ）と天中殺から、投資や拡大に向く時期と、土台固めや人材育成に向く時期（<a href="/timing/">タイミングの相談</a>）'),
+    ("4. 人との組み合わせ", "右腕・幹部・後継者との相性と、役割分担")]) + "</div>", wide=True)
+body += blk("進め方", steps([
+    ("お問い合わせ", "LINEまたはフォーム"),
+    ("初回ヒアリング（60分）", "事業の状況、ご相談のテーマ、経営者と関係者の生年月日"),
+    ("セッション（120分）", "鑑定結果をもとに、経営の判断を一緒に整理（対面またはオンライン）"),
+    ("鑑定結果の資料をお渡し", D("資料の形式")),
+    ("その後は、単発のご相談、または月額の顧問契約へ", "")]))
+body += blk("料金", "<h3>企業鑑定（初回）</h3>" + table(["メニュー", "料金（税込）", "内容"], [("企業鑑定", "99,000円", "初回ヒアリング60分＋セッション120分")])
+            + "<h3>単発のご相談（企業鑑定を受けた会社が対象）</h3>" + table(["メニュー", "料金（税込）"], [("LINE鑑定", "1案件 11,000円"), ("30分鑑定", "16,500円"), ("60分鑑定", "33,000円"), ("夫婦2人での経営相談", "60分 55,000円")], narrow=True)
+            + "<h3>企業顧問（月額制）</h3>" + table(["プラン", "月額（税込）", "内容"], [
+                ("企業鑑定顧問（萩原江里が中心）", "55,000円", "月60分の鑑定（分割利用可）／LINEでの鑑定・相談 月5案件まで／優先予約・優先回答／経営者の年間・月間の運気の把握"),
+                ("企業経営顧問（夫婦2人体制）", "110,000円", "月120分の鑑定・経営相談（分割利用可）／LINEでの鑑定・相談 月10案件まで／優先予約・優先回答／人事・組織・経営に関する実務的な助言／経営チームの継続的な把握"),
+                ("組織開発・研修付き顧問", "個別見積もり", 'YOUR CARDSを活用した社員研修・幹部育成・組織開発まで実施（<a href="/business/training/">企業研修</a>）')]), wide=True)
+body += blk("よくあるご質問", faq([
+    ("個人の宿命鑑定と何が違いますか？", '個人の宿命鑑定は、人生全体をご本人と見ていきます。経営相談は、会社の判断に焦点を絞り、必要に応じて役員や社員の方との関係も見ます。詳しくは<a href="/business/personal-or-business/">個人鑑定と企業鑑定のちがい</a>をご覧ください。'),
+    ("上場や資金調達の時期も相談できますか？", "できます。算命学で見た時期を、事業計画と照らし合わせて一緒に考えます。"),
+    ("結果が悪い時期だったら、動いてはいけませんか？", "いいえ。動けない時期ではなく、準備や土台固めに向く時期です。その時期に何をすれば次に生きるかをお伝えします。")]))
+body += blk("あわせて読む", links([("人事×算命学", "/business/hr/"), ("タイミングの相談", "/timing/"), ("会社名・屋号の命名", "/naming/company/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/"), ("代官山のサロン", "/area/daikanyama/")]))
+sub("business/consulting/index.html", "経営者の経営相談×算命学｜資質と攻めどきを読む｜Ringbellの宿命鑑定",
+    "起業、事業拡大、上場、後継者選び。経営者の宿命から、勝ちパターンと攻めどき・守りどきを算命学で読み解く経営相談。企業鑑定は初回ヒアリング60分＋セッション120分で99,000円。月額の顧問契約にも対応。",
+    body, "biz")
+
+
+# =====================================================================
+# 人事×算命学 /business/hr/ （contents.md 8）
+# =====================================================================
+body = head("Business", "人事×算命学",
+            "人事の仕事は、利益を生む仕事です。誰をどこに置き、何を評価し、どう育てるかで、同じ人数でも組織の力は大きく変わります。Ringbellは算命学で社員一人ひとりの資質を読み解き、人事の判断に「その人がもともと持っている力」という視点を加えます。",
+            [BIZ, ("人事×算命学", "/business/hr/")])
+body += blk("こんな会社・担当者に", ul(["採用で、面接だけでは人柄や相性が見えきれない", "空いたポジションに、手の空いている人を入れる配置になっている", "優秀なはずの人が、部署を変えたら力を発揮できなくなった", "上司と部下の関係がうまくいかず、離職につながっている", "面談で、相手が何を大事にしているのかがつかめない", "少人数の会社で、一人の配置が業績に直結する"]))
+body += blk("人事の場面と算命学", table(["場面", "算命学でわかること"], [
+    ("配置", "その人が力を発揮しやすい役割（前に出て開拓する／仕組みを守る／考えて企画する、など）"),
+    ("評価", "その人が何を「やりがい」と感じるか。同じ評価でも、響く人と響かない人がいる理由"),
+    ("育成・面談", "伸ばし方、声のかけ方、つまずきやすいところ"),
+    ("チームづくり", "メンバーの組み合わせ、上司と部下の相性、役割分担"),
+    ("採用", "候補者の資質と、今のチームに加わったときの組み合わせ")]))
+body += blk("鑑定士の経歴とのつながり", '<p>萩原寛之は、企業で人事・組織開発に携わり、人事システムのコンサルティング、保育・介護施設の運営を経験しています。人事制度の言葉と、算命学の言葉の両方で、現場で使える形にしてお伝えします。</p>')
+body += blk("進め方", steps(["お問い合わせ", ("ヒアリング", "組織の状況、課題、対象の方の範囲"), "対象の方の生年月日をお預かり", "鑑定と分析",
+                             ("報告", "一人ひとりの資質と、配置・関わり方の提案 " + D("報告書の形式")), ("フォロー", "面談の前の相談、異動の時期の相談など")]))
+body += blk("料金", ul(["継続して人事の相談をする場合: 企業経営顧問（夫婦2人体制）月額110,000円。人事・組織・経営に関する実務的な助言を含む",
+                       "社員研修・幹部育成まで含める場合: 組織開発・研修付き顧問（個別見積もり）"]) + links([("料金表の詳細", "/business/consulting/")]))
+body += blk("よくあるご質問", faq([
+    ("お預かりした社員の情報はどう扱われますか？", "鑑定の目的以外には使わず、外部に出しません。ご希望があれば秘密保持契約を結びます。"),
+    ("適性検査とは何が違いますか？", "適性検査は、回答した時点の状態を測ります。算命学は生年月日から、その人がもともと持っている性質と、時期による変化を読みます。両方を合わせると、人の見え方が立体的になります。"),
+    ("何人から依頼できますか？", D(""))]))
+body += blk("あわせて読む", links([("企業研修", "/business/training/"), ("経営者の経営相談", "/business/consulting/"), ("スクール（人事担当者向けの講座）", "/school/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/")]))
+sub("business/hr/index.html", "人事×算命学｜配置・評価・育成・チームづくりに｜Ringbellの宿命鑑定",
+    "「空いた席に人を入れる配置」から「資質に合わせた配置」へ。人事・組織開発の現場を経験した鑑定士が、算命学で社員一人ひとりの資質を読み解き、配置・面談・育成・チームづくりを支援します。",
+    body, "biz")
+
+
+# =====================================================================
+# 企業研修 /business/training/ （contents.md 9）
+# =====================================================================
+body = head("Business / Training", "YOUR CARDS for TEAM",
+            "YOUR CARDS for TEAMは、会社をひとつの冒険パーティーに見立て、社員一人ひとりに配られたカードを使って、自分と仲間の才能・役割・働き方の違いを発見する研修です。目指すのは、相手のタイプを知ることではありません。「このメンバーで、どうすればもっといい仕事ができるか」を考え、実際の行動に落とし込むことです。",
+            [BIZ, ("企業研修", "/business/training/")])
+body = body.replace('<p class="lead">', '<p class="catch">一人ひとりが主人公。違いを活かして、最強のパーティーをつくる。</p><p class="lead">', 1)
+body += f'<div class="wrap wrap-text hero-photo fade" style="max-width:520px">{pic("training", [716], 716, 960, "企業研修の様子", "photo tall", "(min-width: 560px) 480px, 100vw")}</div>'
+body += blk("研修の流れの考え方", '<ol class="flow4"><li>自分を知る</li><li>仲間を知る</li><li>違いを理解する</li><li>違いを活かしてチームをつくる</li></ol><p style="margin-top:var(--space-3)">RPGの世界観は、ただの演出ではありません。自己理解やチームづくりを、楽しみながら体験するための仕組みです。</p>', wide=True)
+body += blk("こんなチームに", ul(["部署間・世代間で、話がかみ合わない", "新しいチームやプロジェクトを、早くまとまらせたい", "管理職が、部下一人ひとりへの関わり方に悩んでいる", "研修をやっても、翌日には元に戻ってしまう"]))
+body += blk("研修で使う4種類のカード", table(["カード", "もとになる算命学の要素", "わかること", "問い"], [
+    ("AVATAR｜主人公", "十大主星（10種類）", "生まれ持った才能や個性。どんなことを大切にし、どんな強みを発揮する主人公なのか", "自分はどんな主人公なのか？"),
+    ("JOB｜職業", "十二大従星（12種類）／BASE・WITH・SHINE", "チームの中で活かせる役割や持ち味。どんな場面で力を発揮するか", "自分はどんな役割で貢献できるか？"),
+    ("ROOTS｜属性", "十干（10種類）", "自分らしい生き方の根っこ。迷ったとき、立ち返るべき原点", "自分が忘れてはいけないことは？"),
+    ("ENERGY｜エネルギー", "精神寄り〜現実寄り（5段階）", "成果へのたどり着き方。戦略を立てて動くのか、行動と経験から学ぶのか", "自分に合った攻略方法は？")])
+    + "<h3>ENERGYの5段階</h3>" + table(["LEVEL", "攻略スタイル"], [
+        ("1", "最小限の行動で、人や仕組みを動かす"), ("2", "リスクを洗い出し、省エネで戦略的に進める"), ("3", "バランスを取り、臨機応変に対応する"),
+        ("4", "トライ＆エラーで、動きながら考える"), ("5", "行動量と実践経験で突破する")], narrow=True), wide=True)
+body += blk("当日の流れ（標準180分）", "<p>10〜30名程度、4〜5名で1パーティー</p>" + table(["時間", "章", "内容"], [
+    ("0:00–0:15", "オープニング｜冒険のはじまり", "RPGの世界観と研修の目的を共有。会社をパーティーに見立て、今日のゴール「自分と仲間の違いを知り、チームの攻略法を見つける」を確認する"),
+    ("0:15–0:50", "第1章｜自分のカードを知る", "4枚のカードの意味を知り、当てはまる点・意外だった点・普段の働き方とのつながりを書き出す（個人ワーク＋ペア共有）"),
+    ("0:50–1:20", "第2章｜仲間のカードを知る", "パーティーでカードを見せ合い、「得意なこと」「苦手な進め方」「周囲に助けてほしいこと」を共有する"),
+    ("1:20–1:30", "休憩", ""),
+    ("1:30–2:10", "第3章｜チームの得意な戦い方を発見", "架空のミッションで役割分担を考える（メインワーク）"),
+    ("2:10–2:45", "第4章｜実際の仕事を攻略する", "実際の職場の課題をひとつ選び、誰がどの役割で動き、どこで連携するかを考える"),
+    ("2:45–3:00", "エンディング｜パーティーの作戦会議", "チームごとの作戦を発表し、一人ひとりが実践することを宣言する")]), wide=True)
+body += blk("研修の山場「パーティー編成」", "<p>ミッション例: 新商品を3か月後に発売せよ</p><p>4〜5名でパーティーを組み、4つのポジションで役割を分担してミッションに挑みます。</p>"
+            + table(["ポジション", "役割", "仕事の例"], [("ピッチャー", "新しいことを仕掛ける", "企画・開発・新規営業"), ("キャッチャー", "要望を受け止め、形にする", "既存営業・顧客対応・受注業務"), ("監督", "全体を動かす", "マネジメント・進行管理・調整"), ("審判", "適切か見極める", "審査・監査・経理・分析")])
+            + "<p>カードは役割を決めつけるためのものではありません。同じミッションでも、一人ひとりのカードの組み合わせによって、どんな貢献ができるかを考えます。</p><h3>ワークで考えること</h3>"
+            + ul(["誰が最初に動くといいか？", "誰が計画を立て、リスクを確認するか？", "誰がメンバー同士をつなげるか？", "誰の力が不足しているか？", "自分たちのチームが失敗しやすい場面はどこか？"])
+            + "<p style=\"margin-top:var(--space-2)\">ゲームの楽しさから、実際の組織の課題へつなげます。</p>")
+body += blk("研修前・当日・研修後", table(["タイミング", "内容"], [
+    ("研修前", "目的・組織課題のヒアリング、参加者情報のお預かり、一人ひとりのカード制作"), ("研修当日", "4種類のカード（実物）、個人ワークシート、チーム分析、パーティー編成ワーク"),
+    ("研修後", "カードの持ち帰り、チームの作戦シート、行動目標"), ("オプション", "個人ステータスシート（A4）、管理職向けフォローアップ")])
+    + "<p>カードは研修中に実際に手に取り、並べて動かします。紙のカードは標準でお付けします。</p>")
+body += blk("料金", table(["メニュー", "時間", "料金（税込）"], [("YOUR CARDS for TEAM", "180分", "10名 198,000円〜"), ("個人ステータスシート（オプション）", "―", "1名あたり " + D(""))]))
+body += blk("この先のプログラム（準備中）", table(["プログラム", "対象", "内容"], [
+    ("YOUR CARDS for LEADERS", "管理職・幹部・経営者", "自分のリーダーシップを理解し、部下の違いを活かした任せ方・育て方・チーム編成を考える"),
+    ("CAREER DESIGN", "キャリア・配置・次世代リーダー育成", "複数の才能や役割のカードを展開し、本人の可能性やこれからのキャリアを考える")]))
+body += blk("継続して組織づくりをしたい会社へ", "<p>社員研修・幹部育成・組織開発まで継続して行う「組織開発・研修付き顧問」（個別見積もり）もあります。</p>" + links([("料金表を見る", "/business/consulting/")]))
+body += blk("よくあるご質問", faq([
+    ("占いに抵抗がある社員がいても大丈夫ですか？", "研修では、当たる・当たらないではなく、自分と仲間の違いを知るための共通言語としてカードを使います。RPGの形にしているのも、身構えずに楽しみながら参加してもらうためです。"),
+    ("何人から実施できますか？", "10〜30名程度を想定しています。4〜5名で1つのパーティーを組みます。" + D("10名未満の対応")),
+    ("研修のあと、何が残りますか？", "一人ひとりのカードと、チームの作戦シート、行動目標をお持ち帰りいただきます。"),
+    ("オンラインで実施できますか？", D(""))]))
+body += blk("あわせて読む", links([("法人のご相談", "/business/"), ("人事×算命学", "/business/hr/"), ("スクール", "/school/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/")]))
+sub("business/training/index.html", "RPG型チームビルディング研修 YOUR CARDS for TEAM｜算命学の企業研修｜Ringbell",
+    "会社をひとつの冒険パーティーに見立て、一人ひとりに配られた4枚のカードで、自分と仲間の才能・役割・働き方の違いを発見する体験型研修。180分、10〜30名。違いを活かしたチームの攻略法を、明日からの行動に落とし込みます。",
+    body, "biz")
+
+
+# =====================================================================
+# 個人鑑定と企業鑑定のちがい /business/personal-or-business/ （contents.md 11）
+# =====================================================================
+body = head("Personal or Business", "個人鑑定と企業鑑定のちがい",
+            "「ご自身の人生」についてのご相談は個人鑑定、「会社の判断」についてのご相談は企業鑑定です。経営者の方が、ご自身の生き方として仕事の話をされるのは個人鑑定の範囲です。会社としての決定や、社員・役員・取引先が関わるご相談は、企業鑑定でお受けします。",
+            [BIZ, ("個人鑑定と企業鑑定のちがい", "/business/personal-or-business/")])
+body += blk("見分け方（4つの問い）", steps([
+    ("誰のための判断ですか？", "ご自身の人生 → 個人鑑定／会社 → 企業鑑定"),
+    ("ご自身以外の人が関わりますか？", "社員・役員・後継者・取引先が関わる → 企業鑑定"),
+    ("事業はもう始まっていますか？", "「起業したい」段階まで → 個人鑑定／事業をしていて、その事業をどうするかのご相談 → 企業鑑定（個人事業主の方も同じ）"),
+    ("会社のお金で支払いますか？", "法人として支払う、請求書が必要 → 企業鑑定")]))
+body += blk("よくあるご相談はどちら？", table(["ご相談", "区分"], [
+    ("自分は起業に向いているか、起業したい", "個人鑑定"), ("個人事業主として、事業をこの先どうするか", "企業鑑定"), ("個人事業主で、初めて人を雇うか迷っている", "企業鑑定"),
+    ("独立・転職するならいつがいいか", "個人鑑定（日付・時期はタイミング鑑定 90分〜）"), ("経営者として、自分の強みと弱みを知りたい", "個人鑑定"),
+    ("会社の設立日・上場の時期を決めたい", "企業鑑定"), ("新規事業・大きな投資・組織変更の時期", "企業鑑定"), ("社員の配置・育成・面談の進め方", "企業鑑定"),
+    ("役員・右腕・後継者との相性や役割分担", "企業鑑定"), ("社員同士・部署間の関係", "企業鑑定（研修も可）"),
+    ("会社名・屋号を決めたい", '命名コンサル（<a href="/naming/company/">会社名・屋号の命名</a>）'), ("夫婦で経営していて、仕事上の2人の役割を見直したい", "企業鑑定")], narrow=True)
+    + "<p>迷う場合も、まずはお申し込みください。鑑定の中で、どちらにあたるかをお伝えします。</p>")
+body += blk("料金と申し込み方のちがい", table(["", "個人鑑定", "企業鑑定"], [
+    ("最初の鑑定", "宿命鑑定 38,500円（3時間）／お試し鑑定 19,800円（60分）", "企業鑑定 99,000円（初回ヒアリング60分＋セッション120分）"),
+    ("2回目以降", "30分 8,800円／60分 16,500円／LINE 1質問 5,500円〜", "30分 16,500円／60分 33,000円／LINE 1案件 11,000円／夫婦2人での経営相談 60分 55,000円"),
+    ("日付・タイミング", "タイミング鑑定 90分 25,300円／120分 33,000円", "90分以上のセッションで対応（企業鑑定・顧問の中でも可）"),
+    ("継続の相談", "―", "月額顧問 55,000円／110,000円／個別見積もり"),
+    ("担当", "萩原江里", "萩原江里・萩原寛之（プランによる）"),
+    ("ご依頼主・請求", "個人", "法人（請求書払い・NDAに対応）")]), wide=True)
+body += blk("個人鑑定の途中で、会社の話になったら", "<p>個人と企業の境目は、ご相談を始める前には決めきれないこともあります。ご自身の生き方や働き方としてのお話であれば、そのまま個人鑑定の中でお受けします。お話を伺うなかで会社の判断にあたる内容が出てきたときは、その場で「これは企業鑑定のご相談ですね」とお伝えし、次回からは企業鑑定をご案内します。</p>")
+body += blk("よくあるご質問", faq([
+    ("個人鑑定を受けたことがあります。企業鑑定も初回から必要ですか？", "これまでの個人鑑定の内容をふまえて進められる場合もあります。まずはご相談ください。"),
+    ("個人事業主です。どちらになりますか？", "ご相談の内容によります。「起業したい」「自分は事業に向いているか」という段階までは、個人鑑定でお受けします。すでに事業をしていて、事業をどうしていくか、誰かを採用するかといったご相談は、企業鑑定になります。"),
+    ("企業鑑定を受けずに、30分やLINEの相談だけ頼めますか？", "単発のご相談は、基本的に企業鑑定を受けた会社が対象です。会社の状況と経営者の宿命を最初に把握しておくことで、短い時間でも的確にお答えできるためです。"),
+    ("どちらか迷っています。", "LINEでご相談内容をお送りください。どちらが合うかをご案内します。")]))
+body += blk("あわせて読む", links([("個人鑑定", "/personal/"), ("法人のご相談", "/business/"), ("経営者の経営相談", "/business/consulting/"), ("タイミングの相談", "/timing/"), ("会社名・屋号の命名", "/naming/company/")]))
+sub("business/personal-or-business/index.html", "個人鑑定と企業鑑定のちがい｜どちらを選べばいい？｜Ringbellの宿命鑑定",
+    "自分の人生の相談は個人鑑定、会社の判断の相談は企業鑑定。起業・採用・上場・社員との関係など、よくあるご相談がどちらにあたるかを一覧で。料金と申し込み方のちがいも。",
+    body, "biz")
+
+
+# =====================================================================
+# 地域ページ /area/yamanashi/ ・ /area/daikanyama/ （contents.md 1・2）
+# =====================================================================
+AREA_MENU = mcards([
+    ("宿命鑑定", "38,500円・3時間・鑑定書付", "", "/personal/"),
+    ("お試し鑑定", "19,800円・60分", "", "/personal/"),
+    ("リピート鑑定", "30分 8,800円／60分 16,500円", "", "/personal/"),
+    ("会社名・屋号の命名", "55,000円", "", "/naming/company/"),
+    ("お子さまの名付け", "55,000円", "", "/naming/baby/"),
+    ("経営・人事のご相談", "企業鑑定 99,000円〜", "", "/business/"),
+    ("算命学スクール", "", "", "/school/"),
+])
+
+body = head("Area / Kofu", "山梨・甲府の算命学鑑定",
+            "Ringbellは甲府市にサロンを構え、算命学と姓名判断にもとづく宿命鑑定を対面で行っています。占いを「当てもの」として扱わず、生年月日と名前から、その人が生まれ持った性質と巡ってくる時期を読み解きます。個人の鑑定に加えて、経営者の判断や人事、会社名・お子さまの名付けのご相談も受けています。県内の方はもちろん、東京から甲府まで足を運ぶ経営者や芸能関係のお客さまも多くいらっしゃいます。",
+            [("甲府のサロン", "/area/yamanashi/")])
+body += f'<div class="wrap wrap-text hero-photo fade">{pic("kofu-base", [640, 1200], 1200, 675, "甲府のサロンの外観", "photo", "(min-width: 760px) 680px, 100vw")}</div>'
+body += blk("アクセス", '<div class="base" style="border:0;background:none"><dl>'
+            '<div><dt>住所</dt><dd>〒400-0027<br>山梨県甲府市富士見1-3-22D</dd></div>'
+            '<div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど</dd></div>'
+            '<div><dt>駐車場</dt><dd>あり</dd></div>'
+            '<div><dt>営業日</dt><dd>定休日なし</dd></div></dl>'
+            f'<div class="map-slot" data-map="山梨県甲府市富士見1-3-22" style="margin-top:var(--space-2)"><button class="map-btn" type="button">{icon("arrow")}地図を表示する（Googleマップ）</button></div></div>')
+body += blk("甲府で受けられるメニュー", AREA_MENU + '<p class="note" style="margin-top:var(--space-2)">料金はすべて税込</p>', wide=True)
+body += blk("県外・遠方の方へ", '<p>電話やZOOMでも鑑定可能です。</p>' + links([("代官山のサロン", "/area/daikanyama/")]))
+body += blk("お客様の声", f"<p>{D('甲府で受けた方の声を掲載（どの声が甲府の方か確認）')}</p>")
+body += blk("よくあるご質問", faq([
+    ("駐車場はありますか？", "あります。"),
+    ("山梨県外からも来られますか？", "はい。東京から甲府のサロンまでお越しになる方もいます。経営者や芸能関係のお客さまも多くいらっしゃいます。対面が難しい場合は、電話やZoomでの鑑定もできます。"),
+    ("1回の鑑定にどれくらい時間がかかりますか？", "宿命鑑定は本鑑定135分とアフターセッション45分で、合計3時間です。アフターセッションは本鑑定から2週間以内に行います。"),
+    ("家族や会社のことも一緒に相談できますか？", "できます。人間関係・仕事・結婚・引越し・経営の判断まで、幅広くご相談いただけます。")]))
+body += blk("あわせて読む", links([("個人鑑定", "/personal/"), ("会社名・屋号の命名", "/naming/company/"), ("お子さまの名付け", "/naming/baby/"), ("スクール", "/school/"), ("鑑定士", "/profile/")]))
+sub("area/yamanashi/index.html", "山梨・甲府で算命学の宿命鑑定｜Ringbellの宿命鑑定",
+    "甲府市のサロンで、算命学と姓名判断による宿命鑑定・命名・経営のご相談を対面で受けられます。宿命鑑定は鑑定書付きの3時間。山梨県内からのご予約はLINEで。",
+    body)
+
+body = head("Area / Daikanyama", "代官山の算命学鑑定",
+            "Ringbellは東京・代官山にもサロンを構え、算命学と姓名判断にもとづく宿命鑑定を対面で行っています。経営者や芸能関係のお客さまが多く、起業・採用・事業の節目の判断についてのご相談も多くいただいています。",
+            [("代官山のサロン", "/area/daikanyama/")])
+body += f'<div class="wrap wrap-text hero-photo fade">{pic("daikanyama-base", [640, 1200], 1200, 675, "代官山のサロンでの鑑定の様子", "photo", "(min-width: 760px) 680px, 100vw")}</div>'
+body += blk("アクセス", '<div class="base" style="border:0;background:none"><dl>'
+            '<div><dt>住所</dt><dd>東京都渋谷区<br><span class="small muted">詳しい場所はご予約時にお知らせします</span></dd></div>'
+            '<div><dt>アクセス</dt><dd>代官山駅から徒歩6分<br>恵比寿駅から徒歩7分</dd></div>'
+            '<div><dt>営業日</dt><dd>不定期（月に5日前後）</dd></div></dl></div>')
+body += blk("代官山で受けられるメニュー", AREA_MENU + f'<p class="note" style="margin-top:var(--space-2)">料金はすべて税込　{D("代官山で受けられるメニューの範囲")}</p>', wide=True)
+body += blk("経営者・個人事業主の方へ", '<div class="tint" style="background:var(--color-business-tint)"><p>起業・採用・事業の節目の判断についてのご相談は、法人のご相談ページをご覧ください。</p>' + links([("法人のご相談", "/business/"), ("個人鑑定と企業鑑定のちがい", "/business/personal-or-business/")]) + "</div>")
+body += blk("お客様の声", voices(["R"]))
+body += blk("よくあるご質問", faq([
+    ("代官山のサロンは毎日開いていますか？", "営業日は不定期で、月に5日前後です。"),
+    ("会社の相談を、個人の鑑定として受けてもいいですか？", '宿命鑑定の中で、経営や採用のご相談もしていただけます。会社としての判断や、社員の方が関わるご相談は、企業鑑定をご案内します（<a href="/business/personal-or-business/">個人鑑定と企業鑑定のちがい</a>）。'),
+    ("人目が気になります。個室ですか？", D("")),
+    ("オンラインでも受けられますか？", "はい。電話やZoomでの鑑定にも対応しています。")]))
+body += blk("あわせて読む", links([("法人のご相談", "/business/"), ("会社名・屋号の命名", "/naming/company/"), ("個人鑑定", "/personal/"), ("甲府のサロン", "/area/yamanashi/"), ("鑑定士", "/profile/")]))
+sub("area/daikanyama/index.html", "代官山で算命学の宿命鑑定｜Ringbellの宿命鑑定",
+    "東京・代官山のサロンで、算命学と姓名判断による宿命鑑定を対面で受けられます。経営者の判断、採用・人事、社名の命名のご相談も。ご予約はLINEで。",
+    body)
+
+
+# =====================================================================
+# スクール /school/ （旧 school.html の原文）
+# =====================================================================
+body = head("School", "スクール情報",
+            "ご要望の多いスクールを開講しました。<br>鑑定を受けられて、もっと法則を知りたい方<br>ご家族や会社の仲間などに活かしたい方<br>ご自身のビジネスに活かしたい方<br>など<br>要点を絞ってお伝えしていきます！",
+            [("スクール", "/school/")])
+body += blk("こんな方に", '<div class="cols2">' + "".join(f'<div class="tint" style="background:var(--color-surface);border:1px solid var(--color-border)"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
+    ("経営者／人事担当者／組織開発／コンサルタント", "一人ひとりの性格・才能・エネルギーの違いを理解することで、<br>「なぜこの人はこう動くのか」<br>「どんな役割なら力を発揮しやすいのか」<br>「上司と部下のすれ違いはどこから生まれるのか」<br>を整理できるようになります。<br>採用、配置、人材育成、チームづくり、面談などに<br>も活用できます。"),
+    ("エステ／美容院／接客業の経営者・幹部", "同じ言葉でも、嬉しい人と響かない人がいます。<br>お客様の特性を理解することで、<br>「この方には、どう寄り添えばいいのか」<br>「どんな説明なら納得してもらいやすいのか」<br>「どんな距離感を心地よく感じるのか」<br>を見るヒントになります。<br>商品を売るためというより、<br>お客様を理解し、長い関係をつくるための人間理解<br>として活用します。"),
+    ("夫婦、子ども、家族、友人など身近な人をもっと理解したい方", "「なんでそんな考え方するの？」<br>と思っていたことが、<br>性格が悪いのではなく、自分とは違うだけだった<br>と分かることがあります。<br>自分、パートナー、子ども、家族などを見ながら、楽しんで東洋占星術を学びます。"),
+    ("これから鑑定を始めたい方／すでに鑑定をしている方", "算命学を使って人を見られるようになりたい。<br>あるいは、タロット・数秘・姓名判断・ 西洋占星術<br>カウンセリング<br>など、すでに持っている技術に「宿命を見る視点」を加えたい方に。<br>鑑定士養成コースをご用意しています。"),
+]) + "</div>", wide=True)
+body += blk("鑑定の根拠、法則や理論を学ぶ講座", table(["講座", "わかること・内容", "時間・料金"], [
+    ("①　入門講座", "家族や周りの人の性格、才能がわかる<br><span class=\"note\">陰陽五行論｜十大主星｜十二大従星 ｜純濁・身強身弱</span>", "5時間×2回or3時間＋2時間＋2時間　合計10時間　150,000円"),
+    ("②　初級講座", "宿命を深堀り人生の目的や星の活かし方がわかる<br><span class=\"note\">適職｜循環法｜回転法｜教育法｜</span>", "4時間×2回or2時間×4回　合計8時間　120,000円"),
+    ("③　中級講座", "宿命を活かす/気をつけるタイミングがわかる<br><span class=\"note\">天中殺｜干合｜律音納音</span>", "4時間×2回or2時間×4回　合計8時間　120,000円"),
+    ("④　鑑定士養成", "位相法・守護神法・鑑定例題など", "2時間33,000円でその人のペースに合わせて")])
+    + "<p>①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>", wide=True)
+body += blk("あわせて読む", links([("タイミングの相談", "/timing/"), ("人事×算命学", "/business/hr/"), ("鑑定士", "/profile/")]))
+sub("school/index.html", "算命学スクール｜Ringbellの宿命鑑定",
+    "鑑定を受けて、もっと法則を知りたい方へ。家族や会社の仲間、ご自身のビジネスに活かせる算命学の講座（入門・初級・中級・鑑定士養成）。",
+    body, "per")
+
+
+# =====================================================================
+# オーダーメイド手帳 /techo/ （旧 techo.html の原文）
+# =====================================================================
+body = head("Order-made Planner", "2027版<br>オーダーメイド手帳作り",
+            "あなたの来年の運勢<br>月々のテーマ<br>勝負をかける時期<br>体調を崩しやすいとき<br>天中殺と処方箋<br>結婚の運気、出会いの運気<br>引っ越しのタイミング<br>転職・起業にベストな時期<br>その他変化のありそうな時期<br>などなどあなた独自のタイミングを考察します！",
+            [("オーダーメイド手帳", "/techo/")])
+body += blk("来年をなんとなく始めない", "<p>2027年は、あなたにとってどんな一年になるのでしょうか？</p><p>新しいことに挑戦する年？<br>じっくり力を蓄える年？<br>それとも、大きな転機を迎える年？</p><p>算命学では、一人ひとりに異なる運勢の流れがあると考えます。</p><p>その流れを知り、上手に活かしていくために、2027年の運勢をじっくり読み解きながら、<br>世界にひとつだけの「あなた専用の年間計画」を一緒につくっていきましょう🗓️</p>")
+body += blk("2027年版 手帳作りセッション", "<p class=\"catch\" style=\"margin-top:0\">心地よく生きる、私の設計図</p>" + '<div class="cols3">' + "".join(f'<div class="mc">{t}<p class="price">{p}</p><p>{d}</p></div>' for t, p, d in [
+    ("<h3>① 手帳作りセッション<br>RIGHT</h3><p>来年の流れをシンプルに知りたい方に</p>", "60分22,000円 (税込)", "2027年の全体の流れ<br>あなたにとってのテーマ<br>手帳の使い方アドバイス"),
+    ("<p class=\"label\">1番人気</p><h3>② 手帳作りセッション<br>BASIC</h3><p>来年の流れと、ご自身の宿命をしっかり照らし合わせたい方に</p>", "90分30,800円 (税込)", "2027年の全体の流れ<br>あなたの宿命との照らし合わせ<br>運気の波を活かす過ごし方<br>手帳への落とし込み・使い方アドバイス"),
+    ("<h3>③ 手帳作りセッション＆天冲殺対策</h3><p>天冲殺の時期や天冲殺が近い方にしっかり備えたい方に</p>", "120分38,500円 (税込)<br>150分46,200円 (税込)", "2027年の全体の流れ<br>あなたの宿命との照らし合わせ<br>天冲殺の時期と過ごし方・対策<br>手帳への落とし込み・使い方アドバイス"),
+]) + '</div><div class="tint" style="margin-top:var(--space-3)"><p><b>ご家族の分の手帳作成も承ります</b><br>ご家族それぞれの来年の流れを知ることで、<br>家族全体の計画が立てやすくなります。<br>1名追加　22,000円 (税込)</p></div>', wide=True)
+body += blk("鑑定場所について", steps([
+    ("Zoom鑑定｜最もご予約が取りやすい", "日程の調整もしやすいため、お忙しい方には特におすすめです。"),
+    ("山梨対面鑑定｜一番おすすめ！", "新宿から約90分。<br>紅葉が美しい季節、少し足を延ばして山梨へいらっしゃいませんか？🍁<br>美しい山々の景色や温泉に癒されながら、日常から少し離れて、ゆっくり来年の自分に想いを馳せる。<br>そんな贅沢な一日を過ごしていただけたら嬉しいです♨️"),
+    ("東京対面鑑定｜約10枠限定", "東京での対面鑑定もご用意しておりますが、今回は10枠程度のご案内となります。<br>ご希望の方は、なるべくお早めにご連絡くださいませ。")]))
+body += blk("お客様の声", voices(["M"]))
+body += blk("あわせて読む", links([("タイミングの相談", "/timing/"), ("個人鑑定", "/personal/")]))
+sub("techo/index.html", "2027版 オーダーメイド手帳作り｜Ringbellの宿命鑑定",
+    "算命学で2027年の運勢を読み解き、月々のテーマや勝負の時期、天中殺と処方箋まで、あなた専用の年間計画をつくる手帳作りセッション。60分22,000円から。",
+    body, "per")
+
+
+# =====================================================================
+# 鑑定士一覧 /profile/ ・ お問い合わせ /contact/ ・ 404
+# =====================================================================
+people = body_c_lower[body_c_lower.index('<div class="people">'):body_c_lower.index('<section class="section fade" id="access"')]
+people = people[:people.rindex("</div>\n  </div>\n</section>")]
+body = head("Profile", "鑑定士", "個人の宿命鑑定は萩原江里が担当し、法人のご相談には2人で入ります。", [("鑑定士", "/profile/")])
+body += f'<section class="blk fade"><div class="wrap">{people}</div></section>'
+sub("profile/index.html", "鑑定士｜Ringbellの宿命鑑定", "Ringbellの宿命鑑定の鑑定士、萩原江里と萩原寛之のプロフィール。", body)
+
+body = head("Contact", "お問い合わせ", "ご予約・お問い合わせ<br>希望の鑑定種類や日程についてLINEでご連絡ください", [("お問い合わせ", "/contact/")])
+body += blk("鑑定の流れ（宿命鑑定の場合）", steps([
+    "LINEで希望の鑑定種類を送る", "「対面鑑定」か「オンライン鑑定」を選択し日時を調整する（普段は山梨県甲府市または東京での鑑定が可能です）",
+    "事前決済（カードor銀行振込）", "生年月日など必要情報を送信", "メインセッション135分鑑定書を受け取る", "アフターフォローセッション45分"])
+    + "<p style=\"margin-top:var(--space-2)\">鑑定の種類によって多少流れが変わります。<br>詳細はLINEにてお問い合わせください。</p>")
+sub("contact/index.html", "お問い合わせ・ご予約｜Ringbellの宿命鑑定", "Ringbellの宿命鑑定へのご予約・お問い合わせはLINEで。希望の鑑定種類や日程をお送りください。", body)
+
+body = head("404", "ページが見つかりません", "お探しのページは移動したか、削除された可能性があります。")
+body += blk("", links([("TOPへ戻る", "/"), ("個人鑑定", "/personal/"), ("法人のご相談", "/business/")]))
+sub("404.html", "ページが見つかりません｜Ringbellの宿命鑑定", "", body)

@@ -1,0 +1,10 @@
+# 旧サイトのURLから新しいページへ
+/menu.html     /personal/  301
+/menu          /personal/  301
+/shiryo.html   /personal/  301
+/shiryo        /personal/  301
+/seimei.html   /naming/    301
+/seimei        /naming/    301
+/school.html   /school/    301
+/techo.html    /techo/     301
+/contact.html  /contact/   301

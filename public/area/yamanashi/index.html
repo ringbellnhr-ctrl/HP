@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山梨・甲府で算命学の宿命鑑定｜Ringbellの宿命鑑定</title>
+<meta name="description" content="甲府市のサロンで、算命学と姓名判断による宿命鑑定・命名・経営のご相談を対面で受けられます。宿命鑑定は鑑定書付きの3時間。山梨県内からのご予約はLINEで。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== design.md tokens ===== */
+:root {
+  --color-bg: #F6F3EC;
+  --color-surface: #FFFFFF;
+  --color-text: #1F1E1C;
+  --color-text-muted: #6B6862;
+  --color-border: #DDD8CC;
+  --color-accent: #9E3A2F;
+  --color-accent-hover: #842F26;
+  --color-business: #2E4A62;
+  --color-business-tint: #E7ECF0;
+  --color-personal-tint: #EFE2DF;
+
+  --space-0: 4px; --space-1: 8px; --space-2: 16px; --space-3: 24px;
+  --space-4: 40px; --space-5: 64px; --space-6: 96px; --space-7: 128px;
+
+  --width-text: 680px;
+  --width-wide: 1080px;
+  --gutter: 20px;
+
+  --font-heading: "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+
+  --header-h: 60px;
+  --section-gap: var(--space-6);
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --section-gap: var(--space-7); }
+}
+
+/* ===== base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+p { margin: 0 0 1em; max-width: 38em; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 500; margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.4; letter-spacing: 0.06em; }
+h2 { font-size: 1.375rem; line-height: 1.5; letter-spacing: 0.05em; }
+h3 { font-size: 1.125rem; line-height: 1.6; letter-spacing: 0.04em; }
+@media (min-width: 640px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.25rem; }
+}
+small, .small { font-size: 0.875rem; line-height: 1.7; }
+.label { font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+
+.wrap { width: 100%; max-width: calc(var(--width-wide) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap-text { max-width: calc(var(--width-text) + var(--gutter) * 2); }
+.section { padding: var(--section-gap) 0; }
+.rule { border: 0; border-top: 1px solid var(--color-border); margin: 0; }
+
+/* ===== buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: 48px; padding: 14px 28px; border-radius: 2px;
+  font-family: var(--font-body); font-size: 0.9375rem; letter-spacing: 0.08em; line-height: 1.4;
+  text-decoration: none; border: 1px solid transparent; box-shadow: none;
+  transition: background-color .2s;
+}
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-hover); }
+.btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+.btn-secondary:hover { background: rgba(31, 30, 28, .05); }
+
+/* ===== icon ===== */
+.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon-24 { width: 24px; height: 24px; }
+
+/* ===== header ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--color-border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: var(--header-h); transition: height .2s; }
+@media (min-width: 1024px) { .site-header.is-scrolled .header-inner { height: 56px; } }
+.logo { font-family: var(--font-heading); font-weight: 500; font-size: 1.0625rem; letter-spacing: 0.08em; text-decoration: none; white-space: nowrap; }
+.logo small { display: block; font-family: var(--font-body); font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--color-text-muted); line-height: 1.2; }
+.gnav { display: none; }
+.gnav ul { display: flex; align-items: center; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+.gnav a:not(.btn) { text-decoration: none; font-size: 0.9375rem; padding: 10px 0; }
+.gnav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
+.gnav .btn { min-height: 44px; padding: 10px 22px; }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--color-text); cursor: pointer; }
+@media (min-width: 1024px) {
+  .gnav { display: block; }
+  .menu-btn { display: none; }
+}
+/* SP full-screen menu */
+@media (max-width: 1023px) {
+  .gnav.open {
+    display: flex; position: fixed; inset: var(--header-h) 0 0 0; background: var(--color-bg);
+    padding: var(--space-4) var(--gutter); flex-direction: column;
+  }
+  .gnav.open ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .gnav.open li { border-bottom: 1px solid var(--color-border); }
+  .gnav.open a:not(.btn) { display: block; padding: 18px 0; font-family: var(--font-heading); font-size: 1.125rem; }
+  .gnav.open li:last-child { border: 0; padding-top: var(--space-4); }
+  .gnav.open .btn { width: 100%; min-height: 56px; }
+}
+
+/* ===== SP fixed CTA ===== */
+.sp-cta { display: none; }
+@media (max-width: 639px) {
+  .sp-cta {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    height: 56px; border-radius: 0; transform: translateY(100%); transition: transform .2s, background-color .2s;
+  }
+  .sp-cta.show { transform: none; }
+  body { padding-bottom: 56px; }
+}
+
+/* ===== placeholders (仮置き) ===== */
+.ph {
+  display: grid; place-items: center; text-align: center;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(31,30,28,.035) 10px 11px), #ECE7DC;
+  color: var(--color-text-muted); font-size: 0.8125rem; letter-spacing: 0.08em; line-height: 1.6;
+  border: 1px solid var(--color-border);
+}
+.dummy { color: var(--color-text-muted); background: rgba(158, 58, 47, .06); padding: 0 .2em; }
+
+/* ===== motion ===== */
+.fade { opacity: 0; transform: translateY(12px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.fade.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .fade { opacity: 1; transform: none; }
+}
+
+/* ===== draft badge (比較用・本番では削除) ===== */
+.draft-badge { position: fixed; left: 12px; bottom: 12px; z-index: 100; background: var(--color-text); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 2px; letter-spacing: .08em; opacity: .85; }
+@media (max-width: 639px) { .draft-badge { bottom: 68px; } }
+
+/* ===== 縦書き（tategaki.github.io の注意点に準拠） ===== */
+.fv-catch {
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;          /* 和文は正立、英数字は横倒し */
+  font-feature-settings: "vpal";    /* 縦書き用プロポーショナル字詰め（見出しのみ） */
+  line-break: strict;
+}
+.fv-catch .tcy { text-combine-upright: all; -webkit-text-combine: horizontal; } /* 2桁数字の縦中横用 */
+
+/* =====  ===== */
+
+.fv { padding: var(--space-4) 0 var(--space-5); }
+.fv-grid { display: grid; gap: var(--space-4); }
+.fv-copy { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+.fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
+.fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
+.sho { width: 120px; aspect-ratio: 3 / 4; }
+.fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
+.fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
+picture.photo { display: block; overflow: hidden; }
+@media (min-width: 1024px) {
+  .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
+  .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
+  .fv-catch { font-size: 2.5rem; }
+  .sho { width: 150px; }
+  .fv-photo { aspect-ratio: 4 / 5; }
+}
+
+.promise h2 { font-size: 1.5rem; line-height: 1.7; margin-bottom: var(--space-3); }
+@media (min-width: 640px) { .promise h2 { font-size: 2rem; } }
+
+.aud { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .aud { grid-template-columns: 1fr 1fr; } }
+.aud-card { border-radius: 4px; padding: var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; border: 1px solid transparent; transition: border-color .2s; }
+@media (min-width: 640px) { .aud-card { padding: var(--space-4); } }
+.aud-card:hover { border-color: var(--color-text); }
+.aud-card:hover .more .icon { transform: translateX(4px); }
+.aud-card.biz { background: var(--color-business-tint); }
+.aud-card.biz .tag { color: var(--color-business); }
+.aud-card.per { background: var(--color-personal-tint); }
+.aud-card .tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 0.8125rem; letter-spacing: 0.08em; }
+.aud-card ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; border-top: 1px solid rgba(31,30,28,.12); }
+.aud-card li { padding: 10px 0; border-bottom: 1px solid rgba(31,30,28,.12); font-size: 0.9375rem; display: flex; justify-content: space-between; gap: var(--space-2); }
+.aud-card li span:last-child { color: var(--color-text-muted); white-space: nowrap; }
+.more { display: inline-flex; align-items: center; gap: var(--space-0); font-size: 0.9375rem; margin-top: auto; padding-top: var(--space-2); }
+.more .icon { transition: transform .2s; }
+
+.subs { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+@media (min-width: 640px) { .subs { grid-template-columns: repeat(3, 1fr); } }
+.sub { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); text-decoration: none; display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-2); align-items: center; min-height: 44px; transition: border-color .2s; }
+.sub:hover { border-color: var(--color-text); }
+.sub:hover .icon:last-child { transform: translateX(4px); }
+.sub .icon:last-child { transition: transform .2s; }
+.sub b { font-weight: normal; font-family: var(--font-heading); font-size: 1.0625rem; display: block; }
+.sub small { color: var(--color-text-muted); }
+
+.about-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+@media (min-width: 1024px) { .about-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+.three { display: grid; gap: 0; border-top: 1px solid var(--color-text); }
+@media (min-width: 1024px) { .three { grid-template-columns: repeat(3, 1fr); } }
+.three > div { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+@media (min-width: 1024px) { .three > div { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-bottom: 0; } .three > div + div { border-left: 1px solid var(--color-border); padding-left: var(--space-3); } }
+.three .n { font-family: var(--font-heading); font-size: 2rem; color: var(--color-text-muted); line-height: 1; display: block; margin-bottom: var(--space-2); }
+.three h3 { margin-bottom: var(--space-1); }
+.three p { font-size: 0.9375rem; }
+
+/* --- 鑑定士 --- */
+.people { display: grid; gap: var(--space-5); }
+@media (min-width: 640px) { .people { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.person { display: grid; gap: var(--space-3); align-content: start; }
+.person .photo { aspect-ratio: 4 / 5; border-radius: 0; }
+@media (min-width: 1024px) { .person { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.person .role { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.person h3 { font-size: 1.5rem; margin-bottom: var(--space-2); }
+.person ul { list-style: none; margin: 0 0 var(--space-3); padding: 0; border-top: 1px solid var(--color-border); }
+.person li { padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.9375rem; line-height: 1.7; }
+.person .charge { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.link-arrow { display: inline-flex; align-items: center; gap: var(--space-0); min-height: 44px; text-decoration: none; font-size: 0.9375rem; border-bottom: 1px solid var(--color-text); }
+.link-arrow .icon { transition: transform .2s; }
+.link-arrow:hover .icon { transform: translateX(4px); }
+.together { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+
+/* --- 拠点 --- */
+.bases { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .bases { grid-template-columns: 1fr 1fr; } }
+.base { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+.base .photo { aspect-ratio: 16 / 9; border: 0; border-bottom: 1px solid var(--color-border); }
+.base-body { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+@media (min-width: 640px) { .base-body { padding: var(--space-4); } }
+.base h3 { display: flex; align-items: baseline; gap: var(--space-2); }
+.base h3 span { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.base dl { margin: 0; display: grid; gap: var(--space-1); font-size: 0.9375rem; }
+.base dl div { display: grid; grid-template-columns: 7em 1fr; gap: var(--space-2); padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+.base dt { color: var(--color-text-muted); font-size: 0.875rem; }
+.base dd { margin: 0; line-height: 1.7; }
+.map-slot { margin-top: var(--space-1); }
+.map-btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--color-text); font: inherit; font-size: 0.9375rem; color: var(--color-text); cursor: pointer; }
+.map-slot iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--color-border); display: block; }
+.base .foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; }
+.online { margin-top: var(--space-3); display: flex; gap: var(--space-2); align-items: flex-start; font-size: 0.9375rem; }
+
+/* --- コラム --- */
+.col-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.cols { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-text); }
+.cols a { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+@media (min-width: 1024px) { .cols a { grid-template-columns: 9rem 8rem 1fr auto; align-items: center; gap: var(--space-3); } }
+@media (max-width: 1023px) { .cols a { grid-template-columns: auto 1fr; column-gap: var(--space-2); } .cols .t { grid-column: 1 / -1; } }
+.cols-empty a { grid-template-columns: 8rem 1fr auto !important; }
+.cols time, .cols .cat { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.cols .t { font-family: var(--font-heading); font-size: 1.0625rem; line-height: 1.7; }
+.cols .icon { display: none; transition: transform .2s; }
+@media (min-width: 1024px) { .cols .icon { display: block; } }
+.cols a:hover .t { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.cols a:hover .icon { transform: translateX(4px); }
+
+/* --- CTA --- */
+.cta { background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.cta-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr auto; align-items: center; gap: var(--space-6); } }
+.cta h2 { margin: 8px 0 var(--space-2); }
+.cta .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* --- フッター --- */
+.site-footer { padding: var(--space-5) 0 var(--space-4); font-size: 0.875rem; }
+.foot-grid { display: grid; gap: var(--space-4); }
+@media (min-width: 1024px) { .foot-grid { grid-template-columns: 1.2fr 1fr 1fr; } }
+.site-footer .logo { font-size: 1.125rem; display: inline-block; margin-bottom: var(--space-2); }
+.site-footer h3 { font-size: 0.9375rem; margin-bottom: var(--space-1); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.site-footer ul a { display: inline-block; padding: 8px 0; text-decoration: none; }
+.site-footer ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.copy { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; color: var(--color-text-muted); font-size: 0.8125rem; }
+.copy a { color: inherit; }
+
+.sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
+.sub-head h1 { margin-top: 8px; }
+.prose { padding: var(--space-5) 0 var(--space-6); }
+.prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.prose h2:first-child { margin-top: 0; }
+.pf-top { display: grid; gap: var(--space-3); align-items: start; }
+@media (min-width: 640px) { .pf-top { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.pf-top .photo { border: 1px solid var(--color-border); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); line-height: 1.8; }
+.legal-table tr:first-child th, .legal-table tr:first-child td { border-top: 1px solid var(--color-text); }
+.legal-table th { font-weight: 500; color: var(--color-text-muted); font-size: 0.875rem; }
+@media (min-width: 640px) { .legal-table th { width: 15em; padding-right: var(--space-3); } }
+@media (max-width: 639px) { .legal-table tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); } .legal-table th, .legal-table td { display: block; padding: 0; border: 0 !important; } .legal-table th { margin-bottom: 4px; } }
+
+.lead { font-size: 1.0625rem; line-height: 2; margin-top: var(--space-3); }
+.crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+.blk { padding: var(--space-5) 0 0; }
+.blk:last-of-type { padding-bottom: var(--space-6); }
+.blk > .wrap > h2 { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-text); }
+.biz-page .blk > .wrap > h2 { border-top-color: var(--color-business); }
+.blk h3 { margin: var(--space-3) 0 var(--space-1); }
+.blk p + p { margin-top: 0; }
+.list { margin: 0; padding-left: 1.2em; } .list li { margin: 4px 0; }
+.list li::marker { color: var(--color-text-muted); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; border-top: 1px solid var(--color-border); }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2.5em 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.steps li::before { content: counter(st); font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-muted); line-height: 1.5; }
+.steps b { font-weight: 500; display: block; }
+.steps span { color: var(--color-text-muted); font-size: 0.9375rem; }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--space-2) 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.9375rem; min-width: 32em; }
+.tbl.narrow { min-width: 0; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px var(--space-2) 12px 0; border-bottom: 1px solid var(--color-border); line-height: 1.7; }
+.tbl thead th { font-weight: 500; font-size: 0.8125rem; color: var(--color-text-muted); border-bottom: 1px solid var(--color-text); }
+.tbl tbody th { font-weight: 500; }
+.biz-page .tbl thead th { border-bottom-color: var(--color-business); }
+@media (max-width: 639px) {
+  .tbl { min-width: 0; }
+  .tbl thead { display: none; }
+  .tbl tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+  .tbl tbody tr:first-child { border-top: 1px solid var(--color-text); }
+  .biz-page .tbl tbody tr:first-child { border-top-color: var(--color-business); }
+  .tbl th, .tbl td { display: block; padding: 0; border: 0; }
+  .tbl tbody th { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 4px; }
+  .tbl td + td, .tbl th + td { margin-top: 4px; }
+  .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: .06em; }
+}
+.faq { border-top: 1px solid var(--color-border); }
+.faq details { border-bottom: 1px solid var(--color-border); }
+.faq summary { cursor: pointer; list-style: none; padding: var(--space-2) 2em var(--space-2) 0; position: relative; font-weight: 500; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q."; font-family: var(--font-heading); margin-right: .5em; color: var(--color-text-muted); }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: var(--space-2); font-size: 1.25rem; line-height: 1.4; color: var(--color-text-muted); }
+.faq details[open] summary::after { content: "−"; }
+.faq .a { padding: 0 0 var(--space-3) 1.6em; }
+.menu-cards { display: grid; gap: var(--space-2); }
+@media (min-width: 640px) { .menu-cards { grid-template-columns: 1fr 1fr; } }
+.mc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
+a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-text); }
+.mc h3 { margin: 0; font-size: 1.125rem; }
+.mc .price { font-size: 0.9375rem; }
+.mc p { font-size: 0.9375rem; color: var(--color-text-muted); }
+.per-page .mc { background: var(--color-surface); }
+.per-page .tint { background: var(--color-personal-tint); }
+.biz-page .tint { background: var(--color-business-tint); }
+.tint { border-radius: 4px; padding: var(--space-3); }
+@media (min-width: 640px) { .tint { padding: var(--space-4); } }
+.voices { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .voices { grid-template-columns: 1fr 1fr; } }
+.voice { margin: 0; padding: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; }
+.voice p { font-size: 0.9375rem; }
+.voice cite { display: block; margin-top: var(--space-2); font-style: normal; font-size: 0.8125rem; color: var(--color-text-muted); }
+.fig { margin: var(--space-3) 0; } .fig img { border: 1px solid var(--color-border); }
+.fig figcaption { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: var(--space-1); }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+@media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+.gallery img { border: 1px solid var(--color-border); width: 100%; }
+.hero-photo { margin-top: var(--space-4); }
+.hero-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.hero-photo .tall img { aspect-ratio: auto; }
+.cols2 { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .cols2 { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.cols3 { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .cols3 { grid-template-columns: repeat(3, 1fr); } }
+.next-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.note { font-size: 0.875rem; color: var(--color-text-muted); }
+.catch { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.8; margin-top: var(--space-2); }
+.flow4 { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
+@media (min-width: 1024px) { .flow4 { grid-template-columns: repeat(4, 1fr); } }
+.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
+    <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><svg class="icon icon-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="/business/">法人のご相談</a></li>
+        <li><a href="/personal/">個人鑑定</a></li>
+        <li><a href="/naming/">命名</a></li>
+        <li><a href="/school/">スクール</a></li>
+        <li><a class="btn btn-primary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">相談・予約</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<div class=""><div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/area/yamanashi/">甲府のサロン</a></nav><p class="label">Area / Kofu</p><h1>山梨・甲府の算命学鑑定</h1><p class="lead">Ringbellは甲府市にサロンを構え、算命学と姓名判断にもとづく宿命鑑定を対面で行っています。占いを「当てもの」として扱わず、生年月日と名前から、その人が生まれ持った性質と巡ってくる時期を読み解きます。個人の鑑定に加えて、経営者の判断や人事、会社名・お子さまの名付けのご相談も受けています。県内の方はもちろん、東京から甲府まで足を運ぶ経営者や芸能関係のお客さまも多くいらっしゃいます。</p></div></div><div class="wrap wrap-text hero-photo fade"><picture class="photo"><source type="image/avif" srcset="/img/kofu-base-640.avif 640w, /img/kofu-base-1200.avif 1200w" sizes="(min-width: 760px) 680px, 100vw"><img src="/img/kofu-base-640.webp" srcset="/img/kofu-base-640.webp 640w, /img/kofu-base-1200.webp 1200w" sizes="(min-width: 760px) 680px, 100vw" width="1200" height="675" alt="甲府のサロンの外観" loading="lazy" decoding="async"></picture></div><section class="blk fade"><div class="wrap wrap-text"><h2>アクセス</h2><div class="base" style="border:0;background:none"><dl><div><dt>住所</dt><dd>〒400-0027<br>山梨県甲府市富士見1-3-22D</dd></div><div><dt>アクセス</dt><dd>甲府駅から車で5分・徒歩20分ほど</dd></div><div><dt>駐車場</dt><dd>あり</dd></div><div><dt>営業日</dt><dd>定休日なし</dd></div></dl><div class="map-slot" data-map="山梨県甲府市富士見1-3-22" style="margin-top:var(--space-2)"><button class="map-btn" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>地図を表示する（Googleマップ）</button></div></div></div></section><section class="blk fade"><div class="wrap"><h2>甲府で受けられるメニュー</h2><div class="menu-cards"><a class="mc" href="/personal/"><h3>宿命鑑定</h3><p class="price">38,500円・3時間・鑑定書付</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/personal/"><h3>お試し鑑定</h3><p class="price">19,800円・60分</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/personal/"><h3>リピート鑑定</h3><p class="price">30分 8,800円／60分 16,500円</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/naming/company/"><h3>会社名・屋号の命名</h3><p class="price">55,000円</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/naming/baby/"><h3>お子さまの名付け</h3><p class="price">55,000円</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/business/"><h3>経営・人事のご相談</h3><p class="price">企業鑑定 99,000円〜</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/school/"><h3>算命学スクール</h3><p class="price"></p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div><p class="note" style="margin-top:var(--space-2)">料金はすべて税込</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>県外・遠方の方へ</h2><p>電話やZOOMでも鑑定可能です。</p><p class="next-links"><a class="link-arrow" href="/area/daikanyama/">代官山のサロン<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>お客様の声</h2><p><span class="dummy">【甲府で受けた方の声を掲載（どの声が甲府の方か確認）】</span></p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>よくあるご質問</h2><div class="faq"><details><summary>駐車場はありますか？</summary><div class="a"><p>あります。</p></div></details><details><summary>山梨県外からも来られますか？</summary><div class="a"><p>はい。東京から甲府のサロンまでお越しになる方もいます。経営者や芸能関係のお客さまも多くいらっしゃいます。対面が難しい場合は、電話やZoomでの鑑定もできます。</p></div></details><details><summary>1回の鑑定にどれくらい時間がかかりますか？</summary><div class="a"><p>宿命鑑定は本鑑定135分とアフターセッション45分で、合計3時間です。アフターセッションは本鑑定から2週間以内に行います。</p></div></details><details><summary>家族や会社のことも一緒に相談できますか？</summary><div class="a"><p>できます。人間関係・仕事・結婚・引越し・経営の判断まで、幅広くご相談いただけます。</p></div></details></div></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>あわせて読む</h2><p class="next-links"><a class="link-arrow" href="/personal/">個人鑑定<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/naming/company/">会社名・屋号の命名<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/naming/baby/">お子さまの名付け<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/school/">スクール<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/profile/">鑑定士<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></section></div>
+<section class="section cta" style="margin-top:var(--space-6)">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="label">Contact</p>
+      <h2>ご予約・お問い合わせ</h2>
+      <p>希望の鑑定種類や日程についてLINEでご連絡ください。</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">LINEで相談・予約</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/">Ringbellの宿命鑑定<small>算命学・姓名判断</small></a>
+        <p class="muted">山梨県甲府市富士見1-3-22D<br>東京都渋谷区</p>
+      </div>
+      <nav aria-label="ご相談メニュー">
+        <h3>ご相談</h3>
+        <ul>
+          <li><a href="/business/">法人のご相談</a></li>
+          <li><a href="/personal/">個人鑑定</a></li>
+          <li><a href="/naming/company/">会社名・屋号の命名</a></li>
+          <li><a href="/naming/baby/">お子さまの名付け</a></li>
+          <li><a href="/timing/">タイミングの相談</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ringbellについて">
+        <h3>Ringbellについて</h3>
+        <ul>
+          <li><a href="/school/">スクール</a></li>
+          <li><a href="/profile/">鑑定士</a></li>
+          <li><a href="/area/yamanashi/">甲府のサロン</a></li>
+          <li><a href="/area/daikanyama/">代官山のサロン</a></li>
+          <li><a href="https://note.com/hagi0210" target="_blank" rel="noopener">コラム（note）</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>&copy; 合同会社Ringbell</span>
+      <a href="/legal/">特定商取引法に基づく表記</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.map-slot').forEach(slot => {
+  slot.querySelector('.map-btn').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(slot.dataset.map) + '&output=embed';
+    f.title = slot.dataset.map + 'の地図'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    slot.replaceChildren(f);
+  });
+});
+</script>
+<a class="btn btn-primary sp-cta" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">相談・予約</a>
+
+<script>
+(() => {
+  const h = document.querySelector('.site-header');
+  const onScroll = () => h.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('gnav');
+  const OPEN = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', CLOSED = '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>';
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    btn.querySelector('svg').innerHTML = open ? OPEN : CLOSED;
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  const cta = document.querySelector('.sp-cta'), fvBtn = document.querySelector('[data-fv-cta]');
+  if (cta && fvBtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting)).observe(fvBtn);
+  } else if (cta) { cta.classList.add('show'); }
+
+  const fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    fades.forEach(el => io.observe(el));
+  } else { fades.forEach(el => el.classList.add('in')); }
+})();
+</script>
+</body>
+</html>

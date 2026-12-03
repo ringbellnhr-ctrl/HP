@@ -1,19 +1,20 @@
 # Ringbellの宿命鑑定 ホームページ
 
-Cloudflare Workers（静的アセット）で公開する静的サイトです。
+Cloudflare Workers（静的アセット＋小さなWorker）で公開しているサイトです。
 
-- `public/` … 公開されるファイル（HTML・CSS・画像）
+- `site/build.py` … 全ページを生成するスクリプト（`python3 site/build.py` → `public/` 以下に書き出し）
+- `site/_base.css` … デザインの土台（色・文字・ボタンなど。design.md に準拠）。各ページにインライン化される
+- `public/` … 公開されるファイル。HTMLは生成物なので直接編集しない
+- `public/_redirects` … 旧サイトのURL（menu.html など）から新しいページへの転送
+- `src/worker.js` … `/api/note` で note の新着記事を返す（TOPの「新着コラム」用）
 - `wrangler.jsonc` … Cloudflareの設定
-- `build.py` … 共通のヘッダー/フッターを含めて `public/*.html` を生成するスクリプト（`python3 build.py`）
-- `preview/` … デザイン確認用のスクリーンショット（git管理外）
 
-## Cloudflareでの公開（GitHub連携）
+## 更新のしかた
 
-1. Cloudflareダッシュボード →「Workers & Pages」→「作成」→「GitHubからインポート」
-2. このリポジトリを選択
-3. ビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy`
-4. デプロイ後、`ringbell-kantei.<アカウント名>.workers.dev` で表示されます
+1. `site/build.py` の文言を直す
+2. `python3 site/build.py`
+3. コミットして `main` に push → Cloudflare が自動で公開
 
-## 独自ドメイン（ringbell.jp）
+## 公開前に外すもの
 
-ドメインのDNSをCloudflareで管理したうえで、Worker の「設定」→「ドメインとルート」→「カスタムドメイン」で `ringbell.jp` を追加します。
+- 各ページの `<meta name="robots" content="noindex">`（`site/build.py` の `page()`）。`【 】` の仮置きが埋まってから外す
