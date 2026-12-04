@@ -5,12 +5,36 @@
 （_base.css は各ページにインライン化。画像は public/img/）
 """
 import pathlib
+import json
 import re
 
 HERE = pathlib.Path(__file__).parent
 BASE_CSS = (HERE / "_base.css").read_text(encoding="utf-8")
 OUT = HERE.parent / "public"
 LINE_URL = "https://lin.ee/f2gzRdeJ"
+# 公開ドメイン。ringbell.jp へ移行したら "https://ringbell.jp" に変える（canonical・OGP・sitemap・構造化データに使う）
+SITE = "https://ringbell-kantei.ringbellnhr.workers.dev"
+SITE_NAME = "Ringbellの宿命鑑定"
+ORG_ID = SITE + "/#org"
+SITEMAP = []
+IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
+
+
+def ldjson(nodes):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
+
+
+def plain(t):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t.replace("<br>", " "))).strip()
+
+
+def service(name, desc, offers=None):
+    n = {"@type": "Service", "name": name, "description": desc, "provider": {"@id": ORG_ID},
+         "areaServed": "JP", "availableChannel": {"@type": "ServiceChannel", "name": "対面（山梨・甲府／東京・代官山）・電話・Zoom"}}
+    if offers:
+        n["offers"] = [{"@type": "Offer", "name": o, "price": str(pr), "priceCurrency": "JPY"} for o, pr in offers]
+    return n
+
 
 # Lucide icons (stroke 1.5)
 I = {
@@ -88,7 +112,26 @@ SCRIPT = """<script>
 </script>""" % {"x": I["x"], "menu": I["menu"]}
 
 
+def url_of(file):
+    return SITE + "/" + (file[:-len("index.html")] if file.endswith("index.html") else file)
+
+
 def page(file, badge, title, desc, css, body, after="", head_extra=""):
+    meta = ""
+    if file != "404.html":
+        u = url_of(file)
+        SITEMAP.append(u)
+        meta = f"""<link rel="canonical" href="{u}">
+<meta property="og:type" content="{'website' if file == 'index.html' else 'article'}">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{u}">
+<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">"""
     html = f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -97,6 +140,7 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex">
+{meta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
@@ -149,6 +193,13 @@ picture.photo { display: block; overflow: hidden; }
   .fv-photo { aspect-ratio: 4 / 5; }
 }
 
+.trust { margin-top: var(--space-4); border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.trust-cap { font-size: .8125rem; color: var(--color-text-muted, #6b665e); letter-spacing: .08em; margin: 0 0 var(--space-2); }
+.trust ul { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: grid; gap: var(--space-2); }
+@media (min-width: 640px) { .trust ul { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
+.trust li { display: flex; flex-direction: column; gap: 4px; }
+.trust b { font-family: var(--font-heading, "Shippori Mincho", serif); font-weight: 500; font-size: 1.375rem; color: var(--color-accent, #b5443a); line-height: 1.4; }
+.trust span { font-size: .875rem; line-height: 1.7; }
 .promise h2 { font-size: 1.5rem; line-height: 1.7; margin-bottom: var(--space-3); }
 @media (min-width: 640px) { .promise h2 { font-size: 2rem; } }
 
@@ -188,6 +239,16 @@ picture.photo { display: block; overflow: hidden; }
 .three p { font-size: 0.9375rem; }
 """
 
+TRUST = """<div class="trust">
+  <p class="trust-cap">鑑定士 萩原江里の経歴</p>
+  <ul>
+    <li><b>1000人以上</b><span>の鑑定を経て、鑑定体系を創り上げる</span></li>
+    <li><b>紹介のみで10年</b><span>芸能人や上場企業の経営者などの鑑定</span></li>
+    <li><b>美容経験25年</b><span>一人ひとりと向き合ってきた経験から鑑定へ</span></li>
+  </ul>
+  <a class="link-arrow" href="/profile/eri/">萩原江里のプロフィール%s</a>
+</div>"""
+
 body_c = f"""
 <section class="fv">
   <div class="wrap fv-grid">
@@ -211,6 +272,7 @@ body_c = f"""
     <p class="label">Ringbellの考え方</p>
     <h2 style="margin-top:8px">違いを生むのは、<br>「誰が」「どの役割で」「いつ」動くか。</h2>
     <p>占いを「当てもの」として扱わず、生年月日と名前から、その人が生まれ持った性質と巡ってくる時期を読み解きます。個人の鑑定に加えて、経営者の判断や人事、会社名・お子さまの名付けのご相談も受けています。</p>
+    {TRUST % icon("arrow")}
   </div>
 </section>
 
@@ -511,20 +573,21 @@ document.querySelectorAll('.map-slot').forEach(slot => {{
 }});
 </script>"""
 
-jsonld = """<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type": "Organization", "@id": "#org", "name": "合同会社Ringbell", "brand": {"@type": "Brand", "name": "Ringbellの宿命鑑定"}},
-    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 甲府", "parentOrganization": {"@id": "#org"},
-     "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}},
-    {"@type": "LocalBusiness", "name": "Ringbellの宿命鑑定 代官山", "parentOrganization": {"@id": "#org"},
-     "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}},
-    {"@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士", "worksFor": {"@id": "#org"}},
-    {"@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー", "worksFor": {"@id": "#org"}, "sameAs": ["https://www.instagram.com/hagiwara_hiroyuki22/", "https://note.com/hagi0210"]}
-  ]
-}
-</script>"""
+KOFU = {"@type": "LocalBusiness", "@id": SITE + "/area/yamanashi/#place", "name": "Ringbellの宿命鑑定 甲府",
+        "url": SITE + "/area/yamanashi/", "image": SITE + "/img/kofu-base-1200.webp", "parentOrganization": {"@id": ORG_ID},
+        "address": {"@type": "PostalAddress", "postalCode": "400-0027", "addressRegion": "山梨県", "addressLocality": "甲府市", "streetAddress": "富士見1-3-22D", "addressCountry": "JP"}}
+DAIKANYAMA = {"@type": "LocalBusiness", "@id": SITE + "/area/daikanyama/#place", "name": "Ringbellの宿命鑑定 代官山",
+              "url": SITE + "/area/daikanyama/", "image": SITE + "/img/daikanyama-base-1200.webp", "parentOrganization": {"@id": ORG_ID},
+              "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "渋谷区", "addressCountry": "JP"}}
+ERI = {"@type": "Person", "@id": SITE + "/profile/eri/#person", "name": "萩原江里", "jobTitle": "鑑定士", "url": SITE + "/profile/eri/",
+       "worksFor": {"@id": ORG_ID}, "knowsAbout": ["算命学", "姓名判断", "数秘術"]}
+HIRO = {"@type": "Person", "@id": SITE + "/profile/hiroyuki/#person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー",
+        "url": SITE + "/profile/hiroyuki/", "worksFor": {"@id": ORG_ID}, "knowsAbout": ["算命学", "姓名判断", "人事", "組織開発"],
+        "sameAs": [IG_HIRO, "https://note.com/hagi0210"]}
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": "合同会社Ringbell", "url": SITE + "/",
+       "brand": {"@type": "Brand", "name": SITE_NAME}}
+jsonld = ldjson([{"@type": "WebSite", "@id": SITE + "/#website", "name": SITE_NAME, "url": SITE + "/", "inLanguage": "ja", "publisher": {"@id": ORG_ID}},
+                 ORG, KOFU, DAIKANYAMA, ERI, HIRO])
 
 page("index.html", "", "Ringbellの宿命鑑定｜算命学と姓名判断の鑑定・命名・法人相談",
      "山梨・甲府と東京・代官山のサロンで、算命学と姓名判断にもとづく宿命鑑定を行っています。経営者の判断や人事、会社名・お子さまの名付けのご相談も。ご予約はLINEで。",
@@ -594,10 +657,7 @@ body_eri = f"""
   全てにおいて「自然の法則上どうなのか」「どうすれば自分らしく生きられるのか」という視点から極力直球勝負でお答えさせていただきますので、よろしくお願いいたします！</p>
 </div></div>
 """
-jsonld_eri = """<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士",
- "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}}
-</script>"""
+jsonld_eri = ldjson([ERI, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "鑑定士", "item": SITE + "/profile/"}, {"@type": "ListItem", "position": 3, "name": "萩原江里", "item": SITE + "/profile/eri/"}]}])
 page("profile/eri/index.html", "", "萩原江里｜鑑定士｜Ringbellの宿命鑑定",
      "美容経験25年。芸能人や上場企業の経営者などの鑑定を、紹介のみで10年。算命学・姓名判断・数秘を元に理論的に鑑定する、合同会社Ringbell代表社員の萩原江里のプロフィール。",
      css_all + "\n.prose ul { padding-left: 1.2em; margin: 0; } .prose li { margin: 4px 0; }", body_eri, after=footer_c, head_extra=jsonld_eri)
@@ -630,7 +690,6 @@ page("legal/index.html", "", "特定商取引法に基づく表記｜Ringbellの
      css_all, body_legal, after=footer_c)
 
 
-IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
 body_hiro = f"""
 <div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/profile/">鑑定士</a> / <a href="/profile/hiroyuki/">萩原寛之</a></nav><p class="label">Profile</p><h1>萩原寛之</h1></div></div>
 <div class="prose"><div class="wrap wrap-text">
@@ -668,10 +727,7 @@ body_hiro = f"""
   <p style="display:flex;gap:var(--space-3);flex-wrap:wrap"><a class="link-arrow" href="{IG_HIRO}" target="_blank" rel="noopener">Instagram{icon("arrow")}</a><a class="link-arrow" href="https://note.com/hagi0210" target="_blank" rel="noopener">note{icon("arrow")}</a></p>
 </div></div>
 """
-jsonld_hiro = """<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Person", "name": "萩原寛之", "jobTitle": "鑑定士・関係性デザイナー",
- "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}, "sameAs": ["%s", "https://note.com/hagi0210"]}
-</script>""" % IG_HIRO
+jsonld_hiro = ldjson([HIRO, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOP", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "鑑定士", "item": SITE + "/profile/"}, {"@type": "ListItem", "position": 3, "name": "萩原寛之", "item": SITE + "/profile/hiroyuki/"}]}])
 page("profile/hiroyuki/index.html", "", "萩原寛之｜鑑定士・関係性デザイナー｜Ringbellの宿命鑑定",
      "算命学を約10年、姓名判断を約6年学んだ鑑定士。企業の営業・人事・組織開発、保育・介護施設の運営を経て、人と組織の関係を算命学で読み解く。法人研修、経営・人事のご相談、命名を担当。",
      css_all + "\n.prose ul { padding-left: 1.2em; margin: 0; } .prose li { margin: 4px 0; }", body_hiro, after=footer_c, head_extra=jsonld_hiro)
@@ -792,7 +848,12 @@ def D(t):
     return f'<span class="dummy">【{t}】</span>'
 
 
+_CRUMBS = []
+_FAQ = []
+
+
 def head(label, h1, lead="", crumbs=()):
+    _CRUMBS[:] = list(crumbs)
     cr = ""
     if crumbs:
         cr = '<nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a>' + "".join(
@@ -851,6 +912,7 @@ def table(headers, rows, narrow=False):
 
 
 def faq(items):
+    _FAQ.extend(items)
     return '<div class="faq">' + "".join(f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for q, a in items) + "</div>"
 
 
@@ -903,13 +965,23 @@ CTA = f"""
 </section>"""
 
 
-def sub(path, title, desc, body, kind="", extra_css=""):
+def sub(path, title, desc, body, kind="", extra_css="", ld=()):
+    nodes = list(ld)
+    if _CRUMBS:
+        items = [("TOP", "/")] + _CRUMBS
+        nodes.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": plain(t), "item": SITE + h} for i, (t, h) in enumerate(items)]})
+    if _FAQ:
+        nodes.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in _FAQ]})
+    _CRUMBS.clear(); _FAQ.clear()
     cls = {"biz": "biz-page", "per": "per-page"}.get(kind, "")
     t = toc()
     i = body.find('<section class="blk')
     if t and i >= 0:
         body = body[:i] + t + body[i:]
-    page(path, "", title, desc, css_page + extra_css, f'<div class="subpage {cls}">{body}</div>{CTA}', after=footer_c)
+    page(path, "", title, desc, css_page + extra_css, f'<div class="subpage {cls}">{body}</div>{CTA}', after=footer_c,
+         head_extra=ldjson(nodes) if nodes else "")
 
 
 # 共通の原文（旧サイト seimei.html）
@@ -962,9 +1034,9 @@ body += blk("鑑定の流れ", '<p>鑑定の種類によって多少流れが変
     "事前決済（銀行振込）", "生年月日など必要情報を送信", "メインセッション135分鑑定書を受け取る", "アフターフォローセッション45分"]))
 body += blk("お客様の声", voices(["S", "M"]), wide=True)
 body += blk("担当する鑑定士", '<p>個人の宿命鑑定は萩原江里が担当します。</p>' + links([("萩原江里のプロフィール", "/profile/eri/"), ("姓名判断・命名", "/naming/"), ("個人鑑定と企業鑑定のちがい", "/business/personal-or-business/")]))
-sub("personal/index.html", "個人鑑定｜宿命鑑定・お試し鑑定・リピート鑑定｜Ringbellの宿命鑑定",
+sub("personal/index.html", "算命学の個人鑑定｜宿命鑑定・お試し鑑定・リピート鑑定｜Ringbellの宿命鑑定",
     "算命学と姓名判断で総合的に鑑定する宿命鑑定（3時間・70ページ以上の鑑定資料付）、お試し鑑定、リピート鑑定。人間関係・お仕事・結婚・お引越しのご相談に。",
-    body, "per")
+    body, "per", ld=[service("算命学の個人鑑定（宿命鑑定）", "生年月日＆姓名判断で総合的に鑑定します。本鑑定135分、アフターセッション45分の合計3時間。70ページ以上の鑑定資料付。", [("宿命鑑定", 38500), ("お試し鑑定（60分）", 19800), ("リピート鑑定（30分）", 8800), ("リピート鑑定（60分）", 16500)])])
 
 
 # =====================================================================
@@ -987,7 +1059,7 @@ body += blk("命名コンサルティング", mcards([
     ("お子さまの名付け", "55,000円", "生まれてくるお子様の命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご両親や兄弟間で相性の良いお名前をいくつかご提案いたします。", "/naming/baby/"),
 ]) + '<p style="margin-top:var(--space-2)">既存のお名前の鑑定もお受けしております。<br>1件16,500円<br>（追加1名分ごとに11,000円）</p>', wide=True)
 body += blk("命名コンサルティングの流れ", "<p>大切なお名前を伴走して決定していきます</p>" + NAMING_FLOW)
-sub("naming/index.html", "姓名判断・命名コンサルティング｜Ringbellの宿命鑑定",
+sub("naming/index.html", "姓名判断・命名コンサルティング｜会社名・子供の名付け｜算命学と姓名判断のRingbell",
     "正しい字画の算出による姓名判断と、会社名・屋号・お子さまの命名コンサルティング。吉凶で決めず、本名やご家族との相性から、納得のいく名前まで伴走します。",
     body, "per")
 
@@ -1022,7 +1094,7 @@ body += blk("よくあるご質問", faq([
 body += blk("あわせて読む", links([("お子さまの名付け", "/naming/baby/"), ("法人のご相談", "/business/"), ("タイミングの相談", "/timing/"), ("鑑定士", "/profile/")]))
 sub("naming/company/index.html", "会社名・屋号の命名と姓名判断｜代表者の名前との相性から考える｜Ringbell",
     "会社名・屋号・ビジネスネームを、代表者の本名との相性と正しい字画から考える命名コンサルティング。複数の候補を提案し、納得できる名前になるまで伴走します。55,000円。既存の社名の鑑定は16,500円から。",
-    body, "per")
+    body, "per", ld=[service("会社名・屋号の命名コンサルティング", "会社名・屋号・ビジネスネームを、代表者の本名との相性と正しい字画から考える命名コンサルティング。", [("会社名・屋号・ビジネスネーム命名コンサル", 55000), ("既存のお名前（社名・屋号）の鑑定", 16500)])])
 
 
 # =====================================================================
@@ -1058,9 +1130,9 @@ body += blk("よくあるご質問", faq([
     ("遠方ですが相談できますか？", "はい。基本的にZoomなどのオンラインで行っています。"),
     ("戸籍に使えない漢字を提案されることはありますか？", "ありません。戸籍に使える漢字の範囲でご提案します。")]))
 body += blk("あわせて読む", links([("会社名・屋号の命名", "/naming/company/"), ("個人鑑定", "/personal/"), ("スクール", "/school/")]))
-sub("naming/baby/index.html", "赤ちゃんの名付け・命名相談｜家族との相性から考える姓名判断｜Ringbell",
+sub("naming/baby/index.html", "子供の名付け・赤ちゃんの命名相談｜家族との相性から考える姓名判断｜Ringbell",
     "生まれてくるお子さまの名前を、ご両親・ごきょうだいとの相性と正しい字画から考える命名コンサルティング。響きや漢字のご希望を伺い、複数の候補をご提案します。55,000円。",
-    body, "per")
+    body, "per", ld=[service("子供の名付け・命名コンサルティング", "生まれてくるお子さまの名前を、ご両親・ごきょうだいとの相性と正しい字画から考える命名コンサルティング。", [("お子さま命名コンサル", 55000), ("すでにある名前の鑑定", 16500)])])
 
 
 # =====================================================================
@@ -1109,6 +1181,7 @@ body += blk("3つの入口", mcards([
 ]), wide=True)
 body += blk("なぜ経営に算命学なのか", '<p>経営者は、判断の連続です。算命学を取り入れている経営者の方からよく言われるのは、「選択肢を狭められる」というメリットです。</p>' + links([("経営者に算命学が役立つ理由", "/business/why/")]))
 body += blk("Ringbellが法人のご相談を受ける理由", ul([
+    "鑑定士の萩原江里は、1000人以上の鑑定を経て鑑定体系を創り上げ、芸能人や上場企業の経営者などの鑑定を紹介のみで10年行ってきました",
     "鑑定士の萩原寛之は、企業の営業・人事・組織開発、保育・介護施設の運営を経験。現場の言葉で話せます",
     "個人鑑定のお客さまから、採用や事業の節目、上場の時期のご相談を多くいただいてきました",
     "法人のご相談には、萩原寛之と萩原江里の2人で入ります"]))
@@ -1223,7 +1296,7 @@ body += blk("よくあるご質問", faq([
 body += blk("あわせて読む", links([("経営者に算命学が役立つ理由", "/business/why/"), ("人事×算命学", "/business/hr/"), ("タイミングの相談", "/timing/"), ("会社名・屋号の命名", "/naming/company/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/"), ("代官山のサロン", "/area/daikanyama/")]))
 sub("business/consulting/index.html", "経営者の経営相談×算命学｜資質と攻めどきを読む｜Ringbellの宿命鑑定",
     "起業、事業拡大、上場、後継者選び。経営者の宿命から、勝ちパターンと攻めどき・守りどきを算命学で読み解く経営相談。企業鑑定は初回ヒアリング60分＋セッション120分で99,000円。月額の顧問契約にも対応。",
-    body, "biz")
+    body, "biz", ld=[service("経営者の経営相談（企業鑑定）", "経営者の宿命から、勝ちパターンと攻めどき・守りどきを算命学で読み解く経営相談。初回ヒアリング60分＋セッション120分。", [("企業鑑定（初回）", 99000)])])
 
 
 # =====================================================================
@@ -1251,7 +1324,7 @@ body += blk("よくあるご質問", faq([
 body += blk("あわせて読む", links([("経営者に算命学が役立つ理由", "/business/why/"), ("企業研修", "/business/training/"), ("経営者の経営相談", "/business/consulting/"), ("スクール（人事担当者向けの講座）", "/school/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/")]))
 sub("business/hr/index.html", "人事×算命学｜配置・評価・育成・チームづくりに｜Ringbellの宿命鑑定",
     "「空いた席に人を入れる配置」から「資質に合わせた配置」へ。人事・組織開発の現場を経験した鑑定士が、算命学で社員一人ひとりの資質を読み解き、配置・面談・育成・チームづくりを支援します。",
-    body, "biz")
+    body, "biz", ld=[service("人事×算命学（人事顧問）", "算命学で社員一人ひとりの資質を読み解き、配置・評価・育成・チームづくりの判断材料をお渡しします。", [("人事顧問（月額）", 110000)])])
 
 
 # =====================================================================
@@ -1302,7 +1375,7 @@ body += blk("よくあるご質問", faq([
 body += blk("あわせて読む", links([("法人のご相談", "/business/"), ("人事×算命学", "/business/hr/"), ("スクール", "/school/"), ("萩原寛之のプロフィール", "/profile/hiroyuki/")]))
 sub("business/training/index.html", "RPG型チームビルディング研修 YOUR CARDS for TEAM｜算命学の企業研修｜Ringbell",
     "会社をひとつの冒険パーティーに見立て、一人ひとりに配られた4枚のカードで、自分と仲間の才能・役割・働き方の違いを発見する体験型研修。180分、10〜30名。違いを活かしたチームの攻略法を、明日からの行動に落とし込みます。",
-    body, "biz")
+    body, "biz", ld=[service("算命学の企業研修 YOUR CARDS for TEAM", "会社をひとつの冒険パーティーに見立て、自分と仲間の才能・役割・働き方の違いを発見する体験型のチームビルディング研修。", [("10名", 198000)])])
 
 
 # =====================================================================
@@ -1376,7 +1449,7 @@ body += blk("よくあるご質問", faq([
 body += blk("あわせて読む", links([("個人鑑定", "/personal/"), ("会社名・屋号の命名", "/naming/company/"), ("お子さまの名付け", "/naming/baby/"), ("スクール", "/school/"), ("鑑定士", "/profile/")]))
 sub("area/yamanashi/index.html", "山梨・甲府で算命学の宿命鑑定｜Ringbellの宿命鑑定",
     "甲府市のサロンで、算命学と姓名判断による宿命鑑定・命名・経営のご相談を対面で受けられます。宿命鑑定は鑑定書付きの3時間。山梨県内からのご予約はLINEで。",
-    body)
+    body, ld=[KOFU])
 
 body = head("Area / Daikanyama", "代官山の算命学鑑定",
             "Ringbellは東京・代官山にもサロンを構え、算命学と姓名判断にもとづく宿命鑑定を対面で行っています。経営者や芸能関係のお客さまが多く、起業・採用・事業の節目の判断についてのご相談も多くいただいています。",
@@ -1395,9 +1468,9 @@ body += blk("よくあるご質問", faq([
     ("人目が気になります。個室ですか？", "個室ですので、ご安心ください。"),
     ("オンラインでも受けられますか？", "はい。電話やZoomでの鑑定にも対応しています。")]))
 body += blk("あわせて読む", links([("法人のご相談", "/business/"), ("会社名・屋号の命名", "/naming/company/"), ("個人鑑定", "/personal/"), ("甲府のサロン", "/area/yamanashi/"), ("鑑定士", "/profile/")]))
-sub("area/daikanyama/index.html", "代官山で算命学の宿命鑑定｜Ringbellの宿命鑑定",
+sub("area/daikanyama/index.html", "東京・代官山で算命学の宿命鑑定｜Ringbellの宿命鑑定",
     "東京・代官山のサロンで、算命学と姓名判断による宿命鑑定を対面で受けられます。経営者の判断、採用・人事、社名の命名のご相談も。ご予約はLINEで。",
-    body)
+    body, ld=[DAIKANYAMA])
 
 
 # =====================================================================
@@ -1421,7 +1494,7 @@ body += blk("鑑定の根拠、法則や理論を学ぶ講座", table(["講座",
 body += blk("あわせて読む", links([("タイミングの相談", "/timing/"), ("人事×算命学", "/business/hr/"), ("鑑定士", "/profile/")]))
 sub("school/index.html", "算命学スクール｜Ringbellの宿命鑑定",
     "鑑定を受けて、もっと法則を知りたい方へ。家族や会社の仲間、ご自身のビジネスに活かせる算命学の講座（入門・初級・中級・鑑定士養成）。",
-    body, "per")
+    body, "per", ld=[service("算命学スクール", "家族や会社の仲間、ご自身のビジネスに活かせる算命学の講座（入門・初級・中級・鑑定士養成）。")])
 
 
 # =====================================================================
@@ -1466,3 +1539,23 @@ sub("contact/index.html", "お問い合わせ・ご予約｜Ringbellの宿命鑑
 body = head("404", "ページが見つかりません", "お探しのページは移動したか、削除された可能性があります。")
 body += blk("", links([("TOPへ戻る", "/"), ("個人鑑定", "/personal/"), ("法人のご相談", "/business/")]))
 sub("404.html", "ページが見つかりません｜Ringbellの宿命鑑定", "", body)
+
+
+# =====================================================================
+# sitemap.xml / robots.txt
+# =====================================================================
+def _prio(u):
+    path = u[len(SITE):]
+    if path == "/":
+        return "1.0"
+    if path in ("/legal/", "/contact/"):
+        return "0.3"
+    return "0.8" if path.count("/") <= 2 else "0.6"
+
+
+(OUT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc><priority>{_prio(u)}</priority></url>\n" for u in sorted(set(SITEMAP), key=lambda x: (x != SITE + "/", x)))
+    + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+print("wrote sitemap.xml, robots.txt", len(set(SITEMAP)), "urls")

@@ -18,3 +18,4 @@ Cloudflare Workers（静的アセット＋小さなWorker）で公開してい�
 ## 公開前に外すもの
 
 - 各ページの `<meta name="robots" content="noindex">`（`site/build.py` の `page()`）。`【 】` の仮置きが埋まってから外す
+- `site/build.py` の `SITE` を `https://ringbell.jp` に変える（canonical・OGP・sitemap.xml・robots.txt・構造化データのURLに使われる）
