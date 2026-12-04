@@ -301,6 +301,8 @@ picture.photo { display: block; overflow: hidden; }
 
 .sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
 .sub-head h1 { margin-top: 8px; }
+.crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
 .prose { padding: var(--space-5) 0 var(--space-6); }
 .prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .prose h2:first-child { margin-top: 0; }
@@ -317,8 +319,30 @@ picture.photo { display: block; overflow: hidden; }
 .lead { font-size: 1.0625rem; line-height: 2; margin-top: var(--space-3); }
 .crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
 .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
-.blk { padding: var(--space-5) 0 0; }
-.blk:last-of-type { padding-bottom: var(--space-6); }
+.subpage { font-size: 1.0625rem; }
+.blk { padding: var(--space-5) 0; }
+.blk:nth-of-type(even) { background: var(--color-surface); }
+@media (min-width: 1024px) {
+  .blk { padding: var(--space-6) 0; }
+  .blk-grid { display: grid; grid-template-columns: 15em minmax(0, 680px); gap: var(--space-5); justify-content: start; }
+  .blk-grid > h2 { position: sticky; top: 80px; align-self: start; }
+  .blk-body { padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+}
+.toc { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.toc ol { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: 2px var(--space-3); counter-reset: tc; }
+@media (min-width: 640px) { .toc ol { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .toc ol { grid-template-columns: repeat(3, 1fr); } }
+.toc li { counter-increment: tc; }
+.toc a { display: flex; gap: var(--space-1); padding: 8px 0; text-decoration: none; font-size: 0.9375rem; border-bottom: 1px solid var(--color-border); }
+.toc a::before { content: counter(tc, decimal-leading-zero); color: var(--color-text-muted); font-size: 0.8125rem; min-width: 1.8em; line-height: 1.9; }
+.toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html { scroll-padding-top: 72px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+@media (min-width: 640px) { .checks { grid-template-columns: 1fr 1fr; } }
+.checks li { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.9375rem; line-height: 1.7; }
+.blk:nth-of-type(even) .checks li { background: var(--color-surface); }
+.checks .icon { margin-top: 3px; color: var(--color-text-muted); }
+.biz-page .checks .icon { color: var(--color-business); }
 .blk > .wrap > h2 { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-text); }
 .biz-page .blk > .wrap > h2 { border-top-color: var(--color-business); }
 .blk h3 { margin: var(--space-3) 0 var(--space-1); }
@@ -361,7 +385,7 @@ picture.photo { display: block; overflow: hidden; }
 .mc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
 a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-text); }
 .mc h3 { margin: 0; font-size: 1.125rem; }
-.mc .price { font-size: 0.9375rem; }
+.mc .price { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.5; }
 .mc p { font-size: 0.9375rem; color: var(--color-text-muted); }
 .per-page .mc { background: var(--color-surface); }
 .per-page .tint { background: var(--color-personal-tint); }
@@ -390,7 +414,10 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 .catch { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.8; margin-top: var(--space-2); }
 .flow4 { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
 @media (min-width: 1024px) { .flow4 { grid-template-columns: repeat(4, 1fr); } }
-.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; }
+.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; position: relative; }
+.flow4 { gap: var(--space-3); }
+.flow4 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: calc(-1 * var(--space-3)); transform: translate(-50%, 15%); color: var(--color-business); font-family: var(--font-body); }
+@media (min-width: 1024px) { .flow4 li:not(:last-child)::after { content: "→"; left: auto; right: calc(-1 * var(--space-3)); bottom: auto; top: 50%; transform: translate(-25%, -50%); } }
 
 </style>
 </head>
@@ -411,12 +438,12 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
   </div>
 </header>
 <main>
-<div class="per-page"><div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/naming/">命名</a></nav><p class="label">Name Reading</p><h1>姓名判断・命名コンサルティング</h1></div></div><section class="blk fade"><div class="wrap wrap-text"><h2>Ringbellの姓名判断</h2><ol class="steps"><li><div><b>正しい字画の算出により鑑定を行っています</b></div></li><li><div><b>お子様の命名に関してはご家族との相性を算出し、家庭内での安定を重要視しています</b></div></li><li><div><b>ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます</b></div></li><li><div><b>命名は単に名前をご提案するだけでなく２人３脚で、納得のいく形のお名前になるよう伴走しながら決定していくことが特徴です</b></div></li></ol></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>姓名判断に吉凶はない</h2><figure class="fig"><img src="/img/seimei-kikkyo.webp" alt="姓名判断の吉凶の例" width="456" height="325" loading="lazy" decoding="async"></figure><p>←運命を断定し吉数・凶数と解釈する無料鑑定や書籍などがあります。<br>凶数だから「印鑑をつくりなさい」「改名しましょう」などお金儲けの手段として考え出されたものが今も続いているのです。</p>
-<p>本来は<br>吉数とか凶数とかいうものはありません。<br>姓名判断や易学というのは良い人生を送る為に考えられた学問でした。<br>「命を運ぶ」<br>与えられたエネルギーをいかに良い方向に自ら運んでいくのかということの指針を示すものであると私たちは考えています。</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>姓名判断の重要なポイント①　姓名判断の自画の数え方</h2><p>字画を正しく算定するには、次の3条件をすべて満たす必要があります。<br>①旧字体で数える<br>②江戸時代までの筆字体を基準にする<br>③偏・旁・冠が部首の場合は本来の独立した字の画数で数える。</p>
+<div class="subpage per-page"><div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/naming/">命名</a></nav><p class="label">Name Reading</p><h1>姓名判断・命名コンサルティング</h1></div></div><nav class="toc fade" aria-label="このページの内容"><div class="wrap"><p class="label">このページでわかること</p><ol><li><a href="#s1">Ringbellの姓名判断</a></li><li><a href="#s2">姓名判断に吉凶はない</a></li><li><a href="#s3">姓名判断の重要なポイント①　姓名判断の自画の数え方</a></li><li><a href="#s4">姓名判断の重要なポイント②　生まれたときの名前をベースに鑑定します</a></li><li><a href="#s5">姓名判断による相性</a></li><li><a href="#s6">画数の解説</a></li><li><a href="#s7">命名コンサルティング</a></li><li><a href="#s8">命名コンサルティングの流れ</a></li></ol></div></nav><section class="blk fade" id="s1"><div class="wrap blk-grid"><h2>Ringbellの姓名判断</h2><div class="blk-body"><ol class="steps"><li><div><b>正しい字画の算出により鑑定を行っています</b></div></li><li><div><b>お子様の命名に関してはご家族との相性を算出し、家庭内での安定を重要視しています</b></div></li><li><div><b>ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます</b></div></li><li><div><b>命名は単に名前をご提案するだけでなく２人３脚で、納得のいく形のお名前になるよう伴走しながら決定していくことが特徴です</b></div></li></ol></div></div></section><section class="blk fade" id="s2"><div class="wrap blk-grid"><h2>姓名判断に吉凶はない</h2><div class="blk-body"><figure class="fig"><img src="/img/seimei-kikkyo.webp" alt="姓名判断の吉凶の例" width="456" height="325" loading="lazy" decoding="async"></figure><p>←運命を断定し吉数・凶数と解釈する無料鑑定や書籍などがあります。<br>凶数だから「印鑑をつくりなさい」「改名しましょう」などお金儲けの手段として考え出されたものが今も続いているのです。</p>
+<p>本来は<br>吉数とか凶数とかいうものはありません。<br>姓名判断や易学というのは良い人生を送る為に考えられた学問でした。<br>「命を運ぶ」<br>与えられたエネルギーをいかに良い方向に自ら運んでいくのかということの指針を示すものであると私たちは考えています。</p></div></div></section><section class="blk fade" id="s3"><div class="wrap blk-grid"><h2>姓名判断の重要なポイント①　姓名判断の自画の数え方</h2><div class="blk-body"><p>字画を正しく算定するには、次の3条件をすべて満たす必要があります。<br>①旧字体で数える<br>②江戸時代までの筆字体を基準にする<br>③偏・旁・冠が部首の場合は本来の独立した字の画数で数える。</p>
 <p>今の学校で習う新字体で鑑定することはできません。<br>※「明治時代に筆字→ペン字」「戦後簡略字＝当用漢字」に変更され<br>20％近い字が変化してしまっています。</p>
-<p>①旧字体だけを満たしていても、<br>②③が伴わなければ正しい字画にはならないことがポイントです。</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>姓名判断の重要なポイント②　生まれたときの名前をベースに鑑定します</h2><p>例えば女性は旧姓が一生影響してくるので、旧姓での鑑定を一番重要視しています。結婚などで新しい姓に変わると、その名前で呼ばれる機会が増え、徐々に新しい姓のエネルギーの影響が高まっていくと考えます。</p><p>ご自身の名前は生まれてくる前に自分で決めてきているとも言われており、大切にしていくことをおすすめしています。</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>姓名判断による相性</h2><figure class="fig" style="max-width:360px"><img src="/img/seimei-aisho.webp" alt="五行陰陽論による相性の図" width="614" height="626" loading="lazy" decoding="async"></figure><p>お子様の名付けを行うに当たって重要視しているのが、ご両親やご兄弟との相性診断です。<br>五行陰陽論を元に相性を算出しています。<br>特に自分の価値観を表す内画での相性をみることでまずは家庭で穏やかに過ごせるようなお名前を一緒に考えていきます。<br>※この相性は地画でみることで恋愛の相性をみることもできます</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>画数の解説</h2><figure class="fig"><img src="/img/seimei-kakusu.webp" alt="地画・外画・内画の図" width="1074" height="571" loading="lazy" decoding="async"></figure><p><b>地画：自分が思ってきた自分</b><br>子供の頃は下の名前で呼ばれることが多く、自分の性格に影響します。親や友達も地画のイメージを受け取り「君の性格はこうだね」と言われます。自分も性格や将来の希望、恋愛観に影響します。</p>
+<p>①旧字体だけを満たしていても、<br>②③が伴わなければ正しい字画にはならないことがポイントです。</p></div></div></section><section class="blk fade" id="s4"><div class="wrap blk-grid"><h2>姓名判断の重要なポイント②　生まれたときの名前をベースに鑑定します</h2><div class="blk-body"><p>例えば女性は旧姓が一生影響してくるので、旧姓での鑑定を一番重要視しています。結婚などで新しい姓に変わると、その名前で呼ばれる機会が増え、徐々に新しい姓のエネルギーの影響が高まっていくと考えます。</p><p>ご自身の名前は生まれてくる前に自分で決めてきているとも言われており、大切にしていくことをおすすめしています。</p></div></div></section><section class="blk fade" id="s5"><div class="wrap blk-grid"><h2>姓名判断による相性</h2><div class="blk-body"><figure class="fig" style="max-width:360px"><img src="/img/seimei-aisho.webp" alt="五行陰陽論による相性の図" width="614" height="626" loading="lazy" decoding="async"></figure><p>お子様の名付けを行うに当たって重要視しているのが、ご両親やご兄弟との相性診断です。<br>五行陰陽論を元に相性を算出しています。<br>特に自分の価値観を表す内画での相性をみることでまずは家庭で穏やかに過ごせるようなお名前を一緒に考えていきます。<br>※この相性は地画でみることで恋愛の相性をみることもできます</p></div></div></section><section class="blk fade" id="s6"><div class="wrap blk-grid"><h2>画数の解説</h2><div class="blk-body"><figure class="fig"><img src="/img/seimei-kakusu.webp" alt="地画・外画・内画の図" width="1074" height="571" loading="lazy" decoding="async"></figure><p><b>地画：自分が思ってきた自分</b><br>子供の頃は下の名前で呼ばれることが多く、自分の性格に影響します。親や友達も地画のイメージを受け取り「君の性格はこうだね」と言われます。自分も性格や将来の希望、恋愛観に影響します。</p>
 <p><b>外画：周囲の人が感じている自分</b><br>大人になり、フルネームで呼ばれるようになると周囲の人は外画のエネルギーを感じ、あなたに対する印象を決めていくときに作用します。同時にあなた自身もそういう自分を感じていきます。</p>
-<p><b>内画：本来の自分</b><br>自分自身の内面を見つめると内画が本当の自分の性格・価値観だと気づきます。本当の価値観を活かした仕事の環境・結婚生活を求めていくことが幸せに近づきます。</p></div></section><section class="blk fade"><div class="wrap"><h2>命名コンサルティング</h2><div class="menu-cards"><a class="mc" href="/naming/company/"><h3>会社名・屋号の命名</h3><p class="price">55,000円</p><p>会社・屋号・ビジネスネームの命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご自身のお名前との相性が良い複数パターンのご提案をいたします。</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/naming/baby/"><h3>お子さまの名付け</h3><p class="price">55,000円</p><p>生まれてくるお子様の命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご両親や兄弟間で相性の良いお名前をいくつかご提案いたします。</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div><p style="margin-top:var(--space-2)">既存のお名前の鑑定もお受けしております。<br>1件16,500円<br>（追加1名分ごとに11,000円）</p></div></section><section class="blk fade"><div class="wrap wrap-text"><h2>命名コンサルティングの流れ</h2><p>大切なお名前を伴走して決定していきます</p><ol class="steps"><li><div><b>LINEで名付け希望の旨を連絡</b><span>日程を調整後に事前決済していただきます（銀行振込）</span></div></li><li><div><b>名前に関するヒアリング（30分程度）</b><span>ご希望のイメージや使いたい漢字や響き・候補などをお伺いします</span></div></li><li><div><b>初回提案と方向性のすり合わせ（30分程度）</b><span>複数の候補をお出しし意見交換をしていきます</span></div></li><li><div><b>最終提案で複数の候補を提示（60分程度）</b><span>いくつかのパターンで最終候補をお出しします</span></div></li></ol></div></section></div>
+<p><b>内画：本来の自分</b><br>自分自身の内面を見つめると内画が本当の自分の性格・価値観だと気づきます。本当の価値観を活かした仕事の環境・結婚生活を求めていくことが幸せに近づきます。</p></div></div></section><section class="blk fade" id="s7"><div class="wrap"><h2>命名コンサルティング</h2><div class="menu-cards"><a class="mc" href="/naming/company/"><h3>会社名・屋号の命名</h3><p class="price">55,000円</p><p>会社・屋号・ビジネスネームの命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご自身のお名前との相性が良い複数パターンのご提案をいたします。</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mc" href="/naming/baby/"><h3>お子さまの名付け</h3><p class="price">55,000円</p><p>生まれてくるお子様の命名コンサルティング。<br>候補のお名前、その他つけたい響きや漢字・名前に込めたい想いなどをお伺いして、ご両親や兄弟間で相性の良いお名前をいくつかご提案いたします。</p><span class="more">詳しく見る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div><p style="margin-top:var(--space-2)">既存のお名前の鑑定もお受けしております。<br>1件16,500円<br>（追加1名分ごとに11,000円）</p></div></section><section class="blk fade" id="s8"><div class="wrap blk-grid"><h2>命名コンサルティングの流れ</h2><div class="blk-body"><p>大切なお名前を伴走して決定していきます</p><ol class="steps"><li><div><b>LINEで名付け希望の旨を連絡</b><span>日程を調整後に事前決済していただきます（銀行振込）</span></div></li><li><div><b>名前に関するヒアリング（30分程度）</b><span>ご希望のイメージや使いたい漢字や響き・候補などをお伺いします</span></div></li><li><div><b>初回提案と方向性のすり合わせ（30分程度）</b><span>複数の候補をお出しし意見交換をしていきます</span></div></li><li><div><b>最終提案で複数の候補を提示（60分程度）</b><span>いくつかのパターンで最終候補をお出しします</span></div></li></ol></div></div></section></div>
 <section class="section cta" style="margin-top:var(--space-6)">
   <div class="wrap cta-grid">
     <div>

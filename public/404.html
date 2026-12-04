@@ -301,6 +301,8 @@ picture.photo { display: block; overflow: hidden; }
 
 .sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
 .sub-head h1 { margin-top: 8px; }
+.crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
 .prose { padding: var(--space-5) 0 var(--space-6); }
 .prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .prose h2:first-child { margin-top: 0; }
@@ -317,8 +319,30 @@ picture.photo { display: block; overflow: hidden; }
 .lead { font-size: 1.0625rem; line-height: 2; margin-top: var(--space-3); }
 .crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
 .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
-.blk { padding: var(--space-5) 0 0; }
-.blk:last-of-type { padding-bottom: var(--space-6); }
+.subpage { font-size: 1.0625rem; }
+.blk { padding: var(--space-5) 0; }
+.blk:nth-of-type(even) { background: var(--color-surface); }
+@media (min-width: 1024px) {
+  .blk { padding: var(--space-6) 0; }
+  .blk-grid { display: grid; grid-template-columns: 15em minmax(0, 680px); gap: var(--space-5); justify-content: start; }
+  .blk-grid > h2 { position: sticky; top: 80px; align-self: start; }
+  .blk-body { padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+}
+.toc { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.toc ol { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: 2px var(--space-3); counter-reset: tc; }
+@media (min-width: 640px) { .toc ol { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .toc ol { grid-template-columns: repeat(3, 1fr); } }
+.toc li { counter-increment: tc; }
+.toc a { display: flex; gap: var(--space-1); padding: 8px 0; text-decoration: none; font-size: 0.9375rem; border-bottom: 1px solid var(--color-border); }
+.toc a::before { content: counter(tc, decimal-leading-zero); color: var(--color-text-muted); font-size: 0.8125rem; min-width: 1.8em; line-height: 1.9; }
+.toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html { scroll-padding-top: 72px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+@media (min-width: 640px) { .checks { grid-template-columns: 1fr 1fr; } }
+.checks li { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.9375rem; line-height: 1.7; }
+.blk:nth-of-type(even) .checks li { background: var(--color-surface); }
+.checks .icon { margin-top: 3px; color: var(--color-text-muted); }
+.biz-page .checks .icon { color: var(--color-business); }
 .blk > .wrap > h2 { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-text); }
 .biz-page .blk > .wrap > h2 { border-top-color: var(--color-business); }
 .blk h3 { margin: var(--space-3) 0 var(--space-1); }
@@ -361,7 +385,7 @@ picture.photo { display: block; overflow: hidden; }
 .mc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
 a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-text); }
 .mc h3 { margin: 0; font-size: 1.125rem; }
-.mc .price { font-size: 0.9375rem; }
+.mc .price { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.5; }
 .mc p { font-size: 0.9375rem; color: var(--color-text-muted); }
 .per-page .mc { background: var(--color-surface); }
 .per-page .tint { background: var(--color-personal-tint); }
@@ -390,7 +414,10 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 .catch { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.8; margin-top: var(--space-2); }
 .flow4 { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
 @media (min-width: 1024px) { .flow4 { grid-template-columns: repeat(4, 1fr); } }
-.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; }
+.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; position: relative; }
+.flow4 { gap: var(--space-3); }
+.flow4 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: calc(-1 * var(--space-3)); transform: translate(-50%, 15%); color: var(--color-business); font-family: var(--font-body); }
+@media (min-width: 1024px) { .flow4 li:not(:last-child)::after { content: "→"; left: auto; right: calc(-1 * var(--space-3)); bottom: auto; top: 50%; transform: translate(-25%, -50%); } }
 
 </style>
 </head>
@@ -411,7 +438,7 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
   </div>
 </header>
 <main>
-<div class=""><div class="sub-head"><div class="wrap wrap-text"><p class="label">404</p><h1>ページが見つかりません</h1><p class="lead">お探しのページは移動したか、削除された可能性があります。</p></div></div><section class="blk fade"><div class="wrap wrap-text"><p class="next-links"><a class="link-arrow" href="/">TOPへ戻る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/personal/">個人鑑定<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/business/">法人のご相談<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></section></div>
+<div class="subpage "><div class="sub-head"><div class="wrap wrap-text"><p class="label">404</p><h1>ページが見つかりません</h1><p class="lead">お探しのページは移動したか、削除された可能性があります。</p></div></div><section class="blk fade"><div class="wrap wrap-text"><p class="next-links"><a class="link-arrow" href="/">TOPへ戻る<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/personal/">個人鑑定<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="link-arrow" href="/business/">法人のご相談<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></section></div>
 <section class="section cta" style="margin-top:var(--space-6)">
   <div class="wrap cta-grid">
     <div>

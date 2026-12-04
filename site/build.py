@@ -5,6 +5,7 @@
 （_base.css は各ページにインライン化。画像は public/img/）
 """
 import pathlib
+import re
 
 HERE = pathlib.Path(__file__).parent
 BASE_CSS = (HERE / "_base.css").read_text(encoding="utf-8")
@@ -20,6 +21,7 @@ I = {
     "user": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     "pen": '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
     "book": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    "check": '<path d="M20 6 9 17l-5-5"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     "baby": '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
 }
@@ -198,7 +200,7 @@ body_c = f"""
         <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
       </div>
     </div>
-    {pic("kofu-fv", [640, 1000], 1000, 1250, "甲府のサロンの外観", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
+    {pic("fv-room", [640, 880], 880, 1100, "サロンでの鑑定の様子", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
   </div>
 </section>
 
@@ -352,9 +354,9 @@ body_c_lower = f"""
           <p class="role">鑑定士</p>
           <h3>萩原江里</h3>
           <ul>
+            <li>美容経験25年。一人ひとりと向き合ってきた経験から鑑定へ</li>
+            <li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li>
             <li>算命学・姓名判断・数秘を元に理論的に鑑定</li>
-            <li>1000人以上の鑑定を経て鑑定体系を創り上げました</li>
-            <li>合同会社Ringbell代表社員　1981年生まれ2児の母</li>
           </ul>
           <p class="charge">担当：個人の宿命鑑定・法人のご相談</p>
           <a class="link-arrow" href="/profile/eri/">プロフィールを見る{icon("arrow")}</a>
@@ -532,6 +534,8 @@ page("index.html", "", "Ringbellの宿命鑑定｜算命学と姓名判断の鑑
 css_sub = """
 .sub-head { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
 .sub-head h1 { margin-top: 8px; }
+.crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
 .prose { padding: var(--space-5) 0 var(--space-6); }
 .prose h2 { font-size: 1.25rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .prose h2:first-child { margin-top: 0; }
@@ -548,15 +552,39 @@ css_sub = """
 css_all = css_c + css_c_lower + css_sub
 
 body_eri = f"""
-<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>鑑定士：萩原江里</h1></div></div>
+<div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/profile/">鑑定士</a> / <a href="/profile/eri/">萩原江里</a></nav><p class="label">Profile</p><h1>萩原江里</h1></div></div>
 <div class="prose"><div class="wrap wrap-text">
   <div class="pf-top">
     {pic("eri", [400, 800], 800, 1000, "鑑定士 萩原江里", "photo", "(min-width: 640px) 200px, 100vw")}
-    <div><p class="label">鑑定士</p><h2 style="border:0;padding:0;margin:4px 0 var(--space-2)">萩原江里</h2>
-    <p>合同会社Ringbell代表社員　1981年生まれ2児の母</p></div>
+    <div><p class="label">鑑定士</p>
+    <p style="margin-top:var(--space-2)">合同会社Ringbell代表社員　1981年生まれ2児の母</p></div>
   </div>
-  <h2>沿革</h2>
+  <h2>プロフィール</h2>
   <p>19歳で美容家の道へ、32歳のときに独立。東京と山梨でサロン経営をしています。美容を追求していく中で骨格、内臓の改善が必要だと感じ2名のゴッドハンドと言われる整体師に師事し技術を深めるも、カラダの不調が治る方もいれば、依然として治らない方もいました。「この違いはなんなのだろう？」という疑問を解決してくれたのが算命学でした。そこからこの学問にのめりこみ、月間200時間以上、総額1000万円以上を学びに費やし、1000人以上の鑑定を経て鑑定体系を創り上げました。</p>
+  <p>25年の美容経験で一人ひとりと向き合ってきた経験から、芸能人や上場企業の経営者などの鑑定を、紹介のみで10年行ってきました。</p>
+  <h2>経歴</h2>
+  <ul>
+    <li>19歳で美容家の道へ。32歳で独立し、東京と山梨でサロンを経営</li>
+    <li>美容経験25年</li>
+    <li>2名の整体師に師事し、骨格・内臓の改善の技術を深める</li>
+    <li>算命学に月間200時間以上、総額1000万円以上を費やして学ぶ</li>
+    <li>1000人以上の鑑定を経て、鑑定体系を創り上げる</li>
+    <li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li>
+    <li>合同会社Ringbell代表社員</li>
+  </ul>
+  <h2>専門</h2>
+  <ul>
+    <li>宿命鑑定（算命学・姓名判断・数秘）</li>
+    <li>芸能人・上場企業の経営者などの鑑定</li>
+    <li>経営者の年間・月間の運気の把握</li>
+  </ul>
+  <h2>担当メニュー</h2>
+  <ul>
+    <li><a href="/personal/">宿命鑑定・お試し鑑定・リピート鑑定</a></li>
+    <li><a href="/techo/">オーダーメイド手帳</a></li>
+    <li><a href="/business/consulting/">企業鑑定顧問（萩原江里が中心）</a></li>
+    <li><a href="/business/">法人のご相談（萩原寛之と2人で担当）</a></li>
+  </ul>
   <h2>鑑定について</h2>
   <p>算命学・姓名判断・数秘を元に理論的に鑑定をしていきます。<br>
   私の鑑定の中では超能力のようなものは登場しません。<br>
@@ -565,9 +593,13 @@ body_eri = f"""
   全てにおいて「自然の法則上どうなのか」「どうすれば自分らしく生きられるのか」という視点から極力直球勝負でお答えさせていただきますので、よろしくお願いいたします！</p>
 </div></div>
 """
-page("profile/eri/index.html", "", "鑑定士 萩原江里｜Ringbellの宿命鑑定",
-     "Ringbellの宿命鑑定の鑑定士、萩原江里のプロフィール。算命学・姓名判断・数秘を元に理論的に鑑定を行います。",
-     css_all, body_eri, after=footer_c)
+jsonld_eri = """<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "萩原江里", "jobTitle": "鑑定士",
+ "worksFor": {"@type": "Organization", "name": "合同会社Ringbell"}}
+</script>"""
+page("profile/eri/index.html", "", "萩原江里｜鑑定士｜Ringbellの宿命鑑定",
+     "美容経験25年。芸能人や上場企業の経営者などの鑑定を、紹介のみで10年。算命学・姓名判断・数秘を元に理論的に鑑定する、合同会社Ringbell代表社員の萩原江里のプロフィール。",
+     css_all + "\n.prose ul { padding-left: 1.2em; margin: 0; } .prose li { margin: 4px 0; }", body_eri, after=footer_c, head_extra=jsonld_eri)
 
 rows = [
  ("販売業者", "合同会社Ringbell"),
@@ -599,7 +631,7 @@ page("legal/index.html", "", "特定商取引法に基づく表記｜Ringbellの
 
 IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
 body_hiro = f"""
-<div class="sub-head"><div class="wrap wrap-text"><p class="label">Profile</p><h1>萩原寛之</h1></div></div>
+<div class="sub-head"><div class="wrap wrap-text"><nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a> / <a href="/profile/">鑑定士</a> / <a href="/profile/hiroyuki/">萩原寛之</a></nav><p class="label">Profile</p><h1>萩原寛之</h1></div></div>
 <div class="prose"><div class="wrap wrap-text">
   <div class="pf-top">
     {pic("hiroyuki", [400], 400, 500, "鑑定士 萩原寛之", "photo", "(min-width: 640px) 200px, 100vw")}
@@ -651,8 +683,30 @@ css_parts = """
 .lead { font-size: 1.0625rem; line-height: 2; margin-top: var(--space-3); }
 .crumb { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-2); }
 .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
-.blk { padding: var(--space-5) 0 0; }
-.blk:last-of-type { padding-bottom: var(--space-6); }
+.subpage { font-size: 1.0625rem; }
+.blk { padding: var(--space-5) 0; }
+.blk:nth-of-type(even) { background: var(--color-surface); }
+@media (min-width: 1024px) {
+  .blk { padding: var(--space-6) 0; }
+  .blk-grid { display: grid; grid-template-columns: 15em minmax(0, 680px); gap: var(--space-5); justify-content: start; }
+  .blk-grid > h2 { position: sticky; top: 80px; align-self: start; }
+  .blk-body { padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+}
+.toc { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.toc ol { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: 2px var(--space-3); counter-reset: tc; }
+@media (min-width: 640px) { .toc ol { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .toc ol { grid-template-columns: repeat(3, 1fr); } }
+.toc li { counter-increment: tc; }
+.toc a { display: flex; gap: var(--space-1); padding: 8px 0; text-decoration: none; font-size: 0.9375rem; border-bottom: 1px solid var(--color-border); }
+.toc a::before { content: counter(tc, decimal-leading-zero); color: var(--color-text-muted); font-size: 0.8125rem; min-width: 1.8em; line-height: 1.9; }
+.toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html { scroll-padding-top: 72px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+@media (min-width: 640px) { .checks { grid-template-columns: 1fr 1fr; } }
+.checks li { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.9375rem; line-height: 1.7; }
+.blk:nth-of-type(even) .checks li { background: var(--color-surface); }
+.checks .icon { margin-top: 3px; color: var(--color-text-muted); }
+.biz-page .checks .icon { color: var(--color-business); }
 .blk > .wrap > h2 { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-text); }
 .biz-page .blk > .wrap > h2 { border-top-color: var(--color-business); }
 .blk h3 { margin: var(--space-3) 0 var(--space-1); }
@@ -695,7 +749,7 @@ css_parts = """
 .mc { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 4px; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); text-decoration: none; }
 a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-text); }
 .mc h3 { margin: 0; font-size: 1.125rem; }
-.mc .price { font-size: 0.9375rem; }
+.mc .price { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.5; }
 .mc p { font-size: 0.9375rem; color: var(--color-text-muted); }
 .per-page .mc { background: var(--color-surface); }
 .per-page .tint { background: var(--color-personal-tint); }
@@ -724,7 +778,10 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 .catch { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.8; margin-top: var(--space-2); }
 .flow4 { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
 @media (min-width: 1024px) { .flow4 { grid-template-columns: repeat(4, 1fr); } }
-.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; }
+.flow4 li { background: var(--color-business-tint); border-radius: 4px; padding: var(--space-2); font-family: var(--font-heading); text-align: center; position: relative; }
+.flow4 { gap: var(--space-3); }
+.flow4 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: calc(-1 * var(--space-3)); transform: translate(-50%, 15%); color: var(--color-business); font-family: var(--font-body); }
+@media (min-width: 1024px) { .flow4 li:not(:last-child)::after { content: "→"; left: auto; right: calc(-1 * var(--space-3)); bottom: auto; top: 50%; transform: translate(-25%, -50%); } }
 """
 css_page = css_c + css_c_lower + css_sub + css_parts
 
@@ -742,10 +799,30 @@ def head(label, h1, lead="", crumbs=()):
     return f'<div class="sub-head"><div class="wrap wrap-text">{cr}<p class="label">{label}</p><h1>{h1}</h1>{ld}</div></div>'
 
 
+_TOC = []
+
+
 def blk(title, inner, wide=False):
-    w = "wrap" if wide else "wrap wrap-text"
-    t = f"<h2>{title}</h2>" if title else ""
-    return f'<section class="blk fade"><div class="{w}">{t}{inner}</div></section>'
+    if not title:
+        return f'<section class="blk fade"><div class="wrap wrap-text">{inner}</div></section>'
+    _TOC.append(title)
+    bid = f"s{len(_TOC)}"
+    if wide:
+        return f'<section class="blk fade" id="{bid}"><div class="wrap"><h2>{title}</h2>{inner}</div></section>'
+    return f'<section class="blk fade" id="{bid}"><div class="wrap blk-grid"><h2>{title}</h2><div class="blk-body">{inner}</div></div></section>'
+
+
+def checks(items):
+    return '<ul class="checks">' + "".join(f'<li>{icon("check")}<span>{x}</span></li>' for x in items) + "</ul>"
+
+
+def toc():
+    items = [(i + 1, re.sub(r"<[^>]+>", "", t)) for i, t in enumerate(_TOC) if t not in ("あわせて読む",)]
+    _TOC.clear()
+    if len(items) < 4:
+        return ""
+    lis = "".join(f'<li><a href="#s{i}">{t}</a></li>' for i, t in items)
+    return f'<nav class="toc fade" aria-label="このページの内容"><div class="wrap"><p class="label">このページでわかること</p><ol>{lis}</ol></div></nav>'
 
 
 def ul(items):
@@ -826,7 +903,11 @@ CTA = f"""
 
 def sub(path, title, desc, body, kind="", extra_css=""):
     cls = {"biz": "biz-page", "per": "per-page"}.get(kind, "")
-    page(path, "", title, desc, css_page + extra_css, f'<div class="{cls}">{body}</div>{CTA}', after=footer_c)
+    t = toc()
+    i = body.find('<section class="blk')
+    if t and i >= 0:
+        body = body[:i] + t + body[i:]
+    page(path, "", title, desc, css_page + extra_css, f'<div class="subpage {cls}">{body}</div>{CTA}', after=footer_c)
 
 
 # 共通の原文（旧サイト seimei.html）
@@ -915,7 +996,7 @@ sub("naming/index.html", "姓名判断・命名コンサルティング｜Ringbe
 body = head("Naming", "会社名・屋号の命名",
             "会社名は、代表者の本名と組み合わさって働きます。Ringbellの社名命名は、画数の吉凶だけで決めるのではなく、代表者の名前の強みを伸ばすか、弱いところを補うかを見極めたうえで、複数の候補をご提案します。候補を出して終わりにせず、納得できる名前に決まるまで伴走します。",
             [("命名", "/naming/"), ("会社名・屋号の命名", "/naming/company/")])
-body += blk("こんな方に", ul(["これから会社を設立する、法人成りする", "屋号やビジネスネームを決めたい", "今の社名が事業に合っているか確かめたい", "社名変更やブランドの立ち上げを考えている"]))
+body += blk("こんな方に", checks(["これから会社を設立する、法人成りする", "屋号やビジネスネームを決めたい", "今の社名が事業に合っているか確かめたい", "社名変更やブランドの立ち上げを考えている"]))
 body += blk("Ringbellの社名命名の考え方",
             "<h3>1. 本名が土台</h3><p>ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます</p>"
             "<h3>2. 吉凶で決めない</h3>" + SEIMEI_KIKKYO.replace("<p>←", "<p>") +
@@ -948,7 +1029,7 @@ sub("naming/company/index.html", "会社名・屋号の命名と姓名判断｜�
 body = head("Naming", "お子さまの名付け",
             "Ringbellの名付けは、家族のなかでお子さまが穏やかに過ごせることを大切にしています。ご両親やごきょうだいの名前との相性を五行陰陽論で読み解き、ご希望の響きに合う漢字で、複数の候補をご提案します。",
             [("命名", "/naming/"), ("お子さまの名付け", "/naming/baby/")])
-body += blk("こんな方に", ul(["生まれてくる子の名前を、家族みんなが納得できる形で決めたい", "呼びたい響きは決まっているが、漢字で迷っている", "名付けの本や無料サイトで、結果がバラバラで決められない", "上の子との相性も大切にしたい"]))
+body += blk("こんな方に", checks(["生まれてくる子の名前を、家族みんなが納得できる形で決めたい", "呼びたい響きは決まっているが、漢字で迷っている", "名付けの本や無料サイトで、結果がバラバラで決められない", "上の子との相性も大切にしたい"]))
 body += blk("Ringbellの名付けの考え方",
             "<h3>1. 家族との相性を見る</h3>" + FIG_AISHO + SEIMEI_AISHO +
             "<h3>2. 吉凶で決めない</h3>" + SEIMEI_KIKKYO.replace("<p>←", "<p>") +
@@ -986,7 +1067,7 @@ sub("naming/baby/index.html", "赤ちゃんの名付け・命名相談｜家族�
 body = head("Timing", "タイミングの相談",
             "努力しても結果が出ないとき、足りないのは実力ではなく、時期かもしれません。算命学では、人それぞれに攻めに向く時期と、守りに向く時期が巡ってくると考えます。Ringbellは、いま自分がどちらの時期にいるのか、次の節目はいつかを読み解き、動き方を一緒に決めます。",
             [("タイミングの相談", "/timing/")])
-body += blk("こんなときに", ul(["起業・開業・法人化の日を決めたい", "転職・独立・異動を考えている", "引越し・結婚・家を建てるなど、大きな決断を控えている", "新規事業や大きな投資の時期を見極めたい", "頑張っているのに、空回りしている気がする"]))
+body += blk("こんなときに", checks(["起業・開業・法人化の日を決めたい", "転職・独立・異動を考えている", "引越し・結婚・家を建てるなど、大きな決断を控えている", "新規事業や大きな投資の時期を見極めたい", "頑張っているのに、空回りしている気がする"]))
 body += blk("算命学で見る3つの時間", '<div class="three">'
             '<div><span class="n">1</span><h3>大運</h3><p>10年ごとに切り替わる人生の流れ。攻めに向く10年か、守りに向く10年か</p></div>'
             '<div><span class="n">2</span><h3>年運</h3><p>1年ごとの流れ。今年は何に力を注ぐ年か</p></div>'
@@ -1051,7 +1132,7 @@ sub("business/index.html", "法人のご相談｜経営・人事・研修に算�
 body = head("Business", "経営者の経営相談",
             "成果は、努力だけでは決まりません。経営者自身の資質に合った戦い方をしているか、力を注ぐ時期が合っているか。Ringbellの経営相談は、算命学で経営者の宿命と時期を読み解き、「何に集中し、いつ動くか」を一緒に整理します。",
             [BIZ, ("経営者の経営相談", "/business/consulting/")])
-body += blk("こんな経営者に", ul(["起業・法人化・新規事業・上場の時期を見極めたい", "前任者や他社のやり方をまねても、うまくいかない", "自分が前に出るべきか、参謀を立てるべきか迷っている", "組織が大きくなり、任せ方・育て方に悩んでいる", "後継者や幹部候補を誰にするか考えている", "相談できる相手がいない"]))
+body += blk("こんな経営者に", checks(["起業・法人化・新規事業・上場の時期を見極めたい", "前任者や他社のやり方をまねても、うまくいかない", "自分が前に出るべきか、参謀を立てるべきか迷っている", "組織が大きくなり、任せ方・育て方に悩んでいる", "後継者や幹部候補を誰にするか考えている", "相談できる相手がいない"]))
 body += blk("経営相談でわかること", '<div class="cols2">' + "".join(f'<div class="tint"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
     ("1. 経営者としての資質", "前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か"),
     ("2. 勝ちパターン", "規模を広げるのが合うか、地域や顧客との関係を深めるのが合うか。自分がやるべき仕事と、人に任せるべき仕事"),
@@ -1085,7 +1166,7 @@ sub("business/consulting/index.html", "経営者の経営相談×算命学｜資
 body = head("Business", "人事×算命学",
             "人事の仕事は、利益を生む仕事です。誰をどこに置き、何を評価し、どう育てるかで、同じ人数でも組織の力は大きく変わります。Ringbellは算命学で社員一人ひとりの資質を読み解き、人事の判断に「その人がもともと持っている力」という視点を加えます。",
             [BIZ, ("人事×算命学", "/business/hr/")])
-body += blk("こんな会社・担当者に", ul(["採用で、面接だけでは人柄や相性が見えきれない", "空いたポジションに、手の空いている人を入れる配置になっている", "優秀なはずの人が、部署を変えたら力を発揮できなくなった", "上司と部下の関係がうまくいかず、離職につながっている", "面談で、相手が何を大事にしているのかがつかめない", "少人数の会社で、一人の配置が業績に直結する"]))
+body += blk("こんな会社・担当者に", checks(["採用で、面接だけでは人柄や相性が見えきれない", "空いたポジションに、手の空いている人を入れる配置になっている", "優秀なはずの人が、部署を変えたら力を発揮できなくなった", "上司と部下の関係がうまくいかず、離職につながっている", "面談で、相手が何を大事にしているのかがつかめない", "少人数の会社で、一人の配置が業績に直結する"]))
 body += blk("人事の場面と算命学", table(["場面", "算命学でわかること"], [
     ("配置", "その人が力を発揮しやすい役割（前に出て開拓する／仕組みを守る／考えて企画する、など）"),
     ("評価", "その人が何を「やりがい」と感じるか。同じ評価でも、響く人と響かない人がいる理由"),
@@ -1116,7 +1197,7 @@ body = head("Business / Training", "YOUR CARDS for TEAM",
 body = body.replace('<p class="lead">', '<p class="catch">一人ひとりが主人公。違いを活かして、最強のパーティーをつくる。</p><p class="lead">', 1)
 body += f'<div class="wrap wrap-text hero-photo fade" style="max-width:520px">{pic("training", [716], 716, 960, "企業研修の様子", "photo tall", "(min-width: 560px) 480px, 100vw")}</div>'
 body += blk("研修の流れの考え方", '<ol class="flow4"><li>自分を知る</li><li>仲間を知る</li><li>違いを理解する</li><li>違いを活かしてチームをつくる</li></ol><p style="margin-top:var(--space-3)">RPGの世界観は、ただの演出ではありません。自己理解やチームづくりを、楽しみながら体験するための仕組みです。</p>', wide=True)
-body += blk("こんなチームに", ul(["部署間・世代間で、話がかみ合わない", "新しいチームやプロジェクトを、早くまとまらせたい", "管理職が、部下一人ひとりへの関わり方に悩んでいる", "研修をやっても、翌日には元に戻ってしまう"]))
+body += blk("こんなチームに", checks(["部署間・世代間で、話がかみ合わない", "新しいチームやプロジェクトを、早くまとまらせたい", "管理職が、部下一人ひとりへの関わり方に悩んでいる", "研修をやっても、翌日には元に戻ってしまう"]))
 body += blk("研修で使う4種類のカード", table(["カード", "もとになる算命学の要素", "わかること", "問い"], [
     ("AVATAR｜主人公", "十大主星（10種類）", "生まれ持った才能や個性。どんなことを大切にし、どんな強みを発揮する主人公なのか", "自分はどんな主人公なのか？"),
     ("JOB｜職業", "十二大従星（12種類）／BASE・WITH・SHINE", "チームの中で活かせる役割や持ち味。どんな場面で力を発揮するか", "自分はどんな役割で貢献できるか？"),
