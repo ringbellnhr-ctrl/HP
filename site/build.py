@@ -14,7 +14,7 @@ BASE_CSS = (HERE / "_base.css").read_text(encoding="utf-8")
 OUT = HERE.parent / "public"
 LINE_URL = "https://lin.ee/f2gzRdeJ"
 # 公開ドメイン。ringbell.jp へ移行したら "https://ringbell.jp" に変える（canonical・OGP・sitemap・構造化データに使う）
-SITE = "https://ringbell-kantei.ringbellnhr.workers.dev"
+SITE = "https://ringbell.jp"
 SITE_NAME = "Ringbellの宿命鑑定"
 ORG_ID = SITE + "/#org"
 SITEMAP = []
@@ -142,7 +142,7 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
+{'<meta name="robots" content="noindex">' if file == "404.html" else ""}
 {meta}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

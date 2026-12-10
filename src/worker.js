@@ -40,9 +40,16 @@ async function noteApi() {
   }
 }
 
+// 公開ドメイン。www や workers.dev へのアクセスはここへ 301 でまとめる
+const CANONICAL_HOST = "ringbell.jp";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === "www.ringbell.jp" || url.hostname.endsWith(".workers.dev")) {
+      url.hostname = CANONICAL_HOST; url.protocol = "https:"; url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/note") return noteApi();
     return env.ASSETS.fetch(request);
   },

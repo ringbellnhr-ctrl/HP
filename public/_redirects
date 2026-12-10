@@ -8,3 +8,25 @@
 /school.html   /school/    301
 /techo.html    /techo/     301
 /contact.html  /contact/   301
+
+# 旧 ringbell.jp（WordPress）のURLから新しいページへ
+/aboutus/            /profile/   301
+/aboutus             /profile/   301
+/course/kantei/      /personal/  301
+/course/kantei       /personal/  301
+/course/school/      /school/    301
+/course/school       /school/    301
+/course/myplanner/   /techo/     301
+/course/myplanner    /techo/     301
+/course/*            /           301
+/course              /           301
+/news/*              /           301
+/news                /           301
+/campaign/*          /           301
+/campaign            /           301
+/category/*          /           301
+/author/*            /           301
+/feed/               /           301
+/feed                /           301
+/sample-page/*       /           301
+/wp-sitemap.xml      /sitemap.xml 301

@@ -3,9 +3,14 @@
   "name": "ringbell-kantei",
   "compatibility_date": "2026-11-01",
   "main": "src/worker.js",
+  // ringbell.jp を Cloudflare に追加（ネームサーバー切り替え）してから有効になる
+  "routes": [
+    { "pattern": "ringbell.jp", "custom_domain": true },
+    { "pattern": "www.ringbell.jp", "custom_domain": true }
+  ],
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": true,
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
