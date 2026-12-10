@@ -209,7 +209,7 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
 picture.photo { display: block; overflow: hidden; }
 @media (min-width: 1024px) {
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
-  .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
+  .fv-grid { width: 100%; justify-items: center; }
   .fv-catch { font-size: 2.5rem; }
   .sho picture { width: 140px; }
   .fv-photo { aspect-ratio: 4 / 5; }
@@ -359,7 +359,6 @@ picture.photo { display: block; overflow: hidden; }
         <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
       </div>
     </div>
-    <picture class="fv-photo"><source type="image/avif" srcset="/img/fv-room-640.avif 640w, /img/fv-room-880.avif 880w" sizes="(min-width: 1024px) 560px, 100vw"><img src="/img/fv-room-640.webp" srcset="/img/fv-room-640.webp 640w, /img/fv-room-880.webp 880w" sizes="(min-width: 1024px) 560px, 100vw" width="880" height="1100" alt="サロンでの鑑定の様子" fetchpriority="high"></picture>
   </div>
 </section>
 

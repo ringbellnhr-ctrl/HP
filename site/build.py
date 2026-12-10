@@ -219,7 +219,7 @@ css_c = """
 picture.photo { display: block; overflow: hidden; }
 @media (min-width: 1024px) {
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
-  .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
+  .fv-grid { width: 100%; justify-items: center; }
   .fv-catch { font-size: 2.5rem; }
   .sho picture { width: 140px; }
   .fv-photo { aspect-ratio: 4 / 5; }
@@ -293,7 +293,6 @@ body_c = f"""
         <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
       </div>
     </div>
-    {pic("fv-room", [640, 880], 880, 1100, "サロンでの鑑定の様子", "fv-photo", "(min-width: 1024px) 560px, 100vw", fv=True)}
   </div>
 </section>
 
@@ -739,7 +738,6 @@ body_hiro = f"""
   <p>企業で営業・人事・組織開発に携わり、人事システムのコンサルティングを経験。その後、保育・介護施設の運営に関わる。採用、配置、育成、チームづくり。どの現場でも向き合ってきたのは、「人と人がどうすればうまくいくか」という問いだった。</p>
   <p>算命学を学んで約10年、姓名判断を学んで約6年。生まれ持った性質の違いがわかると、人を責める理由が減り、活かす方法が見えてくる。その確信から、鑑定士として活動している。</p>
   <p>現在は、Ringbellで法人向けの研修・鑑定と、経営・人事のご相談、命名を担当。個人の宿命鑑定は萩原江里が担当し、法人のご相談には2人で入る。</p>
-  <p>書を嗜む。</p>
   <h2>経歴</h2>
   <ul>
     <li>企業での営業・人事・組織開発</li>
