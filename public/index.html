@@ -192,7 +192,15 @@ small, .small { font-size: 0.875rem; line-height: 1.7; }
 .fv-copy { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
 .fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
 .fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
-.sho { width: 120px; aspect-ratio: 3 / 4; }
+.sho-fig { display: flex; align-items: flex-end; gap: var(--space-2); margin: 0; }
+.sho-fig picture { flex: none; width: 110px; }
+.sho-fig.tall picture { width: auto; }
+.sho-fig.tall img { height: 260px; width: auto; }
+.sho-fig img { display: block; width: 100%; height: auto; }
+.sho-fig figcaption { word-break: keep-all; font-size: .8125rem; line-height: 1.8; color: var(--color-text-muted); display: flex; flex-direction: column; }
+.sho-fig figcaption b { font-family: var(--font-heading); font-weight: 500; font-size: 1rem; color: var(--color-text); letter-spacing: .12em; }
+.sho-fig figcaption .yomi { font-size: .75rem; letter-spacing: .04em; margin-bottom: 4px; }
+.blk-body .sho-fig { margin-top: var(--space-4); }
 .fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
 .fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
 picture.photo { display: block; overflow: hidden; }
@@ -200,7 +208,7 @@ picture.photo { display: block; overflow: hidden; }
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
   .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
   .fv-catch { font-size: 2.5rem; }
-  .sho { width: 150px; }
+  .sho picture { width: 140px; }
   .fv-photo { aspect-ratio: 4 / 5; }
 }
 
@@ -342,7 +350,7 @@ picture.photo { display: block; overflow: hidden; }
     <div class="fv-copy">
       <h1 class="fv-catch">未来は、<br>理解から始まる。</h1>
       <div class="fv-text">
-        <div class="ph sho" role="img" aria-label="自筆の書（仮置き）">【自筆の書<br>SVG】</div>
+        <figure class="sho-fig sho"><picture><source type="image/avif" srcset="/img/sho-ryuryoku-450.avif 315w, /img/sho-ryuryoku-900.avif 630w" sizes="160px"><img src="/img/sho-ryuryoku-900.webp" srcset="/img/sho-ryuryoku-450.webp 315w, /img/sho-ryuryoku-900.webp 630w" sizes="160px" width="630" height="900" alt="書「柳緑花紅」" loading="lazy" decoding="async"></picture><figcaption><b>柳緑花紅</b><span class="yomi">やなぎはみどり<br>はなはくれない</span><span>柳は緑、<br>花は紅。<br>それぞれが、<br>ありのままの<br>本来の姿。</span></figcaption></figure>
         <p>算命学と姓名判断で、その人が生まれ持った性質と巡ってくる時期を読み解きます。</p>
         <div><a class="btn btn-primary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener" data-fv-cta>相談・予約</a></div>
         <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>

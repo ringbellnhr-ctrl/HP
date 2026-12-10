@@ -13,6 +13,7 @@ Cloudflare Workers（静的アセット＋小さなWorker）で公開してい�
 
 1. `site/build.py` の文言を直す
 2. `python3 site/build.py`
+   - 特商法ページ（`legal/`）のメールアドレスはプログラムに書いていません。特商法ページを作り直すときだけ `CONTACT_EMAIL=アドレス python3 site/build.py` で実行します。指定しなければ特商法ページは今のまま残ります
 3. コミットして `main` に push → Cloudflare が自動で公開
 
 ## 公開前に外すもの

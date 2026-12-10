@@ -6,6 +6,7 @@
 """
 import pathlib
 import json
+import os
 import re
 
 HERE = pathlib.Path(__file__).parent
@@ -17,6 +18,8 @@ SITE = "https://ringbell-kantei.ringbellnhr.workers.dev"
 SITE_NAME = "Ringbellの宿命鑑定"
 ORG_ID = SITE + "/#org"
 SITEMAP = []
+# 特商法ページのメールアドレス。プログラムには書かず、環境変数 CONTACT_EMAIL で渡す（未設定なら特商法ページは作り直さない）
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
 
 
@@ -169,7 +172,25 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
     print("wrote", file)
 
 
-CALLIGRAPHY = '<div class="ph sho" role="img" aria-label="自筆の書（仮置き）">【自筆の書<br>SVG】</div>'
+SHO_W = {"ryuryoku": 630, "nichinichi": 218, "dohoshizen": 315}
+
+
+def sho_pic(name, alt, sizes, fv=False):
+    """自筆の書（背景透過）。ファイルは高さ 450/900"""
+    w = SHO_W[name]
+    av = f"/img/sho-{name}-450.avif {w // 2}w, /img/sho-{name}-900.avif {w}w"
+    wb = f"/img/sho-{name}-450.webp {w // 2}w, /img/sho-{name}-900.webp {w}w"
+    load = 'fetchpriority="high"' if fv else 'loading="lazy" decoding="async"'
+    return (f'<picture><source type="image/avif" srcset="{av}" sizes="{sizes}">'
+            f'<img src="/img/sho-{name}-900.webp" srcset="{wb}" sizes="{sizes}" width="{w}" height="900" alt="{alt}" {load}></picture>')
+
+
+def sho_fig(name, word, yomi, meaning, cls=""):
+    return (f'<figure class="sho-fig {cls}">{sho_pic(name, "書「" + word + "」", "160px")}'
+            f'<figcaption><b>{word}</b><span class="yomi">{yomi}</span><span>{meaning}</span></figcaption></figure>')
+
+
+CALLIGRAPHY = sho_fig("ryuryoku", "柳緑花紅", "やなぎはみどり<br>はなはくれない", "柳は緑、<br>花は紅。<br>それぞれが、<br>ありのままの<br>本来の姿。", "sho")
 
 
 # =====================================================================
@@ -181,7 +202,15 @@ css_c = """
 .fv-copy { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
 .fv-catch { writing-mode: vertical-rl; font-size: 1.875rem; line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; }
 .fv-text { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; }
-.sho { width: 120px; aspect-ratio: 3 / 4; }
+.sho-fig { display: flex; align-items: flex-end; gap: var(--space-2); margin: 0; }
+.sho-fig picture { flex: none; width: 110px; }
+.sho-fig.tall picture { width: auto; }
+.sho-fig.tall img { height: 260px; width: auto; }
+.sho-fig img { display: block; width: 100%; height: auto; }
+.sho-fig figcaption { word-break: keep-all; font-size: .8125rem; line-height: 1.8; color: var(--color-text-muted); display: flex; flex-direction: column; }
+.sho-fig figcaption b { font-family: var(--font-heading); font-weight: 500; font-size: 1rem; color: var(--color-text); letter-spacing: .12em; }
+.sho-fig figcaption .yomi { font-size: .75rem; letter-spacing: .04em; margin-bottom: 4px; }
+.blk-body .sho-fig { margin-top: var(--space-4); }
 .fv-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; }
 .fv-photo img, picture.photo img { width: 100%; height: 100%; object-fit: cover; }
 picture.photo { display: block; overflow: hidden; }
@@ -189,7 +218,7 @@ picture.photo { display: block; overflow: hidden; }
   .fv { min-height: min(88vh, 760px); display: flex; align-items: center; }
   .fv-grid { grid-template-columns: 5fr 6fr; gap: var(--space-6); align-items: center; width: 100%; }
   .fv-catch { font-size: 2.5rem; }
-  .sho { width: 150px; }
+  .sho picture { width: 140px; }
   .fv-photo { aspect-ratio: 4 / 5; }
 }
 
@@ -667,7 +696,7 @@ rows = [
  ("担当者", "萩原寛之"),
  ("店舗", "〒400-0027 山梨県甲府市富士見１－３－２２D"),
  ("電話番号", "請求があった場合には遅滞なく開示いたします。"),
- ("問い合わせ先メールアドレス", '<a href="mailto:ringbellnhr@gmail.com">ringbellnhr@gmail.com</a>'),
+ ("問い合わせ先メールアドレス", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>'),
  ("販売価格", "各メニューページに記載の金額（税込）"),
  ("商品価格以外で必要な料金の説明", "ZOOM鑑定、電話鑑定の場合の通信料"),
  ("支払方法", "現金・銀行振込"),
@@ -685,9 +714,14 @@ body_legal = f"""
   </tbody></table>
 </div></div>
 """
-page("legal/index.html", "", "特定商取引法に基づく表記｜Ringbellの宿命鑑定",
-     "Ringbellの宿命鑑定（合同会社Ringbell）の特定商取引法に基づく表記です。",
-     css_all, body_legal, after=footer_c)
+if CONTACT_EMAIL:
+    page("legal/index.html", "", "特定商取引法に基づく表記｜Ringbellの宿命鑑定",
+         "Ringbellの宿命鑑定（合同会社Ringbell）の特定商取引法に基づく表記です。",
+         css_all, body_legal, after=footer_c)
+else:
+    # メールアドレスはプログラムに書かない。未設定なら公開中の特商法ページをそのまま残す
+    SITEMAP.append(url_of("legal/index.html"))
+    print("skip legal/index.html (CONTACT_EMAIL not set; existing page kept)")
 
 
 body_hiro = f"""
@@ -1214,7 +1248,8 @@ body += blk("経営を分けるのは「人」と「時期」",
 body += blk("うまく進むときと、進まないとき",
             "<p>誰しも、なんだかうまくいかない、予定が合わない、進めようと思っても進まない、というときがあると思います。反対に、すいすい話が決まって、スムーズに進んでしまうときもあります。</p>"
             "<p>後者は、宿命に合った行動をとっていたり、自分の良いタイミングで事を起こしていたりする可能性が高いと考えています。そういうときは、天に味方される感じになります。</p>"
-            "<p>別の言い方をすると、自然の摂理に則っているから、流れに乗れている。そこに自然からの応援が入るイメージです。自分のリズムや宿命・天命に合った行動は、応援されます。</p>")
+            "<p>別の言い方をすると、自然の摂理に則っているから、流れに乗れている。そこに自然からの応援が入るイメージです。自分のリズムや宿命・天命に合った行動は、応援されます。</p>"
+            + sho_fig("dohoshizen", "道法自然", "みちはしぜんにのっとる", "道は、自然にのっとる。<br>『老子』の言葉です。", "tall"))
 body += blk("選択肢を狭められるというメリット",
             "<p>だから経営者は、苦労すべきポイントを精査できます。選択肢を狭められる。これが、経営者の方から算命学のメリットとしてよく言われることです。</p>"
             "<h3>経営者のご相談で見ること</h3>" + checks(["人事・配置", "採用", "拡大の時期・縮小の時期", "自分のやり方が宿命に合っているか"]))
@@ -1503,7 +1538,8 @@ sub("school/index.html", "算命学スクール｜Ringbellの宿命鑑定",
 body = head("Order-made Planner", "2027版<br>オーダーメイド手帳作り",
             "あなたの来年の運勢<br>月々のテーマ<br>勝負をかける時期<br>体調を崩しやすいとき<br>天中殺と処方箋<br>結婚の運気、出会いの運気<br>引っ越しのタイミング<br>転職・起業にベストな時期<br>その他変化のありそうな時期<br>などなどあなた独自のタイミングを考察します！",
             [("オーダーメイド手帳", "/techo/")])
-body += blk("来年をなんとなく始めない", "<p>2027年は、あなたにとってどんな一年になるのでしょうか？</p><p>新しいことに挑戦する年？<br>じっくり力を蓄える年？<br>それとも、大きな転機を迎える年？</p><p>算命学では、一人ひとりに異なる運勢の流れがあると考えます。</p><p>その流れを知り、上手に活かしていくために、2027年の運勢をじっくり読み解きながら、<br>世界にひとつだけの「あなた専用の年間計画」を一緒につくっていきましょう🗓️</p>")
+body += blk("来年をなんとなく始めない", "<p>2027年は、あなたにとってどんな一年になるのでしょうか？</p><p>新しいことに挑戦する年？<br>じっくり力を蓄える年？<br>それとも、大きな転機を迎える年？</p><p>算命学では、一人ひとりに異なる運勢の流れがあると考えます。</p><p>その流れを知り、上手に活かしていくために、2027年の運勢をじっくり読み解きながら、<br>世界にひとつだけの「あなた専用の年間計画」を一緒につくっていきましょう🗓️</p>"
+            + sho_fig("nichinichi", "日日是好日", "にちにちこれこうじつ", "良い日も、そうでない日も、<br>かけがえのない一日。", "tall"))
 body += blk("2027年版 手帳作りセッション", "<p class=\"catch\" style=\"margin-top:0\">心地よく生きる、私の設計図</p>" + '<div class="cols3">' + "".join(f'<div class="mc">{t}<p class="price">{p}</p><p>{d}</p></div>' for t, p, d in [
     ("<h3>① 手帳作りセッション<br>RIGHT</h3><p>来年の流れをシンプルに知りたい方に</p>", "60分22,000円 (税込)", "2027年の全体の流れ<br>あなたにとってのテーマ<br>手帳の使い方アドバイス"),
     ("<p class=\"label\">1番人気</p><h3>② 手帳作りセッション<br>BASIC</h3><p>来年の流れと、ご自身の宿命をしっかり照らし合わせたい方に</p>", "90分30,800円 (税込)", "2027年の全体の流れ<br>あなたの宿命との照らし合わせ<br>運気の波を活かす過ごし方<br>手帳への落とし込み・使い方アドバイス"),
