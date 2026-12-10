@@ -172,7 +172,7 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
     print("wrote", file)
 
 
-SHO_W = {"ryuryoku": 630, "nichinichi": 218, "dohoshizen": 315}
+SHO_W = {"ryuryoku": 479, "nichinichi": 218, "dohoshizen": 315}
 
 
 def sho_pic(name, alt, sizes, fv=False):
