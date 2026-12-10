@@ -172,7 +172,7 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
     print("wrote", file)
 
 
-SHO_W = {"ryuryoku": 479, "nichinichi": 218, "dohoshizen": 315}
+SHO_W = {"ryuryoku": 479, "nichinichi": 218, "dohoshizen": 315, "shunka": 596, "seimei": 836, "wajifudo": 335}
 
 
 def sho_pic(name, alt, sizes, fv=False):
@@ -206,6 +206,9 @@ css_c = """
 .sho-fig picture { flex: none; width: 110px; }
 .sho-fig.tall picture { width: auto; }
 .sho-fig.tall img { height: 260px; width: auto; }
+.sho-fig.sq picture { width: 170px; }
+.sho-fig.mid picture { width: 160px; }
+.blk .wrap > .sho-fig { margin-top: var(--space-4); }
 .sho-fig img { display: block; width: 100%; height: auto; }
 .sho-fig figcaption { word-break: keep-all; font-size: .8125rem; line-height: 1.8; color: var(--color-text-muted); display: flex; flex-direction: column; }
 .sho-fig figcaption b { font-family: var(--font-heading); font-weight: 500; font-size: 1rem; color: var(--color-text); letter-spacing: .12em; }
@@ -1081,7 +1084,7 @@ body += blk("Ringbellの姓名判断", steps([
     "正しい字画の算出により鑑定を行っています",
     "お子様の命名に関してはご家族との相性を算出し、家庭内での安定を重要視しています",
     "ビジネスネームや会社名の命名に関しては、ご本人の本名をまず大切にしたうえで、その強みを伸ばす・または弱みを補う命名を行っていきます",
-    "命名は単に名前をご提案するだけでなく２人３脚で、納得のいく形のお名前になるよう伴走しながら決定していくことが特徴です"]))
+    "命名は単に名前をご提案するだけでなく２人３脚で、納得のいく形のお名前になるよう伴走しながら決定していくことが特徴です"]) + sho_fig("seimei", "正名", "せいめい", "名を正す。<br>『論語』の言葉です。", "sq"))
 body += blk("姓名判断に吉凶はない", FIG_KIKKYO + SEIMEI_KIKKYO)
 body += blk("姓名判断の重要なポイント①　姓名判断の自画の数え方", SEIMEI_JIKAKU)
 body += blk("姓名判断の重要なポイント②　生まれたときの名前をベースに鑑定します",
@@ -1180,7 +1183,8 @@ body += blk("算命学で見る3つの時間", '<div class="three">'
             '<div><span class="n">1</span><h3>大運</h3><p>10年ごとに切り替わる人生の流れ。攻めに向く10年か、守りに向く10年か</p></div>'
             '<div><span class="n">2</span><h3>年運</h3><p>1年ごとの流れ。今年は何に力を注ぐ年か</p></div>'
             '<div><span class="n">3</span><h3>天中殺</h3><p>12年に2年巡ってくる時期。外へ大きく動くより、学び・準備・整理に向く</p></div></div>', wide=True)
-body += blk("天中殺についての考え方", "<p>天中殺は、悪いことが起きる時期ではありません。外に向かって大きく動くより、内側を整え、次に備えることに向く時期です。</p><p>とはいえ、仕事や人生には、天中殺でも動かなければならない場面があります。その場合も、どう動けばよいかの処方箋をお出しできることが多くあります。「動いてはいけない」で終わらせず、動くならどう動くかを一緒に考えます。</p>")
+body += blk("天中殺についての考え方", "<p>天中殺は、悪いことが起きる時期ではありません。外に向かって大きく動くより、内側を整え、次に備えることに向く時期です。</p><p>とはいえ、仕事や人生には、天中殺でも動かなければならない場面があります。その場合も、どう動けばよいかの処方箋をお出しできることが多くあります。「動いてはいけない」で終わらせず、動くならどう動くかを一緒に考えます。</p>"
+            + sho_fig("shunka", "春有百花秋有月", "はるにひゃっかあり<br>あきにつきあり", "春には百花が、秋には月がある。<br>どの季節にも、その時ならではの良さがある。<br>『無門関』の句です。", "mid"))
 body += blk("相談の方法と料金", "<p><b>日付やタイミングのご相談は、90分以上の鑑定でお受けしています。</b></p><p>日付は、鑑定のなかでいちばん難しいご相談です。そもそも「良い日付」の定義が、人によって違います。その人の宿命や、これまでの生き方を総合的に見て、やっとわかるものです。</p><p>それでも、ただ一つのベストな日付が出るとは限りません。「この日なら、こういう目的のために」「この日なら、こういう可能性もある」と、日付ごとに意味が変わります。その中身をご説明し、ご自身で選んでいただくために、90分以上の時間をいただいています。</p>"
             + table(["メニュー", "料金（税込）", "こんな方に"], [
                 ("タイミング鑑定", "90分 25,300円／120分 33,000円", "開業日・入籍日など、決めたい日や時期がある"),
@@ -1370,7 +1374,8 @@ body = head("Business / Training", "YOUR CARDS for TEAM",
             [BIZ, ("企業研修", "/business/training/")])
 body = body.replace('<p class="lead">', '<p class="catch">一人ひとりが主人公。違いを活かして、最強のパーティーをつくる。</p><p class="lead">', 1)
 body += f'<div class="wrap wrap-text hero-photo fade" style="max-width:520px">{pic("training", [716], 716, 960, "企業研修の様子", "photo tall", "(min-width: 560px) 480px, 100vw")}</div>'
-body += blk("研修の流れの考え方", '<ol class="flow4"><li>自分を知る</li><li>仲間を知る</li><li>違いを理解する</li><li>違いを活かしてチームをつくる</li></ol><p style="margin-top:var(--space-3)">RPGの世界観は、ただの演出ではありません。自己理解やチームづくりを、楽しみながら体験するための仕組みです。</p>', wide=True)
+body += blk("研修の流れの考え方", '<ol class="flow4"><li>自分を知る</li><li>仲間を知る</li><li>違いを理解する</li><li>違いを活かしてチームをつくる</li></ol><p style="margin-top:var(--space-3)">RPGの世界観は、ただの演出ではありません。自己理解やチームづくりを、楽しみながら体験するための仕組みです。</p>'
+            + sho_fig("wajifudo", "和而不同", "わしてどうぜず", "人と和しながら、<br>むやみに同調しない。<br>『論語』の言葉です。", "tall"), wide=True)
 body += blk("こんなチームに", checks(["部署間・世代間で、話がかみ合わない", "新しいチームやプロジェクトを、早くまとまらせたい", "管理職が、部下一人ひとりへの関わり方に悩んでいる", "研修をやっても、翌日には元に戻ってしまう"]))
 body += blk("研修で使う4種類のカード", table(["カード", "もとになる算命学の要素", "わかること", "問い"], [
     ("AVATAR｜主人公", "十大主星（10種類）", "生まれ持った才能や個性。どんなことを大切にし、どんな強みを発揮する主人公なのか", "自分はどんな主人公なのか？"),
