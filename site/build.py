@@ -18,6 +18,14 @@ SITE = "https://ringbell.jp"
 SITE_NAME = "Ringbellの宿命鑑定"
 ORG_ID = SITE + "/#org"
 SITEMAP = []
+# Googleタグ（Googleアナリティクス）。管理画面に表示されたコードをそのまま使う
+GTAG = """<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WM8LMN4N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
 # 特商法ページのメールアドレス。プログラムには書かず、環境変数 CONTACT_EMAIL で渡す（未設定なら特商法ページは作り直さない）
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 IG_HIRO = "https://www.instagram.com/hagiwara_hiroyuki22/"
@@ -138,6 +146,7 @@ def page(file, badge, title, desc, css, body, after="", head_extra=""):
     html = f"""<!doctype html>
 <html lang="ja">
 <head>
+{GTAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
