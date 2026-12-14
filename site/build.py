@@ -58,6 +58,7 @@ I = {
     "book": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "baby": '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
 }
 
@@ -408,9 +409,9 @@ TRUST = """<div class="trust">
 
 COURSES = [
     ("入門講座", "家族や周りの人の性格、才能がわかる", "陰陽五行論｜十大主星｜十二大従星｜純濁・身強身弱", "1回2時間×全5回（合計10時間）", "150,000円（税込）"),
-    ("初級講座", "宿命を深堀り人生の目的や星の活かし方がわかる", "適職｜循環法｜回転法｜教育法", "4時間×2回or2時間×4回（合計8時間）", "120,000円"),
-    ("中級講座", "宿命を活かす/気をつけるタイミングがわかる", "天中殺｜干合｜律音納音", "4時間×2回or2時間×4回（合計8時間）", "120,000円"),
-    ("鑑定士養成", "位相法・守護神法・鑑定例題など", "", "その人のペースに合わせて", "2時間33,000円"),
+    ("初級講座", "宿命を深堀り人生の目的や星の活かし方がわかる", "適職｜循環法｜回転法｜教育法", "4時間×2回or2時間×4回（合計8時間）", "120,000円（税込）"),
+    ("中級講座", "宿命を活かす/気をつけるタイミングがわかる", "天中殺｜干合｜律音納音", "4時間×2回or2時間×4回（合計8時間）", "120,000円（税込）"),
+    ("鑑定士養成", "位相法・守護神法・鑑定例題など", "", "その人のペースに合わせて", "2時間33,000円（税込）"),
 ]
 
 
@@ -443,7 +444,7 @@ body_c = f"""
 
 <div class="wrap">
   <div class="doors">
-    <a class="door sch" href="/school/"><span class="ic">{icon("book", "icon icon-24")}</span><span class="tag">SCHOOL</span><h2>算命学を学ぶ</h2><p>自分を知る。人を知る。<br>違いを活かせるようになる。<br>「人を見る力」を身につけるための講座です。</p><span class="more">スクール・講座を見る{icon("arrow")}</span></a>
+    <a class="door sch" href="/school/"><span class="ic">{icon("book", "icon icon-24")}</span><span class="tag">SCHOOL</span><h2>算命学を学ぶ</h2><p>生まれ持った性質の違いを知り、自分と周りの人に活かす。算命学を基礎から学べる講座です。</p><span class="more">スクール・講座を見る{icon("arrow")}</span></a>
     <a class="door ceo" href="/business/"><span class="ic">{icon("briefcase", "icon icon-24")}</span><span class="tag">FOR CEO</span><h2>経営者・社長の方へ</h2><p>経営者の判断、配置・育成、チームづくりに、「人とタイミング」の物差しを。</p><span class="more">法人のご相談を見る{icon("arrow")}</span></a>
     <a class="door per" href="/personal/"><span class="ic">{icon("user", "icon icon-24")}</span><span class="tag">PERSONAL</span><h2>鑑定を受ける</h2><p>人間関係やお仕事・結婚やお引越しなど、ご自身の人生のご相談を。</p><span class="more">個人鑑定を見る{icon("arrow")}</span></a>
   </div>
@@ -453,9 +454,9 @@ body_c = f"""
 <section class="section fade" id="school">
   <div class="wrap">
     <div class="h2c"><span class="no">01 ／ SCHOOL</span><h2>算命学スクール・講座</h2></div>
-    <p>目的や学びたい深さに合わせて<span class="mark">段階的に進めます。</span><br>お一人での受講はもちろん、ご家族・会社の仲間とのグループ受講も歓迎です。</p>
+    <p>入門・初級・中級・鑑定士養成の4段階。<span class="mark">入門だけの受講もできます。</span><br>お一人でも、ご家族や会社の仲間と一緒のグループでも受講できます。</p>
     {course_steps()}
-    <p class="small muted">①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>
+    <p class="small muted">料金はすべて税込。①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>
     <p><a class="btn btn-primary" href="/school/">スクールの詳細を見る{icon("arrow")}</a></p>
   </div>
 </section>
@@ -1679,6 +1680,39 @@ CSS_SCHOOL = """
 .use .use-s { color: var(--color-accent); font-weight: 700; margin: 2px 0 var(--space-1); }
 .use p { font-size: .9375rem; }
 .sub-head .catch { font-size: 1.5rem; margin: var(--space-1) 0; }
+.badges { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.badges li { background: #fff; border: 1px solid var(--color-accent); color: var(--color-accent); font-weight: 700; font-size: .8125rem; border-radius: 20px; padding: 4px 14px; }
+.sub-head .btns { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; max-width: none; }
+.feats { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+.feat { background: #fff; border-radius: 12px; padding: var(--space-4) var(--space-3) var(--space-3); box-shadow: 0 6px 24px rgba(28,28,28,.07); position: relative; text-align: center; }
+.feat .fn { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--color-accent); }
+.feat .fic { width: 56px; height: 56px; margin: var(--space-2) auto; border-radius: 50%; background: var(--color-tint); color: var(--color-accent); display: grid; place-items: center; }
+.blk .feat h3 { margin: 0 0 var(--space-1); font-size: 1.25rem; }
+.feat p { text-align: left; font-size: .9375rem; max-width: none; }
+.tl { margin: var(--space-4) 0; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); }
+.tl-h { font-weight: 700; margin: 0 0 var(--space-2); }
+.tl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
+.tl li { text-align: center; background: var(--color-tint); border-radius: 8px; padding: 10px 4px; display: flex; flex-direction: column; font-size: .8125rem; }
+.tl li b { color: var(--color-accent); font-size: .9375rem; }
+.tl-f { margin: var(--space-2) 0 0; text-align: right; font-weight: 700; color: var(--color-accent); }
+.tl-f::before { content: "→ "; }
+.whos { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .whos { grid-template-columns: 1fr 1fr; } }
+.who { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-content: start; }
+.who .wn { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--color-accent); color: var(--color-accent); font-weight: 700; display: grid; place-items: center; font-size: .875rem; }
+.blk .who h3 { margin: 6px 0 var(--space-1); font-size: 1.125rem; }
+.who p { font-size: .9375rem; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+.flow li { position: relative; background: #fff; border: 2px solid var(--color-text); border-radius: 12px; padding: var(--space-3); }
+.flow .fs { display: inline-block; background: var(--color-accent); color: #fff; font-weight: 700; font-size: .75rem; letter-spacing: .1em; padding: 2px 12px; border-radius: 20px; }
+.blk .flow h3 { margin: var(--space-1) 0; font-size: 1.25rem; }
+.flow p { font-size: .9375rem; }
+.flow li:not(:last-child)::after { content: "▼"; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); color: var(--color-accent); font-size: .875rem; }
+@media (min-width: 1024px) { .flow li:not(:last-child)::after { content: "▶"; left: auto; right: -20px; bottom: auto; top: 50%; transform: translateY(-50%); } }
+.cta-box { background: var(--color-tint); border-radius: 12px; padding: var(--space-4) var(--space-3); text-align: center; }
+.cta-box p { margin-left: auto; margin-right: auto; }
 """
 
 
@@ -1687,39 +1721,60 @@ def spic(name, alt):
             f'<img src="/img/school-{name}-600.webp" width="600" height="411" alt="{alt}" loading="lazy" decoding="async"></picture>')
 
 
+LINE_BTN = f'<a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">講座についてLINEで相談する{icon("arrow")}</a>'
 body = head("School", "算命学スクール・講座",
-            "Ringbellの東洋占星術スクール<br><b class=\"catch\" style=\"display:block\">自分を知る。人を知る。<br>違いを活かせるようになる。</b>「人を見る力」を身につけるための講座です。",
+            "生年月日から、その人が生まれ持った性質と巡ってくる時期を読み解く算命学。Ringbellのスクールでは、自分や身近な人を理解するための入門から、鑑定士を目指す講座まで、目的に合わせて段階的に学べます。</p>"
+            '<ul class="badges"><li>入門〜鑑定士養成の4段階</li><li>入門だけの受講もOK</li><li>グループ受講もできます</li></ul>'
+            f'<p class="btns">{LINE_BTN}<a class="btn btn-secondary" href="#s3">講座と料金を見る</a>',
             [("スクール", "/school/")])
 body += blk("こんなことに活かせます", '<div class="uses">' + "".join(
     f'<div class="use">{spic(k, "")}<div class="use-b"><h3>{h}</h3><p class="use-s">{s}</p><p>{d}</p></div></div>' for k, h, s, d in [
-        ("family", "家族・人間関係に", "身近な人をもっと理解する", "「なぜそんな考え方をするの？」<br>「どう接したらいいかわからない」<br>そんな違いを、理解できるようになります。"),
-        ("mgmt", "経営・人材育成に", "人の違いを知り、活かす", "社員一人ひとりの特性や力・発揮しやすい役割を知り、配置・育成・上司部下との関係づくりに活かすことができます。"),
-        ("salon", "接客・顧客づくりに", "寄り添い方・伝え方がわかる", "人によって、嬉しい言葉も、心地よい距離感も違います。<br>相手の特性を知り、その方に合った伝え方や寄り添い方が見えてきます。"),
-        ("kantei", "鑑定の学びに", "鑑定の土台を深める", "鑑定を始めたい方はもちろん、すでに他の占術を学んでいる方にも、新しい視点を加えることができます。"),
-    ]) + '</div><p class="tint" style="margin-top:var(--space-4);max-width:none">目的や学びたい深さに合わせて<span class="mark">段階的に進めます。</span><br>お一人での受講はもちろん、ご家族・会社の仲間とのグループ受講も歓迎です。</p>', wide=True)
-body += blk("学びのステップ", course_steps()
-            + "<p>入門、初級、中級、鑑定士養成とコースをご用意していますが、入門のみの受講ももちろんOKです。</p>"
-            + "<p class=\"note\">①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>", wide=True)
-body += blk("入門講座でわかること", '<p class="catch" style="margin-top:0">入門講座ではどんなことがわかる？</p>' + checks([
-    "自分が生まれ持った個性や才能", "子どもの性格や得意なこと", "夫婦や家族の考え方、価値観の違い",
-    "周りの人の行動や思考の特徴", "その人に合う環境や働き方、休み方"])
-    + "<p style=\"margin-top:var(--space-3)\">どのような法則や理論に基づいて読み解いているのか、基礎から学べます。</p>"
-    + "<p>鑑定士を目指す方だけでなく、子育てやお仕事など人間関係を紐解いていきたい方におすすめです。</p>"
-    + table(None, [("受講時間", "1回2時間×全5回"), ("受講料", "150,000円（税込）<br><span class=\"note\">1回ずつのお支払い（30,000円×5回）でも受講可能です。</span>"),
-                   ("受講ペース", "例）月2回で、約3カ月で入門講座を修了するイメージです。<br>日程や受講ペースは、皆様のご都合を伺いながら調整していきます。")], narrow=True))
-body += blk("講座の比較", table(["講座", "わかること・内容", "時間", "料金"], [
-    (f"{'①②③④'[n]}　{c[0]}", c[1] + (f'<br><span class="note">{c[2]}</span>' if c[2] else ""), c[3], c[4]) for n, c in enumerate(COURSES)]), wide=True)
-body += blk("こんな方に", '<div class="cols2">' + "".join(f'<div class="tint" style="background:var(--color-surface);border:1px solid var(--color-border)"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
-    ("経営者／人事担当者／組織開発／コンサルタント", "一人ひとりの性格・才能・エネルギーの違いを理解することで、<br>「なぜこの人はこう動くのか」<br>「どんな役割なら力を発揮しやすいのか」<br>「上司と部下のすれ違いはどこから生まれるのか」<br>を整理できるようになります。<br>採用、配置、人材育成、チームづくり、面談などに<br>も活用できます。"),
-    ("エステ／美容院／接客業の経営者・幹部", "同じ言葉でも、嬉しい人と響かない人がいます。<br>お客様の特性を理解することで、<br>「この方には、どう寄り添えばいいのか」<br>「どんな説明なら納得してもらいやすいのか」<br>「どんな距離感を心地よく感じるのか」<br>を見るヒントになります。<br>商品を売るためというより、<br>お客様を理解し、長い関係をつくるための人間理解<br>として活用します。"),
+        ("family", "家族・人間関係に", "身近な人をもっと理解する", "「どうしてそう考えるの？」と感じていた家族やパートナーの言動も、生まれ持った性質の違いとして見えてくると、受け止め方が変わります。"),
+        ("mgmt", "経営・人材育成に", "人の違いを知り、活かす", "社員一人ひとりの持ち味と、力を発揮しやすい役割がわかると、配置や育成、上司と部下の組み合わせを考える手がかりになります。"),
+        ("salon", "接客・顧客づくりに", "寄り添い方・伝え方がわかる", "喜ばれる言葉や心地よい距離感は、お客様によって違います。相手の性質を知ることで、その方に合った接し方を考えられるようになります。"),
+        ("kantei", "鑑定の学びに", "鑑定の土台を深める", "これから鑑定を始めたい方はもちろん、他の占術を学んでいる方にとっても、宿命を読むという新しい視点が加わります。"),
+    ]) + '</div>', wide=True)
+body += blk("Ringbellのスクールの特徴", '<div class="feats">' + "".join(
+    f'<div class="feat"><span class="fn">{n}</span><span class="fic">{icon(ic, "icon icon-24")}</span><h3>{h}</h3><p>{d}</p></div>' for n, ic, h, d in [
+        ("01", "book", "目的に合わせて選べる", "入門・初級・中級・鑑定士養成の4段階。自分や家族を知りたい方は入門だけ、鑑定を仕事にしたい方は鑑定士養成まで、と学ぶ深さを選べます。"),
+        ("02", "users", "グループでも学べる", "お一人でも、ご家族や会社の仲間と一緒でも受講できます。3名以上のグループ受講では、一人1時間のアフターフォローが付きます（入門・初級・中級）。"),
+        ("03", "clock", "日程とお支払いを相談できる", "日程は受講される方のご都合に合わせて決めます。入門講座は、1回ごとの分割払い（30,000円×5回）もできます。"),
+    ]) + "</div>", wide=True)
+body += blk("学びのステップと料金", course_steps()
+            + '<p class="note">料金はすべて税込。①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>', wide=True)
+body += blk("入門講座", '<p class="catch" style="margin-top:0">入門講座でわかること</p>' + checks([
+    "ご自身が生まれ持った個性と才能", "お子さまの性格や得意なこと", "夫婦・家族の考え方や価値観の違い",
+    "身近な人の行動や考え方の傾向", "その人に合った環境・働き方・休み方"])
+    + "<p style=\"margin-top:var(--space-3)\">算命学がどんな法則と理論で人を読み解いているのかを、基礎から順に学びます。鑑定士を目指す方はもちろん、子育てや仕事の人間関係に活かしたい方にも向いている講座です。</p>"
+    + '<div class="tl"><p class="tl-h">受講のイメージ（月2回のペースの場合）</p><ol>' + "".join(f"<li><b>{n}回目</b><span>2時間</span></li>" for n in range(1, 6)) + '</ol><p class="tl-f">約3カ月で修了</p></div>'
+    + table(None, [("受講時間", "1回2時間×5回（合計10時間）<br><span class=\"note\">1回の時間や回数の組み方はご相談ください。</span>"),
+                   ("受講料", "150,000円（税込）<br><span class=\"note\">1回ごとのお支払い（30,000円×5回）もできます。</span>"),
+                   ("日程", "受講される方のご都合を伺いながら決めます。")], narrow=True))
+body += blk("講座の比較", table(["講座", "わかること・内容", "時間", "料金（税込）"], [
+    (f"{'①②③④'[n]}　{c[0]}", c[1] + (f'<br><span class="note">{c[2]}</span>' if c[2] else ""), c[3], c[4].replace("（税込）", "")) for n, c in enumerate(COURSES)]), wide=True)
+body += blk("こんな方が学んでいます", '<div class="whos">' + "".join(f'<div class="who"><span class="wn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
+    ("経営者／人事担当者／組織開発／コンサルタント", "一人ひとりの性格・才能・エネルギーの違いを理解することで、<br>「なぜこの人はこう動くのか」<br>「どんな役割なら力を発揮しやすいのか」<br>「上司と部下のすれ違いはどこから生まれるのか」<br>を整理できるようになります。<br>採用、配置、人材育成、チームづくり、面談などにも活用できます。"),
+    ("エステ／美容院／接客業の経営者・幹部", "同じ言葉でも、嬉しい人と響かない人がいます。<br>お客様の特性を理解することで、<br>「この方には、どう寄り添えばいいのか」<br>「どんな説明なら納得してもらいやすいのか」<br>「どんな距離感を心地よく感じるのか」<br>を見るヒントになります。<br>商品を売るためというより、お客様を理解し、長い関係をつくるための人間理解として活用します。"),
     ("夫婦、子ども、家族、友人など身近な人をもっと理解したい方", "「なんでそんな考え方するの？」<br>と思っていたことが、<br>性格が悪いのではなく、自分とは違うだけだった<br>と分かることがあります。<br>自分、パートナー、子ども、家族などを見ながら、楽しんで東洋占星術を学びます。"),
-    ("これから鑑定を始めたい方／すでに鑑定をしている方", "算命学を使って人を見られるようになりたい。<br>あるいは、タロット・数秘・姓名判断・ 西洋占星術<br>カウンセリング<br>など、すでに持っている技術に「宿命を見る視点」を加えたい方に。<br>鑑定士養成コースをご用意しています。"),
-]) + "</div>", wide=True)
-body += blk("講座のご相談", '<p class="catch" style="margin-top:0">「どこまで学べばいい？」<br>「仕事に活かすならどんな内容？」</p><p>そんなご相談からでも、お気軽にLINEでお送りください。</p>'
-            + f'<p><a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">講座についてLINEで相談する{icon("arrow")}</a></p>')
+    ("これから鑑定を始めたい方／すでに鑑定をしている方", "算命学を使って人を見られるようになりたい。<br>あるいは、タロット・数秘・姓名判断・西洋占星術・カウンセリングなど、すでに持っている技術に「宿命を見る視点」を加えたい方に。<br>鑑定士養成コースをご用意しています。"),
+])) + "</div>", wide=True)
+body += blk("受講までの流れ", '<ol class="flow">' + "".join(f'<li><span class="fs">STEP {i + 1}</span><h3>{h}</h3><p>{d}</p></li>' for i, (h, d) in enumerate([
+    ("LINEでご相談", "学びたい目的や、気になっている講座をお送りください。「どこまで学べばいいか」というご相談からでも大丈夫です。"),
+    ("講座と日程を決める", "目的に合う講座と、受講のペース・日程を一緒に決めます。"),
+    ("受講スタート", "決めた日程で講座を始めます。"),
+])) + "</ol>", wide=True)
+body += blk("よくあるご質問", faq([
+    ("入門講座だけ受けることはできますか？", "はい、できます。入門で区切っても、続けて初級・中級へ進んでも大丈夫です。"),
+    ("算命学の知識がなくても受講できますか？", "はい。入門講座では、算命学がどんな法則と理論で人を読み解くのかを基礎から学びます。"),
+    ("すでに他の占術を学んでいますが、受講できますか？", "はい。今お持ちの技術に、宿命を読むという視点を加えたい方にも向いています。鑑定士養成コースもご用意しています。"),
+    ("家族や会社の仲間と一緒に受講できますか？", "はい、グループ受講もできます。入門・初級・中級を3名以上のグループで受講された場合は、一人1時間のアフターフォローが付きます。"),
+    ("受講料は分割で払えますか？", "入門講座は、1回ごとのお支払い（30,000円×5回）もできます。"),
+    ("日程はどのように決めますか？", "受講される方のご都合を伺いながら決めます。"),
+]))
+body += blk("講座のご相談", '<div class="cta-box"><p class="catch" style="margin-top:0">「どこまで学べばいいかわからない」<br>「仕事に活かすなら、どの講座がいい？」</p><p>そんな段階からでも、LINEでお気軽にご相談ください。</p>' + f"<p>{LINE_BTN}</p></div>")
 body += blk("あわせて読む", links([("経営者・社長の方へ", "/business/"), ("人事×算命学", "/business/hr/"), ("鑑定士", "/profile/")]))
 sub("school/index.html", "算命学スクール・講座｜入門から鑑定士養成まで｜Ringbell",
-    "算命学を学ぶならRingbellの東洋占星術スクール。自分を知る。人を知る。違いを活かせるようになる。家族・経営・接客に活かせる入門講座から鑑定士養成まで。山梨・東京・オンライン。",
+    "算命学を学ぶならRingbellのスクール。生まれ持った性質の違いを知り、家族・仕事・接客に活かす入門講座から、鑑定士養成まで4段階。グループ受講・分割払いのご相談も。山梨・東京。",
     body, "per", extra_css=CSS_SCHOOL, ld=[service("算命学スクール", "家族や会社の仲間、ご自身のビジネスに活かせる算命学の講座（入門・初級・中級・鑑定士養成）。")])
 
 
