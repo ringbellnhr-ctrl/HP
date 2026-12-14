@@ -526,6 +526,11 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 .bpic{margin:var(--space-4) 0}
 .bpic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
 .tint .tp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin-bottom:var(--space-2);background:#fff}
+.camp-hero{margin:var(--space-4) 0 var(--space-2)}.camp-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.camp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2);margin-bottom:var(--space-4)}
+@media (min-width:900px){.camp-grid{grid-template-columns:repeat(4,1fr)}}
+.camp-grid figure{margin:0}.camp-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.camp-grid figcaption{font-size:.8125rem;color:var(--color-text-muted);margin-top:6px}
 .bpic.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
 .intro-pic>p{margin:0}

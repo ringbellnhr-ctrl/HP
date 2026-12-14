@@ -223,6 +223,11 @@ CSS_C = """
 .bpic{margin:var(--space-4) 0}
 .bpic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
 .tint .tp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin-bottom:var(--space-2);background:#fff}
+.camp-hero{margin:var(--space-4) 0 var(--space-2)}.camp-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.camp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2);margin-bottom:var(--space-4)}
+@media (min-width:900px){.camp-grid{grid-template-columns:repeat(4,1fr)}}
+.camp-grid figure{margin:0}.camp-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.camp-grid figcaption{font-size:.8125rem;color:var(--color-text-muted);margin-top:6px}
 .bpic.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
 .intro-pic>p{margin:0}
@@ -1876,10 +1881,14 @@ body += blk("実践で使える算命学へ。組み直したカリキュラム"
     + '</ul></div><div class="r2"><p class="rh"><span>鑑定士養成</span>より深いご相談に応えられる</p><ul>'
     + "".join(f"<li>{x}</li>" for x in ["時期をはっきり特定する", "何人もが関わる、複雑なご相談", "経営の判断"])
     + "</ul></div></div>")
+CAMP_PICS = [('camp-nabe', 'ジビエやキノコの鍋', '季節の食べ物'), ('camp-stream', '川辺で植物や水を観察する受講生の後ろ姿', '山と川'), ('camp-kominka', '茅葺き屋根の古民家', '古民家'), ('camp-cook', '野外のテーブルで料理の準備', 'みんなで料理')]
 body += blk("五感で陰陽五行を感じる、山梨合宿",
-    "<p>Ringbellのスクールでは、受講生向けに、山梨での合宿をこれまで何度か開催してきました。</p>"
+    "<p>Ringbellのスクールでは、受講生向けに、山梨での合宿をこれまで何度か開催してきました。今後も年1〜2回、春と秋の過ごしやすい季節に開催する予定です。</p>"
     "<p>陰陽五行は、机の上で覚えるだけでは、なかなか自分のものになりません。合宿では、山梨の自然の中で五感を使って陰陽五行を感じ、頭で理解するだけでなく、感覚として落とし込むことを大切にしています。</p>"
-    "<p>こだわってきたのは、学んだことを実践し、行動に移して、現実を変えていけるかどうか。受講生の方からも好評をいただいています。</p>")
+    + '<figure class="camp-hero">' + pic("camp-lake", [1200, 800], 1200, 675, "山梨の湖と山並み", "", "(min-width: 900px) 760px, 100vw") + '</figure>'
+    + '<div class="camp-grid">' + "".join(f'<figure>{pic(n, [600, 400], 600, 450, a, "", "(min-width: 900px) 190px, 50vw")}<figcaption>{c}</figcaption></figure>' for n, a, c in CAMP_PICS) + '</div>'
+    + "<h3>合宿でふれるもの</h3>" + checks(["山や川など、山梨の自然", "湧き水汲み", "自然栽培の農家さんでの体験", "温泉", "季節の食べ物（ジビエやキノコなど）"])
+    + "<p>こだわってきたのは、学んだことを実践し、行動に移して、現実を変えていけるかどうか。受講生の方からも好評をいただいています。</p>")
 body += blk("家族・経営・接客・鑑定の仕事に。算命学を学んで活かせること", '<div class="uses">' + "".join(
     f'<div class="use">{spic(k, "")}<div class="use-b"><h3>{h}</h3><p class="use-s">{s}</p><p>{d}</p></div></div>' for k, h, s, d in [
         ("family", "家族・人間関係に", "身近な人をもっと理解する", "「どうしてそう考えるの？」と感じていた家族やパートナーの言動も、生まれ持った性質の違いとして見えてくると、受け止め方が変わります。"),
