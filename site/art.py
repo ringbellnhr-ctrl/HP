@@ -172,3 +172,17 @@ def flow_cycle():
     m = "".join(f'<g><rect x="{12 + (i % 6) * 50}" y="{20 + (i // 6) * 62}" width="44" height="50" rx="6" fill="{ACC if i in (3, 9) else TINT}" stroke="{INK}" stroke-width="1.5"/>'
                 f'<text x="{34 + (i % 6) * 50}" y="{50 + (i // 6) * 62}" text-anchor="middle" class="{"tw" if i in (3, 9) else "s"}">{i + 1}月</text></g>' for i in range(12))
     return svg(m, "0 0 320 150", "12カ月それぞれのテーマを読み解くイメージ")
+
+
+def translate():
+    """教科書 → 翻訳 → 行動"""
+    def box(x, f, t1, l1, l2, light=False):
+        c1, c2 = ("tw", "tw2") if light else ("t", "s2")
+        return (f'<rect x="{x}" y="20" width="100" height="120" rx="12" fill="{f}" stroke="{INK}" stroke-width="2"/>'
+                f'<text x="{x + 50}" y="66" text-anchor="middle" class="{c1}">{t1}</text>'
+                f'<text x="{x + 50}" y="96" text-anchor="middle" class="{c2}">{l1}</text>'
+                f'<text x="{x + 50}" y="114" text-anchor="middle" class="{c2}">{l2}</text>')
+    arr = lambda x: f'<path d="M{x} 80 h16 m-7 -7 l7 7 l-7 7" fill="none" stroke="{ACC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    return svg(box(4, "#fff", "教科書", "古い中国の", "表現") + arr(110) + box(130, ACC, "翻訳", "人と向き合って", "きた経験", True)
+               + arr(236) + box(256, TINT, "行動", "いまの仕事・", "関わり方"),
+               "0 0 360 160", "算命学の教科書を、人と向き合ってきた経験で翻訳し、いまの行動に落とし込む図")

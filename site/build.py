@@ -1081,6 +1081,23 @@ CSS_SCHOOL = """
 @media (min-width: 1024px) { .flow li:not(:last-child)::after { content: "▶"; left: auto; right: -20px; bottom: auto; top: 50%; transform: translateY(-50%); } }
 .cta-box { background: var(--color-tint); border-radius: 12px; padding: var(--space-4) var(--space-3); text-align: center; }
 .cta-box p { margin-left: auto; margin-right: auto; }
+.art .tw2 { font: 12px sans-serif; fill: #fff; }
+.art .s2 { font: 12px sans-serif; fill: #5F5B56; }
+.diagram .art[viewBox="0 0 360 160"] { max-width: 520px; }
+.nums { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
+@media (min-width: 640px) { .nums { grid-template-columns: repeat(3, 1fr); } }
+.nums li { background: #fff; border: 1px solid var(--color-border); border-top: 4px solid var(--color-accent); border-radius: 12px; padding: var(--space-2); display: flex; flex-direction: column; gap: 4px; }
+.nums b { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-accent); line-height: 1.3; }
+.nums span { font-size: .875rem; line-height: 1.7; }
+.reach { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+@media (min-width: 640px) { .reach { grid-template-columns: 1fr 1fr; } }
+.reach > div { border-radius: 12px; padding: var(--space-3); }
+.reach .r1 { background: var(--color-tint); }
+.reach .r2 { background: var(--color-text); color: #fff; }
+.reach .rh { font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; margin: 0 0 var(--space-1); }
+.reach .rh span { display: block; font-family: var(--font-body); font-size: .8125rem; letter-spacing: .08em; color: var(--color-accent); }
+.reach .r2 .rh span { color: #F0A493; }
+.reach ul { margin: 0; padding-left: 1.2em; } .reach li { margin: 4px 0; font-size: .9375rem; }
 .sh-grid { display: grid; gap: var(--space-3); align-items: center; }
 .sh-text { max-width: var(--width-text); }
 .sh-art .art { width: 100%; max-width: 320px; height: auto; margin: 0 auto; display: block; }
@@ -1088,7 +1105,7 @@ CSS_SCHOOL = """
 @media (min-width: 1024px) { .sh-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-5); } }
 .art .t { font: 700 15px "Shippori Mincho", serif; fill: #1C1C1C; }
 .art .s { font: 12px sans-serif; fill: #5F5B56; }
-.art .tw { font: 700 12px sans-serif; fill: #fff; }
+.art .tw { font: 700 15px "Shippori Mincho", serif; fill: #fff; }
 .diagram { margin: var(--space-3) 0; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); }
 .diagram .art { width: 100%; max-width: 460px; height: auto; margin: 0 auto; display: block; }
 .diagram figcaption { text-align: center; font-size: .875rem; color: var(--color-text-muted); margin-top: var(--space-1); }
@@ -1761,6 +1778,21 @@ body = head("School", "算命学スクール・講座",
             '<ul class="badges"><li>基本オンライン受講</li><li>入門〜鑑定士養成の4段階</li><li>入門だけの受講もOK</li><li>グループ受講もできます</li></ul>'
             f'<p class="btns">{LINE_BTN}<a class="btn btn-secondary" href="#s3">講座と料金を見る</a>',
             [("スクール", "/school/")])
+body += blk("算命学を、いまの言葉に翻訳する",
+    "<p>算命学は、古代中国で生まれた、とても古い学問です。教科書に書かれているのは、昔の中国の表現です。</p>"
+    "<p>たとえば「名誉を大切にする星」。名誉が何を指すかは、時代によって変わります。元の意味を変えずに、いまの私たちにとっては、どんな行動・どんな仕事・どんな関わり方にあたるのか。そこまで落とし込んで、はじめて宿命は使えるものになります。</p>"
+    + f'<figure class="diagram">{art.translate()}<figcaption>教科書の言葉を、いまの行動の言葉へ</figcaption></figure>'
+    + "<p>この<span class=\"mark\">「翻訳」が、Ringbellのいちばんの強み</span>です。算命学の知識に、人と向き合ってきた経験を重ねて、教科書を行動の言葉に変えていきます。</p>"
+    + '<ul class="nums"><li><b>延べ約6万人</b><span>萩原江里が美容の現場で25年、深く向き合ってきたお客さま</span></li>'
+      '<li><b>2,000人以上</b><span>萩原寛之が人事として行ってきた面接。組織やチームも実際につくってきました</span></li>'
+      '<li><b>10年</b><span>紹介のみで続けてきた鑑定。芸能人や上場企業の経営者なども</span></li></ul>')
+body += blk("実践のために組み直したカリキュラム",
+    "<p>算命学は範囲が膨大で、すべてを学び切るのは難しいと言われる学問です。Ringbellのスクールは、鑑定の実践に必要な部分を、重要なものから順に組み直しています。</p>"
+    + '<div class="reach"><div class="r1"><p class="rh"><span>入門・初級・中級</span>ふだんの鑑定がひととおりできる</p><ul>'
+    + "".join(f"<li>{x}</li>" for x in ["宿命の活かし方", "向いている環境・生き方・仕事・パートナー", "どんな時期に、どうしたらいいか", "家族の関係を良くする、接客に活かす", "人の違いや得意・不得意を知り、関わり方を整える"])
+    + '</ul></div><div class="r2"><p class="rh"><span>鑑定士養成</span>より深いご相談に応えられる</p><ul>'
+    + "".join(f"<li>{x}</li>" for x in ["時期をはっきり特定する", "何人もが関わる、複雑なご相談", "経営の判断"])
+    + "</ul></div></div>")
 body += blk("こんなことに活かせます", '<div class="uses">' + "".join(
     f'<div class="use">{spic(k, "")}<div class="use-b"><h3>{h}</h3><p class="use-s">{s}</p><p>{d}</p></div></div>' for k, h, s, d in [
         ("family", "家族・人間関係に", "身近な人をもっと理解する", "「どうしてそう考えるの？」と感じていた家族やパートナーの言動も、生まれ持った性質の違いとして見えてくると、受け止め方が変わります。"),
@@ -1768,7 +1800,7 @@ body += blk("こんなことに活かせます", '<div class="uses">' + "".join(
         ("salon", "接客・顧客づくりに", "寄り添い方・伝え方がわかる", "喜ばれる言葉や心地よい距離感は、お客様によって違います。相手の性質を知ることで、その方に合った接し方を考えられるようになります。"),
         ("kantei", "鑑定の学びに", "鑑定の土台を深める", "これから鑑定を始めたい方はもちろん、他の占術を学んでいる方にとっても、宿命を読むという新しい視点が加わります。"),
     ]) + '</div>', wide=True)
-body += blk("Ringbellのスクールの特徴", '<div class="feats">' + "".join(
+body += blk("受講のしかた", '<div class="feats">' + "".join(
     f'<div class="feat"><span class="fn">{n}</span><span class="fic">{icon(ic, "icon icon-24")}</span><h3>{h}</h3><p>{d}</p></div>' for n, ic, h, d in [
         ("01", "book", "目的に合わせて選べる", "入門・初級・中級・鑑定士養成の4段階。自分や家族を知りたい方は入門だけ、鑑定を仕事にしたい方は鑑定士養成まで、と学ぶ深さを選べます。"),
         ("02", "users", "グループでも学べる", "お一人でも、ご家族や会社の仲間と一緒でも受講できます。3名以上のグループ受講では、一人1時間のアフターフォローが付きます（入門・初級・中級）。"),
