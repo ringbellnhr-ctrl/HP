@@ -429,6 +429,14 @@ picture.photo { display: block; overflow: hidden; }
 @media (max-width: 639px) { .legal-table tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); } .legal-table th, .legal-table td { display: block; padding: 0; border: 0 !important; } .legal-table th { margin-bottom: 4px; } }
 
 .sub-head h1 .h1p{display:inline-block}
+.intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
+.intro-pic>p{margin:0}
+.intro-pic .ip-pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+@media (min-width:900px){.intro-pic{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
+@media (min-width:1024px){.three .tp img{height:220px;aspect-ratio:auto}}
+.three .tp img{width:100%;height:auto;aspect-ratio:4/3;max-height:240px;object-fit:cover;border-radius:8px;display:block;margin-bottom:var(--space-3)}
+.promise-bg{background:#F3EEEC url(/img/top-mist-960.webp) center bottom/cover no-repeat;padding-bottom:clamp(180px,30vw,360px)}
+@media (min-width:960px){.promise-bg{background-image:url(/img/top-mist-1600.webp)}}
 /* ===== C案：白×墨×朱 ===== */
 .lcards { display: grid; gap: var(--space-3); }
 @media (min-width: 640px) { .lcards { grid-template-columns: 1fr 1fr; } }

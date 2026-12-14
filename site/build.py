@@ -215,6 +215,14 @@ CALLIGRAPHY = sho_fig("ryuryoku", "柳緑花紅", "やなぎはみどり<br>は�
 # =====================================================================
 CSS_C = """
 .sub-head h1 .h1p{display:inline-block}
+.intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
+.intro-pic>p{margin:0}
+.intro-pic .ip-pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+@media (min-width:900px){.intro-pic{grid-template-columns:1fr 1fr;gap:var(--space-5)}}
+@media (min-width:1024px){.three .tp img{height:220px;aspect-ratio:auto}}
+.three .tp img{width:100%;height:auto;aspect-ratio:4/3;max-height:240px;object-fit:cover;border-radius:8px;display:block;margin-bottom:var(--space-3)}
+.promise-bg{background:#F3EEEC url(/img/top-mist-960.webp) center bottom/cover no-repeat;padding-bottom:clamp(180px,30vw,360px)}
+@media (min-width:960px){.promise-bg{background-image:url(/img/top-mist-1600.webp)}}
 /* ===== C案：白×墨×朱 ===== */
 .lcards { display: grid; gap: var(--space-3); }
 @media (min-width: 640px) { .lcards { grid-template-columns: 1fr 1fr; } }
@@ -488,7 +496,7 @@ body_c = f"""
 <section class="section fade" id="school">
   <div class="wrap">
     <div class="h2c"><span class="no">01 ／ SCHOOL</span><h2>算命学スクール・講座</h2></div>
-    <p>入門・初級・中級・鑑定士養成の4段階。<span class="mark">入門だけの受講もできます。</span><br>講座は基本オンライン。お一人でも、ご家族や会社の仲間と一緒のグループでも受講できます。</p>
+    <div class="intro-pic"><p>入門・初級・中級・鑑定士養成の4段階。<span class="mark">入門だけの受講もできます。</span><br>講座は基本オンライン。お一人でも、ご家族や会社の仲間と一緒のグループでも受講できます。</p>{pic("top-study", [1200, 800], 1200, 800, "机の上に開いたノートと万年筆、ノートパソコン、湯呑み", "ip-pic", "(min-width: 900px) 520px, 100vw")}</div>
     {course_steps()}
     <p class="small muted">料金はすべて税込。①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>
     <p><a class="btn btn-primary" href="/school/">スクールの詳細を見る{icon("arrow")}</a></p>
@@ -498,7 +506,7 @@ body_c = f"""
 <section class="ceo-band fade">
   <div class="wrap">
     <div class="h2c"><span class="no">02 ／ FOR CEO</span><h2>経営者・社長の方へ</h2></div>
-    <p>経営者は、判断の連続です。算命学を取り入れている経営者の方からよく言われるのは、「選択肢を狭められる」というメリットです。</p>
+    <div class="intro-pic"><p>経営者は、判断の連続です。算命学を取り入れている経営者の方からよく言われるのは、「選択肢を狭められる」というメリットです。</p>{pic("top-ceo", [1200, 800], 1200, 800, "夜の書斎のデスクに置かれた革の手帳と万年筆", "ip-pic", "(min-width: 900px) 520px, 100vw")}</div>
     <div class="bz-grid">
       <a class="bz" href="/business/consulting/"><h3>経営者の経営相談</h3><p>企業鑑定 99,000円〜</p></a>
       <a class="bz" href="/business/hr/"><h3>人事×算命学</h3><p>顧問 月額110,000円〜</p></a>
@@ -511,7 +519,7 @@ body_c = f"""
 <section class="section fade">
   <div class="wrap">
     <div class="h2c"><span class="no">03 ／ PERSONAL</span><h2>鑑定を受ける</h2></div>
-    <p>人間関係やお仕事・結婚やお引越しなど、ご自身の人生のご相談を。</p>
+    <div class="intro-pic"><p>人間関係やお仕事・結婚やお引越しなど、ご自身の人生のご相談を。<br>宿命鑑定では、70ページ以上のオリジナル鑑定資料をお渡しします。</p>{pic("top-kantei", [1200, 800], 1200, 800, "和紙の表紙の鑑定資料とお茶", "ip-pic", "(min-width: 900px) 520px, 100vw")}</div>
     <div class="pmenu">
       <a class="pm" href="/personal/"><b>宿命鑑定</b><small>3時間・鑑定書付</small><span>38,500円</span></a>
       <a class="pm" href="/personal/"><b>お試し鑑定</b><small>60分</small><span>19,800円</span></a>
@@ -533,9 +541,9 @@ body_c = f"""
       <p>生年月日から、その人がもともと持っている性質と、時期による変化を読みます。<br><a class="link-arrow" href="/sanmeigaku/">算命学とは{icon("arrow")}</a></p>
     </div>
     <div class="three">
-      <div><span class="n">1</span><h3>資質</h3><p>前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か</p></div>
-      <div><span class="n">2</span><h3>攻めどき・守りどき</h3><p>大運（10年ごとの流れ）と天中殺から、動くのに向く時期と、土台を固めるのに向く時期</p></div>
-      <div><span class="n">3</span><h3>人との組み合わせ</h3><p>家族・右腕・部下との相性と、役割分担</p></div>
+      <div>{pic("top-sprout", [600, 400], 600, 600, "鉢から伸びる若い芽", "tp", "(min-width: 1024px) 360px, 100vw")}<span class="n">1</span><h3>資質</h3><p>前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か</p></div>
+      <div>{pic("top-branch", [600, 400], 600, 600, "つぼみと紅葉がついた一本の枝", "tp", "(min-width: 1024px) 360px, 100vw")}<span class="n">2</span><h3>攻めどき・守りどき</h3><p>大運（10年ごとの流れ）と天中殺から、動くのに向く時期と、土台を固めるのに向く時期</p></div>
+      <div>{pic("top-bowls", [600, 400], 600, 600, "白磁と墨色の器、朱色の小皿", "tp", "(min-width: 1024px) 360px, 100vw")}<span class="n">3</span><h3>人との組み合わせ</h3><p>家族・右腕・部下との相性と、役割分担</p></div>
     </div>
   </div>
 </section>
@@ -549,7 +557,7 @@ body_c = f"""
   </div>
 </section>
 
-<section class="section promise fade">
+<section class="section promise promise-bg fade">
   <div class="wrap wrap-text">
     <p class="label">Ringbellの考え方</p>
     <h2 style="margin-top:8px">違いを生むのは、<br>「誰が」「どの役割で」「いつ」動くか。</h2>
