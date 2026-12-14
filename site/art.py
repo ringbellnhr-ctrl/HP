@@ -186,3 +186,49 @@ def translate():
     return svg(box(4, "#fff", "教科書", "古い中国の", "表現") + arr(110) + box(130, ACC, "翻訳", "人と向き合って", "きた経験", True)
                + arr(236) + box(256, TINT, "行動", "いまの仕事・", "関わり方"),
                "0 0 360 160", "算命学の教科書を、人と向き合ってきた経験で翻訳し、いまの行動に落とし込む図")
+
+
+def nature():  # 自然思想：太陽・木・水
+    return svg(blob() + f'<circle cx="214" cy="74" r="22" fill="{ACC}"/>'
+               + "".join(f'<path d="M{214 + 32 * c:.0f} {74 + 32 * s:.0f} l{8 * c:.0f} {8 * s:.0f}" {A}/>' for c, s in [(1, 0), (-1, 0), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)])
+               + f'<path d="M118 196 V128" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+               f'<circle cx="118" cy="104" r="34" fill="#fff" {S}/><circle cx="100" cy="120" r="20" fill="{TINT2}"/>'
+               f'<path d="M62 198 q24 -12 48 0 t48 0 t48 0 t48 0" {S}/><path d="M86 214 q24 -12 48 0 t48 0 t48 0" {A}/>',
+               label="自然のイメージ")
+
+
+HEAD_ART["sanmeigaku/index.html"] = nature
+
+
+def equation():
+    def b(x, w, t, sub, f, cls="t"):
+        return (f'<rect x="{x}" y="34" width="{w}" height="64" rx="12" fill="{f}" stroke="{INK}" stroke-width="2"/>'
+                f'<text x="{x + w / 2}" y="73" text-anchor="middle" class="{cls}">{t}</text>'
+                + (f'<text x="{x + w / 2}" y="122" text-anchor="middle" class="s">{sub}</text>' if sub else ""))
+    op = lambda x, s: f'<text x="{x}" y="74" text-anchor="middle" class="op">{s}</text>'
+    return svg('<path d="M10 22 v-6 h178 v6" fill="none" stroke="#999" stroke-width="1.5"/><text x="99" y="12" text-anchor="middle" class="s">変えられないもの</text>'
+               + op(10, "(") + b(20, 70, "宿命", "", "#fff") + op(104, "＋") + b(118, 70, "環境", "", "#fff") + op(198, ")")
+               + op(214, "×") + b(228, 76, "生き方", "変えられるもの", TINT2) + op(318, "＝") + b(332, 76, "運勢", "", ACC, "tw"),
+               "0 0 420 140", "（宿命＋環境）×生き方＝運勢 の図")
+
+
+def gogyo():
+    import math
+    names = ["木", "火", "土", "金", "水"]
+    pts = [(160 + 78 * math.cos(math.radians(-90 + i * 72)), 112 + 78 * math.sin(math.radians(-90 + i * 72))) for i in range(5)]
+    ring = f'<circle cx="160" cy="112" r="78" fill="none" stroke="{TINT2}" stroke-width="6"/>'
+    dots = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="28" fill="{ACC if i == 0 else "#fff"}" stroke="{INK}" stroke-width="2"/>'
+                   f'<text x="{x:.0f}" y="{y + 7:.0f}" text-anchor="middle" class="{"big w" if i == 0 else "big"}">{n}</text>' for i, ((x, y), n) in enumerate(zip(pts, names)))
+    return svg(ring + dots, "0 0 320 224", "自然界を木・火・土・金・水の5つの要素でとらえる陰陽五行の図")
+
+
+def family():
+    cx, cy = 200, 150
+    ring = lambda r, f: f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{f}" stroke="{INK}" stroke-width="1.5"/>'
+    lab = lambda dx, dy, t, c="s": f'<text x="{cx + dx}" y="{cy + dy}" text-anchor="middle" class="{c}">{t}</text>'
+    return svg(ring(136, "#fff") + ring(72, TINT) + f'<circle cx="{cx}" cy="{cy}" r="28" fill="{ACC}"/>' + lab(0, 5, "自分", "tw")
+               + lab(0, -42, "両親") + lab(-42, 30, "配偶者") + lab(42, 30, "子")
+               + lab(0, -100, "祖父母") + lab(-102, 5, "兄弟姉妹") + lab(104, -3, "子の") + lab(104, 13, "配偶者") + lab(0, 108, "先祖全般")
+               + f'<rect x="96" y="300" width="14" height="14" rx="3" fill="{TINT}" stroke="{INK}" stroke-width="1.2"/><text x="116" y="312" class="s">大きな影響を受ける人物</text>'
+               + f'<rect x="96" y="322" width="14" height="14" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.2"/><text x="116" y="334" class="s">影響を受ける人物</text>',
+               "0 0 400 344", "自分を中心に、両親・配偶者・子、その外側に祖父母・兄弟姉妹・子の配偶者・先祖が影響し合う図")

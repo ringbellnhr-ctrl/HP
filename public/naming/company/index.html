@@ -614,6 +614,14 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
 @media (min-width: 1024px) { .flow li:not(:last-child)::after { content: "▶"; left: auto; right: -20px; bottom: auto; top: 50%; transform: translateY(-50%); } }
 .cta-box { background: var(--color-tint); border-radius: 12px; padding: var(--space-4) var(--space-3); text-align: center; }
 .cta-box p { margin-left: auto; margin-right: auto; }
+.art .op { font: 700 22px sans-serif; fill: #C2412D; }
+.art .big { font: 700 24px "Shippori Mincho", serif; fill: #1C1C1C; } .art .big.w { fill: #fff; }
+.diagram .art[viewBox="0 0 420 140"] { max-width: 560px; }
+.feat6 { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); counter-reset: f6; }
+@media (min-width: 640px) { .feat6 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .feat6 { grid-template-columns: repeat(3, 1fr); } }
+.feat6 li { counter-increment: f6; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-2) var(--space-2) var(--space-2) 64px; position: relative; font-weight: 700; line-height: 1.7; min-height: 72px; display: flex; align-items: center; }
+.feat6 li::before { content: counter(f6); position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: #fff; display: grid; place-items: center; font-family: var(--font-heading); }
 .art .tw2 { font: 12px sans-serif; fill: #fff; }
 .art .s2 { font: 12px sans-serif; fill: #5F5B56; }
 .diagram .art[viewBox="0 0 360 160"] { max-width: 520px; }
@@ -710,6 +718,7 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
         <h3>Ringbellについて</h3>
         <ul>
           <li><a href="/school/">スクール</a></li>
+          <li><a href="/sanmeigaku/">算命学とは</a></li>
           <li><a href="/profile/">鑑定士</a></li>
           <li><a href="/area/yamanashi/">甲府のサロン</a></li>
           <li><a href="/area/daikanyama/">代官山のサロン</a></li>
