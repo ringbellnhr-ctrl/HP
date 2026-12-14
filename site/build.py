@@ -89,7 +89,7 @@ def header():
     <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav">{icon("menu", "icon icon-24")}</button>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="/sanmeigaku/">算命学とは</a></li>
+        <li><a href="/learn/">算命学を知る</a></li>
         <li><a href="/school/">算命学を学ぶ</a></li>
         <li><a href="/business/">経営者の方へ</a></li>
         <li><a href="/personal/">個人鑑定</a></li>
@@ -215,6 +215,17 @@ CALLIGRAPHY = sho_fig("ryuryoku", "柳緑花紅", "やなぎはみどり<br>は�
 # =====================================================================
 CSS_C = """
 /* ===== C案：白×墨×朱 ===== */
+.lcards { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .lcards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .lcards { grid-template-columns: repeat(3, 1fr); } }
+.lc { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; text-decoration: none; box-shadow: 0 4px 18px rgba(28,28,28,.06); transition: transform .2s, box-shadow .2s; }
+.lc:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(28,28,28,.1); }
+.lc-art { display: block; background: #FDF8F6; padding: var(--space-2) var(--space-3) 0; }
+.lc-art .art { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+.lc-b { display: flex; flex-direction: column; gap: 6px; padding: var(--space-2) var(--space-3) var(--space-3); flex: 1; }
+.lc h3 { font-size: 1.125rem; line-height: 1.5; margin: 0; }
+.lc p { font-size: .875rem; color: var(--color-text-muted); margin: 0; }
+.lc .more { margin-top: auto; padding-top: var(--space-1); font-weight: 700; color: var(--color-accent); display: inline-flex; align-items: center; gap: 4px; }
 .label { letter-spacing: .1em; }
 .link-arrow { font-weight: 700; border-bottom: 2px solid var(--color-accent); }
 .link-arrow .icon { color: var(--color-accent); }
@@ -414,6 +425,21 @@ TRUST = """<div class="trust">
   <a class="link-arrow" href="/profile/eri/">萩原江里のプロフィール%s</a>
 </div>"""
 
+LEARN = [
+    ("/sanmeigaku/", art.nature, "算命学とは", "算命学の歴史と、「人間は自然物である」という自然思想。算命学の目的と、運勢を良くする方程式。"),
+    ("/business/why/", art.biz, "経営者に算命学が役立つ理由", "経営者は、判断の連続です。選択肢を狭め、苦労すべきポイントを精査する。事業承継・採用・出店での使い方。"),
+    ("/timing/", art.timing, "算命学で読む「攻めどき」と「守りどき」", "大運・年運・天中殺の3つの時間と、天中殺は悪いことが起きる時期ではない、という考え方。"),
+    ("/naming/", art.naming, "姓名判断に吉凶はない", "字画の正しい数え方と、生まれたときの名前をベースに鑑定する理由。"),
+    ("/business/personal-or-business/", art.fork, "個人鑑定と企業鑑定のちがい", "「ご自身の人生」のご相談か、「会社の判断」のご相談か。4つの問いで見分けます。"),
+]
+
+
+def learn_cards(items=LEARN):
+    return '<div class="lcards">' + "".join(
+        f'<a class="lc" href="{h}"><span class="lc-art">{fn()}</span><span class="lc-b"><h3>{t}</h3><p>{d}</p><span class="more">読む{icon("arrow")}</span></span></a>'
+        for h, fn, t, d in items) + "</div>"
+
+
 COURSES = [
     ("入門講座", "家族や周りの人の性格、才能がわかる", "陰陽五行論｜十大主星｜十二大従星｜純濁・身強身弱", "1回2時間×全5回（合計10時間）", "150,000円（税込）"),
     ("初級講座", "宿命を深堀り人生の目的や星の活かし方がわかる", "適職｜循環法｜回転法｜教育法", "4時間×2回or2時間×4回（合計8時間）", "120,000円（税込）"),
@@ -510,6 +536,15 @@ body_c = f"""
       <div><span class="n">2</span><h3>攻めどき・守りどき</h3><p>大運（10年ごとの流れ）と天中殺から、動くのに向く時期と、土台を固めるのに向く時期</p></div>
       <div><span class="n">3</span><h3>人との組み合わせ</h3><p>家族・右腕・部下との相性と、役割分担</p></div>
     </div>
+  </div>
+</section>
+
+<section class="section fade">
+  <div class="wrap">
+    <div class="h2c"><span class="no">05 ／ LEARN</span><h2>算命学を知る</h2></div>
+    <p>算命学の考え方や、暮らし・経営での使い方をまとめています。</p>
+    {learn_cards(LEARN[:3])}
+    <p style="margin-top:var(--space-3)"><a class="btn btn-secondary" href="/learn/">読みものをすべて見る{icon("arrow")}</a></p>
   </div>
 </section>
 
@@ -743,6 +778,7 @@ footer_c = f"""<footer class="site-footer">
         <h3>Ringbellについて</h3>
         <ul>
           <li><a href="/school/">スクール</a></li>
+          <li><a href="/learn/">算命学を知る</a></li>
           <li><a href="/sanmeigaku/">算命学とは</a></li>
           <li><a href="/profile/">鑑定士</a></li>
           <li><a href="/area/yamanashi/">甲府のサロン</a></li>
@@ -1880,6 +1916,17 @@ sub("school/index.html", "算命学スクール・講座｜入門から鑑定士
 
 
 # =====================================================================
+# 算命学を知る /learn/ （読みものの一覧）
+# =====================================================================
+body = head("Learn", "算命学を知る", "算命学の考え方や、暮らし・経営での使い方をまとめた読みものです。", [("算命学を知る", "/learn/")])
+body += blk("", learn_cards())
+body += blk("", '<p>萩原寛之のコラムは、noteでも読めます。</p>' + links([("note のコラム一覧", "https://note.com/hagi0210")]))
+sub("learn/index.html", "算命学を知る｜算命学とは・経営・タイミング・姓名判断の読みもの｜Ringbell",
+    "算命学とは何か、経営者に算命学が役立つ理由、攻めどき・守りどきと天中殺、姓名判断の考え方など、算命学スクール・鑑定のRingbellがまとめた読みものの一覧です。",
+    body, "", ld=[{"@type": "CollectionPage", "name": "算命学を知る", "url": SITE + "/learn/"}])
+
+
+# =====================================================================
 # 算命学とは /sanmeigaku/ （セッション共通事前資料・入門講座資料の原文）
 # =====================================================================
 def dg(svg_, cap):
@@ -1888,7 +1935,7 @@ def dg(svg_, cap):
 
 body = head("About Sanmeigaku", "算命学とは",
             "算命学は、中国に発祥した干支暦をもとに、人の運命を占う中国占星術、陰陽五行を土台とした運命学であり、伝統を継承しながら日本で学問として大成されました。四柱推命や動物占いの大元になるものです。",
-            [("算命学とは", "/sanmeigaku/")])
+            [("算命学を知る", "/learn/"), ("算命学とは", "/sanmeigaku/")])
 body += blk("算命学の歴史", "<p>キングダムの少し前の時代、春秋戦国時代に始まるとされています。陰陽五行思想および、運命予測の技術がまとまってきて生まれました。</p>"
             "<p>中国大陸を統一した秦の始皇帝が算命学を秦王朝内部だけの秘伝とし、宮廷の外には一切出しませんでした。その後も王朝お抱えの占い師達によってのみ命脈を保たれる、一子相伝の運命学となりました。</p>")
 body += blk("努力はなぜ報われない", '<p class="catch" style="margin-top:0">「こうすれば上手くいくはずだ」</p>'

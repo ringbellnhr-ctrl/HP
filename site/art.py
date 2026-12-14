@@ -232,3 +232,12 @@ def family():
                + f'<rect x="96" y="300" width="14" height="14" rx="3" fill="{TINT}" stroke="{INK}" stroke-width="1.2"/><text x="116" y="312" class="s">大きな影響を受ける人物</text>'
                + f'<rect x="96" y="322" width="14" height="14" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.2"/><text x="116" y="334" class="s">影響を受ける人物</text>',
                "0 0 400 344", "自分を中心に、両親・配偶者・子、その外側に祖父母・兄弟姉妹・子の配偶者・先祖が影響し合う図")
+
+
+def books():  # 読みもの
+    return svg(blob() + f'<rect x="86" y="70" width="70" height="120" rx="4" fill="#fff" {S}/><rect x="164" y="70" width="70" height="120" rx="4" fill="{TINT2}" stroke="{INK}" stroke-width="2.2"/>'
+               f'<path d="M98 96 h46 M98 114 h46 M98 132 h34 M176 96 h46 M176 114 h40" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>'
+               f'<path d="M80 196 h160" {S}/>' + sparkle(244, 62) + f'<circle cx="199" cy="150" r="12" fill="{ACC}"/>', label="読みもののイメージ")
+
+
+HEAD_ART["learn/index.html"] = books

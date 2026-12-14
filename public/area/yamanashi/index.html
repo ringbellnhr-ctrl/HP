@@ -533,6 +533,17 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 @media (min-width: 1024px) { .flow4 li:not(:last-child)::after { content: "→"; left: auto; right: calc(-1 * var(--space-3)); bottom: auto; top: 50%; transform: translate(-25%, -50%); } }
 
 /* ===== C案：白×墨×朱 ===== */
+.lcards { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .lcards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .lcards { grid-template-columns: repeat(3, 1fr); } }
+.lc { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; text-decoration: none; box-shadow: 0 4px 18px rgba(28,28,28,.06); transition: transform .2s, box-shadow .2s; }
+.lc:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(28,28,28,.1); }
+.lc-art { display: block; background: #FDF8F6; padding: var(--space-2) var(--space-3) 0; }
+.lc-art .art { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+.lc-b { display: flex; flex-direction: column; gap: 6px; padding: var(--space-2) var(--space-3) var(--space-3); flex: 1; }
+.lc h3 { font-size: 1.125rem; line-height: 1.5; margin: 0; }
+.lc p { font-size: .875rem; color: var(--color-text-muted); margin: 0; }
+.lc .more { margin-top: auto; padding-top: var(--space-1); font-weight: 700; color: var(--color-accent); display: inline-flex; align-items: center; gap: 4px; }
 .label { letter-spacing: .1em; }
 .link-arrow { font-weight: 700; border-bottom: 2px solid var(--color-accent); }
 .link-arrow .icon { color: var(--color-accent); }
@@ -669,7 +680,7 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
     <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><svg class="icon icon-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="/sanmeigaku/">算命学とは</a></li>
+        <li><a href="/learn/">算命学を知る</a></li>
         <li><a href="/school/">算命学を学ぶ</a></li>
         <li><a href="/business/">経営者の方へ</a></li>
         <li><a href="/personal/">個人鑑定</a></li>
@@ -716,6 +727,7 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
         <h3>Ringbellについて</h3>
         <ul>
           <li><a href="/school/">スクール</a></li>
+          <li><a href="/learn/">算命学を知る</a></li>
           <li><a href="/sanmeigaku/">算命学とは</a></li>
           <li><a href="/profile/">鑑定士</a></li>
           <li><a href="/area/yamanashi/">甲府のサロン</a></li>
