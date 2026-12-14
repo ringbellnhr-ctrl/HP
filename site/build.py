@@ -454,7 +454,7 @@ body_c = f"""
 <section class="section fade" id="school">
   <div class="wrap">
     <div class="h2c"><span class="no">01 ／ SCHOOL</span><h2>算命学スクール・講座</h2></div>
-    <p>入門・初級・中級・鑑定士養成の4段階。<span class="mark">入門だけの受講もできます。</span><br>お一人でも、ご家族や会社の仲間と一緒のグループでも受講できます。</p>
+    <p>入門・初級・中級・鑑定士養成の4段階。<span class="mark">入門だけの受講もできます。</span><br>講座は基本オンライン。お一人でも、ご家族や会社の仲間と一緒のグループでも受講できます。</p>
     {course_steps()}
     <p class="small muted">料金はすべて税込。①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>
     <p><a class="btn btn-primary" href="/school/">スクールの詳細を見る{icon("arrow")}</a></p>
@@ -607,7 +607,7 @@ body_c_lower = f"""
             <li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li>
             <li>算命学・姓名判断・数秘を元に理論的に鑑定</li>
           </ul>
-          <p class="charge">担当：個人の宿命鑑定・法人のご相談</p>
+          <p class="charge">担当：個人の宿命鑑定・法人のご相談・スクール（鑑定士養成）</p>
           <a class="link-arrow" href="/profile/eri/">プロフィールを見る{icon("arrow")}</a>
         </div>
       </article>
@@ -621,7 +621,7 @@ body_c_lower = f"""
             <li>人事システムのコンサルティング、保育・介護施設の運営</li>
             <li>算命学 約10年／姓名判断 約6年</li>
           </ul>
-          <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名</p>
+          <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名、スクール（入門・初級・中級）</p>
           <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
             <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
             <a class="link-arrow" href="https://www.instagram.com/hagiwara_hiroyuki22/" target="_blank" rel="noopener">Instagram{icon("arrow")}</a>
@@ -1724,7 +1724,7 @@ def spic(name, alt):
 LINE_BTN = f'<a class="btn btn-primary" href="{LINE_URL}" target="_blank" rel="noopener">講座についてLINEで相談する{icon("arrow")}</a>'
 body = head("School", "算命学スクール・講座",
             "生年月日から、その人が生まれ持った性質と巡ってくる時期を読み解く算命学。Ringbellのスクールでは、自分や身近な人を理解するための入門から、鑑定士を目指す講座まで、目的に合わせて段階的に学べます。</p>"
-            '<ul class="badges"><li>入門〜鑑定士養成の4段階</li><li>入門だけの受講もOK</li><li>グループ受講もできます</li></ul>'
+            '<ul class="badges"><li>基本オンライン受講</li><li>入門〜鑑定士養成の4段階</li><li>入門だけの受講もOK</li><li>グループ受講もできます</li></ul>'
             f'<p class="btns">{LINE_BTN}<a class="btn btn-secondary" href="#s3">講座と料金を見る</a>',
             [("スクール", "/school/")])
 body += blk("こんなことに活かせます", '<div class="uses">' + "".join(
@@ -1738,7 +1738,7 @@ body += blk("Ringbellのスクールの特徴", '<div class="feats">' + "".join(
     f'<div class="feat"><span class="fn">{n}</span><span class="fic">{icon(ic, "icon icon-24")}</span><h3>{h}</h3><p>{d}</p></div>' for n, ic, h, d in [
         ("01", "book", "目的に合わせて選べる", "入門・初級・中級・鑑定士養成の4段階。自分や家族を知りたい方は入門だけ、鑑定を仕事にしたい方は鑑定士養成まで、と学ぶ深さを選べます。"),
         ("02", "users", "グループでも学べる", "お一人でも、ご家族や会社の仲間と一緒でも受講できます。3名以上のグループ受講では、一人1時間のアフターフォローが付きます（入門・初級・中級）。"),
-        ("03", "clock", "日程とお支払いを相談できる", "日程は受講される方のご都合に合わせて決めます。入門講座は、1回ごとの分割払い（30,000円×5回）もできます。"),
+        ("03", "clock", "オンラインで、日程も相談できる", "講座は基本オンラインで行うので、ご自宅や職場から受講できます。日程は受講される方のご都合に合わせて決め、入門講座は1回ごとの分割払い（30,000円×5回）もできます。"),
     ]) + "</div>", wide=True)
 body += blk("学びのステップと料金", course_steps()
             + '<p class="note">料金はすべて税込。①②③は3名以上のグループ受講していただいた方には一人1時間のアフターフォローをプレゼントします</p>', wide=True)
@@ -1752,6 +1752,12 @@ body += blk("入門講座", '<p class="catch" style="margin-top:0">入門講座�
                    ("日程", "受講される方のご都合を伺いながら決めます。")], narrow=True))
 body += blk("講座の比較", table(["講座", "わかること・内容", "時間", "料金（税込）"], [
     (f"{'①②③④'[n]}　{c[0]}", c[1] + (f'<br><span class="note">{c[2]}</span>' if c[2] else ""), c[3], c[4].replace("（税込）", "")) for n, c in enumerate(COURSES)]), wide=True)
+body += blk("講師", '<div class="people">' + "".join(
+    f'<article class="person">{pic(k, ws, w, h, "講師 " + n, "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}<div><p class="role">{role}</p><h3>{n}</h3><ul>{items}</ul><a class="link-arrow" href="/profile/{k}/">プロフィールを見る{icon("arrow")}</a></div></article>'
+    for k, ws, w, h, n, role, items in [
+        ("hiroyuki", [400], 400, 500, "萩原寛之", "担当：入門・初級・中級講座", "<li>算命学 約10年／姓名判断 約6年</li><li>企業での営業・人事・組織開発</li><li>人事システムのコンサルティング、保育・介護施設の運営</li>"),
+        ("eri", [400, 800], 800, 1000, "萩原江里", "担当：鑑定士養成講座", "<li>1000人以上の鑑定を経て、鑑定体系を創り上げる</li><li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li><li>算命学・姓名判断・数秘を元に理論的に鑑定</li>"),
+    ]) + "</div>", wide=True)
 body += blk("こんな方が学んでいます", '<div class="whos">' + "".join(f'<div class="who"><span class="wn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
     ("経営者／人事担当者／組織開発／コンサルタント", "一人ひとりの性格・才能・エネルギーの違いを理解することで、<br>「なぜこの人はこう動くのか」<br>「どんな役割なら力を発揮しやすいのか」<br>「上司と部下のすれ違いはどこから生まれるのか」<br>を整理できるようになります。<br>採用、配置、人材育成、チームづくり、面談などにも活用できます。"),
     ("エステ／美容院／接客業の経営者・幹部", "同じ言葉でも、嬉しい人と響かない人がいます。<br>お客様の特性を理解することで、<br>「この方には、どう寄り添えばいいのか」<br>「どんな説明なら納得してもらいやすいのか」<br>「どんな距離感を心地よく感じるのか」<br>を見るヒントになります。<br>商品を売るためというより、お客様を理解し、長い関係をつくるための人間理解として活用します。"),
@@ -1769,12 +1775,13 @@ body += blk("よくあるご質問", faq([
     ("すでに他の占術を学んでいますが、受講できますか？", "はい。今お持ちの技術に、宿命を読むという視点を加えたい方にも向いています。鑑定士養成コースもご用意しています。"),
     ("家族や会社の仲間と一緒に受講できますか？", "はい、グループ受講もできます。入門・初級・中級を3名以上のグループで受講された場合は、一人1時間のアフターフォローが付きます。"),
     ("受講料は分割で払えますか？", "入門講座は、1回ごとのお支払い（30,000円×5回）もできます。"),
+    ("受講はオンラインですか？", "はい、講座は基本オンラインで行います。"),
     ("日程はどのように決めますか？", "受講される方のご都合を伺いながら決めます。"),
 ]))
 body += blk("講座のご相談", '<div class="cta-box"><p class="catch" style="margin-top:0">「どこまで学べばいいかわからない」<br>「仕事に活かすなら、どの講座がいい？」</p><p>そんな段階からでも、LINEでお気軽にご相談ください。</p>' + f"<p>{LINE_BTN}</p></div>")
 body += blk("あわせて読む", links([("経営者・社長の方へ", "/business/"), ("人事×算命学", "/business/hr/"), ("鑑定士", "/profile/")]))
 sub("school/index.html", "算命学スクール・講座｜入門から鑑定士養成まで｜Ringbell",
-    "算命学を学ぶならRingbellのスクール。生まれ持った性質の違いを知り、家族・仕事・接客に活かす入門講座から、鑑定士養成まで4段階。グループ受講・分割払いのご相談も。山梨・東京。",
+    "算命学を学ぶならRingbellのスクール。生まれ持った性質の違いを知り、家族・仕事・接客に活かす入門講座から、鑑定士養成まで4段階。基本オンライン受講で、グループ受講・分割払いのご相談も。",
     body, "per", extra_css=CSS_SCHOOL, ld=[service("算命学スクール", "家族や会社の仲間、ご自身のビジネスに活かせる算命学の講座（入門・初級・中級・鑑定士養成）。")])
 
 
