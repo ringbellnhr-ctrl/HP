@@ -8,6 +8,7 @@ import pathlib
 import json
 import os
 import re
+import art
 
 HERE = pathlib.Path(__file__).parent
 BASE_CSS = (HERE / "_base.css").read_text(encoding="utf-8")
@@ -58,6 +59,11 @@ I = {
     "book": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "trend": '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+    "pin": '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    "calendar": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    "star": '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+    "heart": '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
     "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "baby": '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
 }
@@ -607,7 +613,7 @@ body_c_lower = f"""
             <li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li>
             <li>算命学・姓名判断・数秘を元に理論的に鑑定</li>
           </ul>
-          <p class="charge">担当：個人の宿命鑑定・法人のご相談・スクール（鑑定士養成）</p>
+          <p class="charge">担当：個人の宿命鑑定・法人のご相談</p>
           <a class="link-arrow" href="/profile/eri/">プロフィールを見る{icon("arrow")}</a>
         </div>
       </article>
@@ -621,7 +627,7 @@ body_c_lower = f"""
             <li>人事システムのコンサルティング、保育・介護施設の運営</li>
             <li>算命学 約10年／姓名判断 約6年</li>
           </ul>
-          <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名、スクール（入門・初級・中級）</p>
+          <p class="charge">担当：法人研修・企業鑑定、経営・人事のご相談、命名</p>
           <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
             <a class="link-arrow" href="/profile/hiroyuki/">プロフィールを見る{icon("arrow")}</a>
             <a class="link-arrow" href="https://www.instagram.com/hagiwara_hiroyuki22/" target="_blank" rel="noopener">Instagram{icon("arrow")}</a>
@@ -1032,6 +1038,71 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 .flow4 li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: calc(-1 * var(--space-3)); transform: translate(-50%, 15%); color: var(--color-business); font-family: var(--font-body); }
 @media (min-width: 1024px) { .flow4 li:not(:last-child)::after { content: "→"; left: auto; right: calc(-1 * var(--space-3)); bottom: auto; top: 50%; transform: translate(-25%, -50%); } }
 """
+CSS_SCHOOL = """
+.uses { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .uses { grid-template-columns: 1fr 1fr; } }
+.use { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(28,28,28,.08); display: flex; flex-direction: column; }
+.use img { width: 100%; aspect-ratio: 600 / 411; object-fit: cover; }
+.use-b { padding: var(--space-3); }
+.use h3 { margin: 0; font-size: 1.375rem; }
+.use .use-s { color: var(--color-accent); font-weight: 700; margin: 2px 0 var(--space-1); }
+.use p { font-size: .9375rem; }
+.sub-head .catch { font-size: 1.5rem; margin: var(--space-1) 0; }
+.badges { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.badges li { background: #fff; border: 1px solid var(--color-accent); color: var(--color-accent); font-weight: 700; font-size: .8125rem; border-radius: 20px; padding: 4px 14px; }
+.sub-head .btns { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; max-width: none; }
+.feats { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+.feat { background: #fff; border-radius: 12px; padding: var(--space-4) var(--space-3) var(--space-3); box-shadow: 0 6px 24px rgba(28,28,28,.07); position: relative; text-align: center; }
+.feat .fn { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--color-accent); }
+.feat .fic { width: 56px; height: 56px; margin: var(--space-2) auto; border-radius: 50%; background: var(--color-tint); color: var(--color-accent); display: grid; place-items: center; }
+.blk .feat h3 { margin: 0 0 var(--space-1); font-size: 1.25rem; }
+.feat p { text-align: left; font-size: .9375rem; max-width: none; }
+.tl { margin: var(--space-4) 0; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); }
+.tl-h { font-weight: 700; margin: 0 0 var(--space-2); }
+.tl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
+.tl li { text-align: center; background: var(--color-tint); border-radius: 8px; padding: 10px 4px; display: flex; flex-direction: column; font-size: .8125rem; }
+.tl li b { color: var(--color-accent); font-size: .9375rem; }
+.tl-f { margin: var(--space-2) 0 0; text-align: right; font-weight: 700; color: var(--color-accent); }
+.tl-f::before { content: "→ "; }
+.whos { display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .whos { grid-template-columns: 1fr 1fr; } }
+.who { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-content: start; }
+.who .wn { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--color-accent); color: var(--color-accent); font-weight: 700; display: grid; place-items: center; font-size: .875rem; }
+.blk .who h3 { margin: 6px 0 var(--space-1); font-size: 1.125rem; }
+.who p { font-size: .9375rem; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+@media (min-width: 1024px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+.flow li { position: relative; background: #fff; border: 2px solid var(--color-text); border-radius: 12px; padding: var(--space-3); }
+.flow .fs { display: inline-block; background: var(--color-accent); color: #fff; font-weight: 700; font-size: .75rem; letter-spacing: .1em; padding: 2px 12px; border-radius: 20px; }
+.blk .flow h3 { margin: var(--space-1) 0; font-size: 1.25rem; }
+.flow p { font-size: .9375rem; }
+.flow li:not(:last-child)::after { content: "▼"; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); color: var(--color-accent); font-size: .875rem; }
+@media (min-width: 1024px) { .flow li:not(:last-child)::after { content: "▶"; left: auto; right: -20px; bottom: auto; top: 50%; transform: translateY(-50%); } }
+.cta-box { background: var(--color-tint); border-radius: 12px; padding: var(--space-4) var(--space-3); text-align: center; }
+.cta-box p { margin-left: auto; margin-right: auto; }
+.sh-grid { display: grid; gap: var(--space-3); align-items: center; }
+.sh-text { max-width: var(--width-text); }
+.sh-art .art { width: 100%; max-width: 320px; height: auto; margin: 0 auto; display: block; }
+@media (max-width: 639px) { .sh-art .art { max-width: 230px; } }
+@media (min-width: 1024px) { .sh-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-5); } }
+.art .t { font: 700 15px "Shippori Mincho", serif; fill: #1C1C1C; }
+.art .s { font: 12px sans-serif; fill: #5F5B56; }
+.art .tw { font: 700 12px sans-serif; fill: #fff; }
+.diagram { margin: var(--space-3) 0; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); }
+.diagram .art { width: 100%; max-width: 460px; height: auto; margin: 0 auto; display: block; }
+.diagram figcaption { text-align: center; font-size: .875rem; color: var(--color-text-muted); margin-top: var(--space-1); }
+.steps { border-top: 0; display: grid; gap: 14px; }
+.steps li { position: relative; grid-template-columns: 44px 1fr; gap: 16px; padding: 0; border: 0; align-items: start; }
+.steps li::before { width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent); color: #fff; display: grid; place-items: center; font-size: 1.125rem; line-height: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 50px; bottom: -12px; width: 2px; background: #F4D3CB; }
+.steps li > div { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 12px 16px; box-shadow: 0 3px 12px rgba(28,28,28,.04); }
+.steps span { display: block; margin-top: 2px; }
+.tic { width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--color-accent); display: grid; place-items: center; margin-bottom: var(--space-1); box-shadow: 0 2px 8px rgba(194,65,45,.15); }
+.photo-band { margin: var(--space-3) 0; border-radius: 12px; overflow: hidden; }
+.photo-band img { width: 100%; height: auto; display: block; }
+"""
+
 css_page = css_c + css_c_lower + css_sub + css_parts + CSS_C
 
 
@@ -1050,7 +1121,7 @@ def head(label, h1, lead="", crumbs=()):
         cr = '<nav class="crumb" aria-label="パンくずリスト"><a href="/">TOP</a>' + "".join(
             f' / <a href="{h}">{t}</a>' for t, h in crumbs) + "</nav>"
     ld = f'<p class="lead">{lead}</p>' if lead else ""
-    return f'<div class="sub-head"><div class="wrap wrap-text">{cr}<p class="label">{label}</p><h1>{h1}</h1>{ld}</div></div>'
+    return f'<div class="sub-head"><div class="wrap wrap-text">{cr}<p class="label">{label}</p><h1>{h1}</h1>{ld}<!--ART--></div></div>'
 
 
 _TOC = []
@@ -1171,7 +1242,12 @@ def sub(path, title, desc, body, kind="", extra_css="", ld=()):
     i = body.find('<section class="blk')
     if t and i >= 0:
         body = body[:i] + t + body[i:]
-    page(path, "", title, desc, css_page + extra_css, f'<div class="subpage {cls}">{body}</div>{CTA}', after=footer_c,
+    fn = art.HEAD_ART.get(path)
+    if fn and "<!--ART-->" in body:
+        body = body.replace('<div class="sub-head"><div class="wrap wrap-text">', '<div class="sub-head"><div class="wrap sh-grid"><div class="sh-text">', 1)
+        body = body.replace("<!--ART-->", f'</div><div class="sh-art">{fn()}</div>', 1)
+    body = body.replace("<!--ART-->", "")
+    page(path, "", title, desc, css_page + CSS_SCHOOL + (extra_css if extra_css != CSS_SCHOOL else ""), f'<div class="subpage {cls}">{body}</div>{CTA}', after=footer_c,
          head_extra=ldjson(nodes) if nodes else "")
 
 
@@ -1333,7 +1409,7 @@ body = head("Timing", "タイミングの相談",
             "努力しても結果が出ないとき、足りないのは実力ではなく、時期かもしれません。算命学では、人それぞれに攻めに向く時期と、守りに向く時期が巡ってくると考えます。Ringbellは、いま自分がどちらの時期にいるのか、次の節目はいつかを読み解き、動き方を一緒に決めます。",
             [("タイミングの相談", "/timing/")])
 body += blk("こんなときに", checks(["起業・開業・法人化の日を決めたい", "転職・独立・異動を考えている", "引越し・結婚・家を建てるなど、大きな決断を控えている", "新規事業や大きな投資の時期を見極めたい", "頑張っているのに、空回りしている気がする"]))
-body += blk("算命学で見る3つの時間", '<div class="three">'
+body += blk("算命学で見る3つの時間", f'<figure class="diagram">{art.three_times()}<figcaption>10年・1年の流れと、12年に2年巡ってくる天中殺</figcaption></figure>' '<div class="three">'
             '<div><span class="n">1</span><h3>大運</h3><p>10年ごとに切り替わる人生の流れ。攻めに向く10年か、守りに向く10年か</p></div>'
             '<div><span class="n">2</span><h3>年運</h3><p>1年ごとの流れ。今年は何に力を注ぐ年か</p></div>'
             '<div><span class="n">3</span><h3>天中殺</h3><p>12年に2年巡ってくる時期。外へ大きく動くより、学び・準備・整理に向く</p></div></div>', wide=True)
@@ -1372,7 +1448,7 @@ body += blk("3つの入口", mcards([
     ("企業研修 YOUR CARDS for TEAM", "10名 198,000円〜", "お互いの違いを理解し、チームとして動ける組織にしたい会社", "/business/training/"),
 ]), wide=True)
 body += blk("なぜ経営に算命学なのか", '<p>経営者は、判断の連続です。算命学を取り入れている経営者の方からよく言われるのは、「選択肢を狭められる」というメリットです。</p>' + links([("経営者に算命学が役立つ理由", "/business/why/")]))
-body += blk("Ringbellが法人のご相談を受ける理由", ul([
+body += blk("Ringbellが法人のご相談を受ける理由", f'<div class="photo-band" style="max-width:360px">{pic("training", [716], 716, 960, "企業研修の様子", "photo", "360px")}</div>' + ul([
     "鑑定士の萩原江里は、1000人以上の鑑定を経て鑑定体系を創り上げ、芸能人や上場企業の経営者などの鑑定を紹介のみで10年行ってきました",
     "鑑定士の萩原寛之は、企業の営業・人事・組織開発、保育・介護施設の運営を経験。現場の言葉で話せます",
     "個人鑑定のお客さまから、採用や事業の節目、上場の時期のご相談を多くいただいてきました",
@@ -1402,7 +1478,8 @@ body = head("Business / Why", "経営者に算命学が役立つ理由",
             [BIZ, ("経営者に算命学が役立つ理由", "/business/why/")])
 body += blk("経営を分けるのは「人」と「時期」",
             "<p>同じ戦略、同じ努力でも、結果が分かれることがあります。前任の社長と同じやり方をしているのに、自分の代では結果が出ない。他社でうまくいった方法をまねても、うまくいかない。</p>"
-            "<p>数字や戦略では説明しきれないこの差は、多くの場合「誰が」「どの役割で」「いつ」動いたかの違いから生まれます。経営者自身の資質に合ったやり方か、力を注ぐ時期が合っているか。人数の限られた会社ほど、一人の配置やひとつの決断のタイミングが、業績に直結します。</p>")
+            "<p>数字や戦略では説明しきれないこの差は、多くの場合「誰が」「どの役割で」「いつ」動いたかの違いから生まれます。経営者自身の資質に合ったやり方か、力を注ぐ時期が合っているか。人数の限られた会社ほど、一人の配置やひとつの決断のタイミングが、業績に直結します。</p>"
+            + f'<figure class="diagram">{art.venn()}<figcaption>「誰が」「どの役割で」「いつ」が重なるところで、結果が分かれます</figcaption></figure>')
 body += blk("うまく進むときと、進まないとき",
             "<p>誰しも、なんだかうまくいかない、予定が合わない、進めようと思っても進まない、というときがあると思います。反対に、すいすい話が決まって、スムーズに進んでしまうときもあります。</p>"
             "<p>後者は、宿命に合った行動をとっていたり、自分の良いタイミングで事を起こしていたりする可能性が高いと考えています。そういうときは、天に味方される感じになります。</p>"
@@ -1413,13 +1490,14 @@ body += blk("選択肢を狭められるというメリット",
             "<h3>経営者のご相談で見ること</h3>" + checks(["人事・配置", "採用", "拡大の時期・縮小の時期", "自分のやり方が宿命に合っているか"]))
 body += blk("攻めどき・守りどき",
             "<p>算命学では、人それぞれに攻めに向く時期と、守りに向く時期が巡ってくると考えます。10年ごとに切り替わる大運、1年ごとの年運、そして12年に2年巡ってくる天中殺です。</p>"
+            f'<figure class="diagram">{art.wave()}<figcaption>攻めに向く時期と、守りに向く時期が巡ってきます</figcaption></figure>'
             "<p>守りに向く時期に無理に攻めると、力を使うわりに形になりにくい。反対に、その時期に土台固めや人材育成、仕組みの見直しに力を注いでおくと、次の攻めどきに大きく動けます。努力が足りないのではなく、時期が合っていないだけ、ということも少なくありません。</p>"
             "<p>天中殺は、悪いことが起きる時期ではありません。内側を整え、次に備えることに向く時期です。どうしても動かなければならない場面でも、どう動けばよいかの処方箋をお出しできることが多くあります。</p>"
             + links([("タイミングの相談", "/timing/")]))
-body += blk("経営で役立つ場面", '<div class="cols3">' + "".join(f'<div class="tint"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
-    ("事業承継", "誰に引き継ぐか、いつ引き継ぐか"),
-    ("重要な採用", "この人を採用していいのか"),
-    ("出店", "出店のタイミングや出店する場所、お店のやり方")]) + "</div>", wide=True)
+body += blk("経営で役立つ場面", '<div class="cols3">' + "".join(f'<div class="tint"><span class="tic">{icon(ic, "icon icon-24")}</span><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for ic, t, d in [
+    ("users", "事業承継", "誰に引き継ぐか、いつ引き継ぐか"),
+    ("user", "重要な採用", "この人を採用していいのか"),
+    ("pin", "出店", "出店のタイミングや出店する場所、お店のやり方")]) + "</div>", wide=True)
 body += blk("実際のご相談から",
             "<h3>採用</h3><p>採用した人が活躍したというお声はもちろんなのですが、逆に、いつ頃辞めてしまう可能性があるとか、どんな問題をいつ頃起こす可能性があるなどのようなこともお伝えしています。それがそのまま当たってしまい、江里さんに「やめておいたほうがいい」と言われた人を採用することは怖くてできなくなりました。というお声をいただくことが多いです。</p>"
             "<h3>出店</h3><p>新しい出店がすごくうまくいって、感謝されている事例があります。出店タイミングやその経営者様の宿命に合うようなコンセプトをご提案させていただき、そのまま実行してくださった結果、事業が急成長されました。こういった例からのご紹介を多くいただいています。</p>"
@@ -1465,11 +1543,11 @@ body = head("Business", "経営者の経営相談",
             "成果は、努力だけでは決まりません。経営者自身の資質に合った戦い方をしているか、力を注ぐ時期が合っているか。Ringbellの経営相談は、算命学で経営者の宿命と時期を読み解き、「何に集中し、いつ動くか」を一緒に整理します。",
             [BIZ, ("経営者の経営相談", "/business/consulting/")])
 body += blk("こんな経営者に", checks(["起業・法人化・新規事業・上場の時期を見極めたい", "前任者や他社のやり方をまねても、うまくいかない", "自分が前に出るべきか、参謀を立てるべきか迷っている", "組織が大きくなり、任せ方・育て方に悩んでいる", "後継者や幹部候補を誰にするか考えている", "相談できる相手がいない"]))
-body += blk("経営相談でわかること", '<div class="cols2">' + "".join(f'<div class="tint"><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for t, d in [
+body += blk("経営相談でわかること", '<div class="cols2">' + "".join(f'<div class="tint"><span class="tic">{icon(ic, "icon icon-24")}</span><h3 style="margin-top:0">{t}</h3><p>{d}</p></div>' for ic, (t, d) in zip(["star", "trend", "clock", "users"], [
     ("1. 経営者としての資質", "前に立って引っ張る人か、仕組みをまとめる人か。一から立ち上げる人か、受け継いで伸ばす人か"),
     ("2. 勝ちパターン", "規模を広げるのが合うか、地域や顧客との関係を深めるのが合うか。自分がやるべき仕事と、人に任せるべき仕事"),
     ("3. 攻めどき・守りどき", '大運（10年ごとの流れ）と天中殺から、投資や拡大に向く時期と、土台固めや人材育成に向く時期（<a href="/timing/">タイミングの相談</a>）'),
-    ("4. 人との組み合わせ", "右腕・幹部・後継者との相性と、役割分担")]) + "</div>", wide=True)
+    ("4. 人との組み合わせ", "右腕・幹部・後継者との相性と、役割分担")])) + "</div>", wide=True)
 body += blk("進め方", steps([
     ("お問い合わせ", "LINEまたはフォーム"),
     ("初回ヒアリング（60分）", "事業の状況、ご相談のテーマ、経営者と関係者の生年月日"),
@@ -1670,50 +1748,6 @@ sub("area/daikanyama/index.html", "東京・代官山で算命学の宿命鑑定
 # =====================================================================
 # スクール /school/ （旧 school.html の原文）
 # =====================================================================
-CSS_SCHOOL = """
-.uses { display: grid; gap: var(--space-3); }
-@media (min-width: 640px) { .uses { grid-template-columns: 1fr 1fr; } }
-.use { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(28,28,28,.08); display: flex; flex-direction: column; }
-.use img { width: 100%; aspect-ratio: 600 / 411; object-fit: cover; }
-.use-b { padding: var(--space-3); }
-.use h3 { margin: 0; font-size: 1.375rem; }
-.use .use-s { color: var(--color-accent); font-weight: 700; margin: 2px 0 var(--space-1); }
-.use p { font-size: .9375rem; }
-.sub-head .catch { font-size: 1.5rem; margin: var(--space-1) 0; }
-.badges { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.badges li { background: #fff; border: 1px solid var(--color-accent); color: var(--color-accent); font-weight: 700; font-size: .8125rem; border-radius: 20px; padding: 4px 14px; }
-.sub-head .btns { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; max-width: none; }
-.feats { display: grid; gap: var(--space-3); }
-@media (min-width: 1024px) { .feats { grid-template-columns: repeat(3, 1fr); } }
-.feat { background: #fff; border-radius: 12px; padding: var(--space-4) var(--space-3) var(--space-3); box-shadow: 0 6px 24px rgba(28,28,28,.07); position: relative; text-align: center; }
-.feat .fn { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--color-accent); }
-.feat .fic { width: 56px; height: 56px; margin: var(--space-2) auto; border-radius: 50%; background: var(--color-tint); color: var(--color-accent); display: grid; place-items: center; }
-.blk .feat h3 { margin: 0 0 var(--space-1); font-size: 1.25rem; }
-.feat p { text-align: left; font-size: .9375rem; max-width: none; }
-.tl { margin: var(--space-4) 0; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); }
-.tl-h { font-weight: 700; margin: 0 0 var(--space-2); }
-.tl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; }
-.tl li { text-align: center; background: var(--color-tint); border-radius: 8px; padding: 10px 4px; display: flex; flex-direction: column; font-size: .8125rem; }
-.tl li b { color: var(--color-accent); font-size: .9375rem; }
-.tl-f { margin: var(--space-2) 0 0; text-align: right; font-weight: 700; color: var(--color-accent); }
-.tl-f::before { content: "→ "; }
-.whos { display: grid; gap: var(--space-3); }
-@media (min-width: 1024px) { .whos { grid-template-columns: 1fr 1fr; } }
-.who { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-content: start; }
-.who .wn { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--color-accent); color: var(--color-accent); font-weight: 700; display: grid; place-items: center; font-size: .875rem; }
-.blk .who h3 { margin: 6px 0 var(--space-1); font-size: 1.125rem; }
-.who p { font-size: .9375rem; }
-.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-@media (min-width: 1024px) { .flow { grid-template-columns: repeat(3, 1fr); } }
-.flow li { position: relative; background: #fff; border: 2px solid var(--color-text); border-radius: 12px; padding: var(--space-3); }
-.flow .fs { display: inline-block; background: var(--color-accent); color: #fff; font-weight: 700; font-size: .75rem; letter-spacing: .1em; padding: 2px 12px; border-radius: 20px; }
-.blk .flow h3 { margin: var(--space-1) 0; font-size: 1.25rem; }
-.flow p { font-size: .9375rem; }
-.flow li:not(:last-child)::after { content: "▼"; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); color: var(--color-accent); font-size: .875rem; }
-@media (min-width: 1024px) { .flow li:not(:last-child)::after { content: "▶"; left: auto; right: -20px; bottom: auto; top: 50%; transform: translateY(-50%); } }
-.cta-box { background: var(--color-tint); border-radius: 12px; padding: var(--space-4) var(--space-3); text-align: center; }
-.cta-box p { margin-left: auto; margin-right: auto; }
-"""
 
 
 def spic(name, alt):
@@ -1755,8 +1789,8 @@ body += blk("講座の比較", table(["講座", "わかること・内容", "時
 body += blk("講師", '<div class="people">' + "".join(
     f'<article class="person">{pic(k, ws, w, h, "講師 " + n, "photo", "(min-width: 1024px) 200px, (min-width: 640px) 45vw, 100vw")}<div><p class="role">{role}</p><h3>{n}</h3><ul>{items}</ul><a class="link-arrow" href="/profile/{k}/">プロフィールを見る{icon("arrow")}</a></div></article>'
     for k, ws, w, h, n, role, items in [
-        ("hiroyuki", [400], 400, 500, "萩原寛之", "担当：入門・初級・中級講座", "<li>算命学 約10年／姓名判断 約6年</li><li>企業での営業・人事・組織開発</li><li>人事システムのコンサルティング、保育・介護施設の運営</li>"),
-        ("eri", [400, 800], 800, 1000, "萩原江里", "担当：鑑定士養成講座", "<li>1000人以上の鑑定を経て、鑑定体系を創り上げる</li><li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li><li>算命学・姓名判断・数秘を元に理論的に鑑定</li>"),
+        ("hiroyuki", [400], 400, 500, "萩原寛之", "講師", "<li>算命学 約10年／姓名判断 約6年</li><li>企業での営業・人事・組織開発</li><li>人事システムのコンサルティング、保育・介護施設の運営</li>"),
+        ("eri", [400, 800], 800, 1000, "萩原江里", "講師", "<li>1000人以上の鑑定を経て、鑑定体系を創り上げる</li><li>芸能人や上場企業の経営者などの鑑定を、紹介のみで10年</li><li>算命学・姓名判断・数秘を元に理論的に鑑定</li>"),
     ]) + "</div>", wide=True)
 body += blk("こんな方が学んでいます", '<div class="whos">' + "".join(f'<div class="who"><span class="wn">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
     ("経営者／人事担当者／組織開発／コンサルタント", "一人ひとりの性格・才能・エネルギーの違いを理解することで、<br>「なぜこの人はこう動くのか」<br>「どんな役割なら力を発揮しやすいのか」<br>「上司と部下のすれ違いはどこから生まれるのか」<br>を整理できるようになります。<br>採用、配置、人材育成、チームづくり、面談などにも活用できます。"),
@@ -1792,6 +1826,7 @@ body = head("Order-made Planner", "2027版<br>オーダーメイド手帳作り"
             "あなたの来年の運勢<br>月々のテーマ<br>勝負をかける時期<br>体調を崩しやすいとき<br>天中殺と処方箋<br>結婚の運気、出会いの運気<br>引っ越しのタイミング<br>転職・起業にベストな時期<br>その他変化のありそうな時期<br>などなどあなた独自のタイミングを考察します！",
             [("オーダーメイド手帳", "/techo/")])
 body += blk("来年をなんとなく始めない", "<p>2027年は、あなたにとってどんな一年になるのでしょうか？</p><p>新しいことに挑戦する年？<br>じっくり力を蓄える年？<br>それとも、大きな転機を迎える年？</p><p>算命学では、一人ひとりに異なる運勢の流れがあると考えます。</p><p>その流れを知り、上手に活かしていくために、2027年の運勢をじっくり読み解きながら、<br>世界にひとつだけの「あなた専用の年間計画」を一緒につくっていきましょう🗓️</p>"
+            + f'<figure class="diagram">{art.flow_cycle()}<figcaption>月々のテーマや、勝負をかける時期を考察します</figcaption></figure>'
             + sho_fig("nichinichi", "日日是好日", "にちにちこれこうじつ", "良い日も、そうでない日も、<br>かけがえのない一日。", "tall"))
 body += blk("2027年版 手帳作りセッション", "<p class=\"catch\" style=\"margin-top:0\">心地よく生きる、私の設計図</p>" + '<div class="cols3">' + "".join(f'<div class="mc">{t}<p class="price">{p}</p><p>{d}</p></div>' for t, p, d in [
     ("<h3>① 手帳作りセッション<br>RIGHT</h3><p>来年の流れをシンプルに知りたい方に</p>", "60分22,000円 (税込)", "2027年の全体の流れ<br>あなたにとってのテーマ<br>手帳の使い方アドバイス"),
