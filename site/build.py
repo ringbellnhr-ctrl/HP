@@ -82,6 +82,11 @@ def pic(name, widths, w, h, alt, cls="", sizes="100vw", fv=False):
             f'<img src="/img/{name}-{widths[0]}.webp" srcset="{wb}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}></picture>')
 
 
+def bpic(name, alt, cls=""):
+    """本文中の写真（横長）。1200/800のwebp・avifを用意しておく"""
+    return f'<figure class="bpic {cls}">{pic(name, [1200, 800], 1200, 800, alt, "", "(min-width: 900px) 760px, 100vw")}</figure>'
+
+
 def header():
     return f"""<header class="site-header">
   <div class="wrap header-inner">
@@ -215,6 +220,9 @@ CALLIGRAPHY = sho_fig("ryuryoku", "柳緑花紅", "やなぎはみどり<br>は�
 # =====================================================================
 CSS_C = """
 .sub-head h1 .h1p{display:inline-block}
+.bpic{margin:var(--space-4) 0}
+.bpic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.bpic.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
 .intro-pic>p{margin:0}
 .intro-pic .ip-pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
@@ -1856,6 +1864,7 @@ body += blk("算命学を、いまの言葉に翻訳する",
 body += blk("実践で使える算命学へ。組み直したカリキュラム",
     "<p>算命学は範囲が膨大で、すべてを学び切るのは難しいと言われる学問です。Ringbellのスクールは、鑑定の実践に必要な部分を、重要なものから順に組み直しています。</p>"
     "<p>また、算命学は「覚える」ような勉強ではないと考えています。学習する上で大事なことは、とことん「考える」、そして「理解する」ことです。</p>"
+    + bpic("school-classic", "古い和綴じの本と、新しいノートと万年筆")
     + '<div class="reach"><div class="r1"><p class="rh"><span>入門・初級・中級</span>ふだんの鑑定がひととおりできる</p><ul>'
     + "".join(f"<li>{x}</li>" for x in ["宿命の活かし方", "向いている環境・生き方・仕事・パートナー", "どんな時期に、どうしたらいいか", "家族の関係を良くする、接客に活かす", "人の違いや得意・不得意を知り、関わり方を整える"])
     + '</ul></div><div class="r2"><p class="rh"><span>鑑定士養成</span>より深いご相談に応えられる</p><ul>'
@@ -1868,7 +1877,7 @@ body += blk("家族・経営・接客・鑑定の仕事に。算命学を学ん�
         ("salon", "接客・顧客づくりに", "寄り添い方・伝え方がわかる", "喜ばれる言葉や心地よい距離感は、お客様によって違います。相手の性質を知ることで、その方に合った接し方を考えられるようになります。"),
         ("kantei", "鑑定の学びに", "鑑定の土台を深める", "これから鑑定を始めたい方はもちろん、他の占術を学んでいる方にとっても、宿命を読むという新しい視点が加わります。"),
     ]) + '</div>', wide=True)
-body += blk("オンラインで学べる算命学講座｜受講のしかた", '<div class="feats">' + "".join(
+body += blk("オンラインで学べる算命学講座｜受講のしかた", bpic("school-online", "自宅のテーブルに置かれたノートパソコンとノート、マグカップ", "narrow") + '<div class="feats">' + "".join(
     f'<div class="feat"><span class="fn">{n}</span><span class="fic">{icon(ic, "icon icon-24")}</span><h3>{h}</h3><p>{d}</p></div>' for n, ic, h, d in [
         ("01", "book", "目的に合わせて選べる", "入門・初級・中級・鑑定士養成の4段階。自分や家族を知りたい方は入門だけ、鑑定を仕事にしたい方は鑑定士養成まで、と学ぶ深さを選べます。"),
         ("02", "users", "グループでも学べる", "お一人でも、ご家族や会社の仲間と一緒でも受講できます。3名以上のグループ受講では、一人1時間のアフターフォローが付きます（入門・初級・中級）。"),
@@ -1919,7 +1928,7 @@ body += blk("算命学スクール よくあるご質問", faq([
     ("受講はオンラインですか？", "はい、講座は基本オンラインで行います。"),
     ("日程はどのように決めますか？", "受講される方のご都合を伺いながら決めます。"),
 ]))
-body += blk("講座のご相談", '<div class="cta-box"><p class="catch" style="margin-top:0">「どこまで学べばいいかわからない」<br>「仕事に活かすなら、どの講座がいい？」</p><p>そんな段階からでも、LINEでお気軽にご相談ください。</p>' + f"<p>{LINE_BTN}</p></div>")
+body += blk("講座のご相談", bpic("school-sprout", "窓辺に置かれた鉢植えの若木") + '<div class="cta-box"><p class="catch" style="margin-top:0">「どこまで学べばいいかわからない」<br>「仕事に活かすなら、どの講座がいい？」</p><p>そんな段階からでも、LINEでお気軽にご相談ください。</p>' + f"<p>{LINE_BTN}</p></div>")
 body += blk("あわせて読む", links([("算命学とは", "/sanmeigaku/"), ("経営者・社長の方へ", "/business/"), ("人事×算命学", "/business/hr/"), ("鑑定士", "/profile/")]))
 sub("school/index.html", "算命学スクール・講座｜入門から鑑定士養成まで｜Ringbell",
     "算命学を学ぶならRingbellのスクール。生まれ持った性質の違いを知り、家族・仕事・接客に活かす入門講座から、鑑定士養成まで4段階。基本オンライン受講で、グループ受講・分割払いのご相談も。",
