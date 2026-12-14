@@ -228,6 +228,11 @@ CSS_C = """
 @media (min-width:900px){.camp-grid{grid-template-columns:repeat(4,1fr)}}
 .camp-grid figure{margin:0}.camp-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
 .camp-grid figcaption{font-size:.8125rem;color:var(--color-text-muted);margin-top:6px}
+.camp-ex{border:1px solid var(--color-border);border-radius:8px;padding:var(--space-3);margin-top:var(--space-4);background:#fff}
+.camp-ex h3 small{font-size:.875rem;font-weight:500;color:var(--color-text-muted)}
+.camp-days{display:grid;gap:var(--space-3);margin:var(--space-3) 0}
+@media (min-width:900px){.camp-days{grid-template-columns:1fr 1fr}}
+.cd-h{font-weight:700;color:var(--color-accent);margin:0 0 var(--space-1)}
 .bpic.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .intro-pic{display:grid;gap:var(--space-3);align-items:center;margin-bottom:var(--space-4)}
 .intro-pic>p{margin:0}
@@ -1888,7 +1893,12 @@ body += blk("五感で陰陽五行を感じる、山梨合宿",
     + '<figure class="camp-hero">' + pic("camp-lake", [1200, 800], 1200, 675, "山梨の湖と山並み", "", "(min-width: 900px) 760px, 100vw") + '</figure>'
     + '<div class="camp-grid">' + "".join(f'<figure>{pic(n, [600, 400], 600, 450, a, "", "(min-width: 900px) 190px, 50vw")}<figcaption>{c}</figcaption></figure>' for n, a, c in CAMP_PICS) + '</div>'
     + "<h3>合宿でふれるもの</h3>" + checks(["山や川など、山梨の自然", "湧き水汲み", "自然栽培の農家さんでの体験", "温泉", "季節の食べ物（ジビエやキノコなど）"])
-    + "<p>こだわってきたのは、学んだことを実践し、行動に移して、現実を変えていけるかどうか。受講生の方からも好評をいただいています。</p>")
+    + "<p>こだわってきたのは、学んだことを実践し、行動に移して、現実を変えていけるかどうか。受講生の方からも好評をいただいています。</p>"
+    + '<div class="camp-ex"><p class="label" style="margin:0">開催例</p><h3 style="margin-top:6px">算命学スクール生特別合宿2023<br><small>～木火土金水を感じる旅@山梨～</small></h3>'
+    + '<div class="camp-days"><div><p class="cd-h">1日目</p>' + steps(["甲府駅集合 9時", "本栖湖など富士五湖散策", "ごぼうカフェでランチ", "古民家で算命なんでも質問会", "椿の湯", "萩原家でディナー", "実践鑑定会"]) + '</div>'
+    + '<div><p class="cd-h">2日目</p>' + steps(["湧き水汲み", "有機村・道の駅で買い物", "土鍋ランチ", "初級授業 2時間", "解散"]) + '</div></div>'
+    + "<p class=\"cd-h\">参加費（2023年）</p>" + table(None, [("質問会・鑑定会の授業料", "22,000円"), ("2日目の土鍋ランチ", "1,000円"), ("1日目の食材と飲み物", "4,000円"), ("ガソリン・高速代", "2,000円"), ("<b>合計</b>", "<b>29,000円＋宿泊代</b>")], narrow=True)
+    + '<p class="small muted">お風呂代とごぼうカフェ代は含まれません。内容・参加費は2023年開催時のものです。次回の内容は、LINEでお問い合わせください。</p></div>')
 body += blk("家族・経営・接客・鑑定の仕事に。算命学を学んで活かせること", '<div class="uses">' + "".join(
     f'<div class="use">{spic(k, "")}<div class="use-b"><h3>{h}</h3><p class="use-s">{s}</p><p>{d}</p></div></div>' for k, h, s, d in [
         ("family", "家族・人間関係に", "身近な人をもっと理解する", "「どうしてそう考えるの？」と感じていた家族やパートナーの言動も、生まれ持った性質の違いとして見えてくると、受け止め方が変わります。"),
