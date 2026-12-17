@@ -34,3 +34,7 @@ npm run dev        # http://localhost:8787/admin
 
 ## 回数券の種類を変える・足す
 `src/config.js` の `TICKET_TYPES` を書き換えて `npm run deploy`。発行済みの券は発行時の内容のまま変わりません。
+
+## 化粧品の商品を変える・足す
+`src/config.js` の `PRODUCTS` を書き換える。`main: true` を付けた商品が「主力」として一番上に出ます。
+過去の購入記録は、記録した時点の商品名と金額のまま残ります。

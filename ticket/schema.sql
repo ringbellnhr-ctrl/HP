@@ -50,3 +50,14 @@ CREATE TABLE IF NOT EXISTS purchases (
 );
 CREATE INDEX IF NOT EXISTS idx_purchases_customer ON purchases(customer_id);
 CREATE INDEX IF NOT EXISTS idx_purchases_on ON purchases(purchased_on);
+
+-- 購入した商品の内訳（1回の購入に複数の商品）
+CREATE TABLE IF NOT EXISTS purchase_items (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  purchase_id INTEGER NOT NULL REFERENCES purchases(id),
+  product_id  TEXT NOT NULL,
+  name        TEXT NOT NULL,
+  price       INTEGER NOT NULL,
+  qty         INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_purchase_items_purchase ON purchase_items(purchase_id);
