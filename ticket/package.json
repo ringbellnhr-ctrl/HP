@@ -1,0 +1,17 @@
+{
+  "name": "skin-lounge-ticket",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:init:local": "wrangler d1 execute skin-lounge-ticket --local --file=schema.sql",
+    "db:init": "wrangler d1 execute skin-lounge-ticket --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
