@@ -1,0 +1,18 @@
+{
+  // 肌ラウンジ 回数券アプリ（ホームページとは別の Worker）
+  "name": "skin-lounge-ticket",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "SHOP_NAME": "肌ラウンジ"
+  },
+  // Cloudflare で作った D1 データベース（skin-lounge-ticket）
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "skin-lounge-ticket",
+      "database_id": "9a851c3f-69a1-43ec-bf0d-c1af3a16d168"
+    }
+  ]
+  // 管理画面のパスワードは `npx wrangler secret put ADMIN_PASSWORD` で設定する（ここには書かない）
+}
