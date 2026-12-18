@@ -551,7 +551,8 @@ a.mc { transition: border-color .2s; } a.mc:hover { border-color: var(--color-te
 @media (min-width: 1024px) { .lcards { grid-template-columns: repeat(3, 1fr); } }
 .lc { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; text-decoration: none; box-shadow: 0 4px 18px rgba(28,28,28,.06); transition: transform .2s, box-shadow .2s; }
 .lc:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(28,28,28,.1); }
-.lc-art { display: block; background: #FDF8F6; padding: var(--space-2) var(--space-3) 0; }
+.lc-art { display: block; background: #FDF8F6; }
+.lc-art img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; }
 .lc-art .art { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
 .lc-b { display: flex; flex-direction: column; gap: 6px; padding: var(--space-2) var(--space-3) var(--space-3); flex: 1; }
 .lc h3 { font-size: 1.125rem; line-height: 1.5; margin: 0; }
