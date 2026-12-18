@@ -39,7 +39,7 @@ export const GOALS = {
 export const PRODUCTS = [
   { id: "lotion",     name: "ローション",           price: 6050,  main: true },
   { id: "cleansing",  name: "垢取りクレンジング",     price: 6050,  main: true },
-  { id: "rege",       name: "ボーンリジェ 究",       price: 11550, main: true },
+  { id: "rege",       name: "ボーンリジェ",          price: 11550, main: true },
   { id: "morerich",   name: "モアリッチネローラ",     price: 10450, main: true },
   { id: "beauserum",  name: "ボゥ・セラム",          price: 13200, main: true },
 
@@ -47,8 +47,8 @@ export const PRODUCTS = [
   { id: "uv",         name: "UVヴェール",            price: 4950 },
   { id: "foundation", name: "ファンデーション",       price: 4400 },
   { id: "rizro",      name: "リズロ",               price: 4950 },
-  { id: "hairsoap",   name: "ボーンリジェ ヘアソープ", price: 6050 },
-  { id: "hairmask",   name: "ボーンリジェ ヘアマスク", price: 6050 },
+  { id: "hairsoap",   name: "ヘアソープ", price: 6050 },
+  { id: "hairmask",   name: "ヘアマスク", price: 6050 },
   { id: "toothpaste", name: "歯磨きログー",          price: 3850 },
 
   { id: "kestose30",  name: "ケストース 30包",       price: 2862 },
