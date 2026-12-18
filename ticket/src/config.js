@@ -1,8 +1,7 @@
 // 回数券の種類。値段や回数を変えるときはここを書き換える。
 // 発行済みの回数券には影響しない（発行時の内容がデータベースに残る）。
 //
-// よもぎ蒸しの回数券を作るときは、同じ形で1つ足す。例：
-//   { code: "y5", title: "よもぎ蒸し 5回券", menu: "よもぎ蒸し", count: 5, price: 00000, months: 3, benefit: "" },
+// 種類を足すときは、同じ形で1つ足す。code は他と重ならない英数字にする。
 export const TICKET_TYPES = [
   {
     code: "mc5",
@@ -22,6 +21,24 @@ export const TICKET_TYPES = [
     months: 6,
     // 発行画面で書き換え・削除できる（初期値）
     benefit: "よもぎ蒸しを2,200円で追加できます",
+  },
+  {
+    code: "y5",
+    title: "よもぎ蒸し 5回券",
+    menu: "よもぎ蒸し",
+    count: 5,
+    price: 19250, // 1回 3,850円
+    months: 3,
+    benefit: "",
+  },
+  {
+    code: "y10",
+    title: "よもぎ蒸し 10回券",
+    menu: "よもぎ蒸し",
+    count: 10,
+    price: 33000, // 1回 3,300円
+    months: 6,
+    benefit: "",
   },
 ];
 
