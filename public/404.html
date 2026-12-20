@@ -268,8 +268,12 @@ picture.photo { display: block; overflow: hidden; }
 .hero-sho .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 75% center; border-radius: 8px; }
 .hero-sho .fv-catch { font-family: var(--font-heading); font-weight: 700; font-size: 1.625rem; line-height: 1.6; letter-spacing: .16em; white-space: nowrap; margin: 0; max-width: none; }
 .hero-sho { gap: 0; }
-.hero-sho .sho-fig { flex-direction: row; align-items: flex-end; gap: var(--space-2); align-self: flex-start; margin: -72px 0 0 var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); background: rgba(255,255,255,.94); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.08); position: relative; }
-.hero-sho .sho-fig picture { width: 88px; }
+.hero-sho { position: relative; }
+.hero-sho .hero-img { position: relative; display: block; }
+.hero-sho .hero-img::after { content: ""; position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,0) 55%); pointer-events: none; }
+.hero-sho .sho-fig { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); flex-direction: row; align-items: flex-end; gap: var(--space-2); }
+.hero-sho .sho-fig picture { width: 96px; }
+.hero-sho .sho-fig figcaption, .hero-sho .sho-fig figcaption b { color: #2b2b2b; text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }
 .hero-sho .sho-fig figcaption { align-items: flex-start; text-align: left; white-space: nowrap; }
 .hero-copy .eyebrow { margin: 0 0 var(--space-1); font-size: .875rem; letter-spacing: .12em; }
 .hero-copy h1 { font-size: 2rem; line-height: 1.45; letter-spacing: .04em; }
@@ -321,7 +325,8 @@ picture.photo { display: block; overflow: hidden; }
   .hero { padding-top: var(--space-3); }
   .hero-sho .fv-catch { font-size: 1.375rem; }
   .hero-sho .sho-fig picture { width: 64px; }
-  .hero-sho .sho-fig { margin: -48px 0 0 var(--space-2); }
+  .hero-sho .sho-fig { left: 5%; gap: var(--space-1); }
+  .hero-sho .sho-fig figcaption { font-size: .75rem; line-height: 1.7; }
   .hero-sho .hero-img img { aspect-ratio: 3/2; }
   .hero-grid { gap: var(--space-3); }
 }
