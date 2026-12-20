@@ -266,8 +266,8 @@ picture.photo { display: block; overflow: hidden; }
 .hero-grid { display: grid; gap: var(--space-4); align-items: center; }
 .hero-sho { display: flex; gap: var(--space-3); align-items: flex-start; justify-content: center; }
 .hero-sho .fv-catch { font-family: var(--font-heading); font-weight: 700; font-size: 1.625rem; line-height: 1.6; letter-spacing: .16em; white-space: nowrap; margin: 0; max-width: none; }
-.hero-sho .sho-fig { flex-direction: column; align-items: center; gap: var(--space-1); }
-.hero-sho .sho-fig figcaption { align-items: center; text-align: center; }
+.hero-sho .sho-fig { flex-direction: row; align-items: flex-end; gap: var(--space-2); }
+.hero-sho .sho-fig figcaption { align-items: flex-start; text-align: left; white-space: nowrap; }
 .hero-copy .eyebrow { margin: 0 0 var(--space-1); font-size: .875rem; letter-spacing: .12em; }
 .hero-copy h1 { font-size: 2rem; line-height: 1.45; letter-spacing: .04em; }
 .hero-copy > p { margin-top: var(--space-2); }
@@ -318,7 +318,6 @@ picture.photo { display: block; overflow: hidden; }
   .hero { padding-top: var(--space-3); }
   .hero-sho .fv-catch { font-size: 1.375rem; }
   .hero-sho .sho-fig picture { width: 84px; }
-  .hero-sho .sho-fig figcaption span { display: none; }
   .hero-grid { gap: var(--space-3); }
 }
 @media (min-width: 640px) { .pmenu { grid-template-columns: repeat(3, 1fr); } .csteps { grid-template-columns: 1fr 1fr; } }
