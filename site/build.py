@@ -375,7 +375,7 @@ picture.photo { display: block; overflow: hidden; }
 .hero { background: linear-gradient(180deg, var(--color-tint), #fff); padding: var(--space-4) 0 var(--space-6); }
 .hero-grid { display: grid; gap: var(--space-4); align-items: center; }
 .hero-sho { display: flex; flex-direction: column; gap: var(--space-3); align-items: stretch; }
-.hero-sho .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
+.hero-sho .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 75% center; border-radius: 8px; }
 .hero-sho .fv-catch { font-family: var(--font-heading); font-weight: 700; font-size: 1.625rem; line-height: 1.6; letter-spacing: .16em; white-space: nowrap; margin: 0; max-width: none; }
 .hero-sho { gap: 0; }
 .hero-sho .sho-fig { flex-direction: row; align-items: flex-end; gap: var(--space-2); align-self: flex-start; margin: -72px 0 0 var(--space-3); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); background: rgba(255,255,255,.94); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.08); position: relative; }
@@ -502,7 +502,7 @@ body_c = f"""
       <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
     </div>
     <div class="hero-sho">
-      {pic("sm-flowers", [800, 1200], 1200, 800, "緑の野に赤い花が咲く野原", "hero-img", "(min-width: 900px) 40vw, 100vw", True)}
+      {pic("top-ryuryoku", [800, 1200], 1200, 800, "しだれ柳の緑と紅い椿", "hero-img", "(min-width: 900px) 40vw, 100vw", True)}
       {CALLIGRAPHY}
     </div>
   </div>
