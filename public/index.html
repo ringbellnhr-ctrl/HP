@@ -276,8 +276,8 @@ picture.photo { display: block; overflow: hidden; }
 .hero-grid { display: grid; gap: var(--space-4); align-items: center; }
 .hero-sho { display: flex; gap: var(--space-3); align-items: flex-start; justify-content: center; }
 .hero-sho .fv-catch { font-family: var(--font-heading); font-weight: 700; font-size: 1.625rem; line-height: 1.6; letter-spacing: .16em; white-space: nowrap; margin: 0; max-width: none; }
-.hero-sho .sho-fig { flex-direction: row; align-items: flex-end; gap: var(--space-2); }
-.hero-sho .sho-fig figcaption { align-items: flex-start; text-align: left; white-space: nowrap; }
+.hero-sho .sho-fig { flex-direction: column; align-items: center; gap: var(--space-1); }
+.hero-sho .sho-fig figcaption { align-items: center; text-align: center; white-space: nowrap; }
 .hero-copy .eyebrow { margin: 0 0 var(--space-1); font-size: .875rem; letter-spacing: .12em; }
 .hero-copy h1 { font-size: 2rem; line-height: 1.45; letter-spacing: .04em; }
 .hero-copy > p { margin-top: var(--space-2); }
@@ -333,7 +333,7 @@ picture.photo { display: block; overflow: hidden; }
 @media (min-width: 640px) { .pmenu { grid-template-columns: repeat(3, 1fr); } .csteps { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) {
   .hero { padding: var(--space-5) 0 var(--space-7); }
-  .hero-grid { grid-template-columns: 5fr 7fr; }
+  .hero-grid { grid-template-columns: 7fr 5fr; }
   .hero-sho .fv-catch { font-size: 2.25rem; }
   .hero-copy h1 { font-size: 2.75rem; }
   .doors { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: calc(-1 * var(--space-6)); }
@@ -508,10 +508,6 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-sho">
-      <p class="fv-catch">未来は、<br>理解から始まる。</p>
-      <figure class="sho-fig sho"><picture><source type="image/avif" srcset="/img/sho-ryuryoku-450.avif 239w, /img/sho-ryuryoku-900.avif 479w" sizes="160px"><img src="/img/sho-ryuryoku-900.webp" srcset="/img/sho-ryuryoku-450.webp 239w, /img/sho-ryuryoku-900.webp 479w" sizes="160px" width="479" height="900" alt="書「柳緑花紅」" loading="lazy" decoding="async"></picture><figcaption><b>柳緑花紅</b><span>柳は緑、<br>花は紅。<br>それぞれが、<br>本来の姿で輝く。</span></figcaption></figure>
-    </div>
     <div class="hero-copy">
       <p class="eyebrow">山梨・東京・オンライン</p>
       <h1>算命学を学ぶ・<br>鑑定を受けるなら<br>Ringbell</h1>
@@ -521,6 +517,10 @@ a.mc:hover, .sub:hover { border-color: var(--color-accent); }
         <a class="btn btn-secondary" href="https://lin.ee/f2gzRdeJ" target="_blank" rel="noopener">鑑定を予約する</a>
       </div>
       <p class="label">山梨・甲府／東京・代官山　対面・電話・Zoom</p>
+    </div>
+    <div class="hero-sho">
+      <p class="fv-catch">己を知り<br>時を味方に</p>
+      <figure class="sho-fig sho"><picture><source type="image/avif" srcset="/img/sho-ryuryoku-450.avif 239w, /img/sho-ryuryoku-900.avif 479w" sizes="160px"><img src="/img/sho-ryuryoku-900.webp" srcset="/img/sho-ryuryoku-450.webp 239w, /img/sho-ryuryoku-900.webp 479w" sizes="160px" width="479" height="900" alt="書「柳緑花紅」" loading="lazy" decoding="async"></picture><figcaption><b>柳緑花紅</b><span>柳は緑、<br>花は紅。<br>それぞれが、<br>本来の姿で輝く。</span></figcaption></figure>
     </div>
   </div>
 </section>
